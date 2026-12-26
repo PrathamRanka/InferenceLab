@@ -63,7 +63,7 @@ test("challenge progress persists locally and exposes guided hints", async ({
   await page.getByRole("button", { name: "Mark challenge complete" }).click();
   await expect(page.getByText("1 of 14 challenges completed")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("1 of 13 challenges completed")).toBeVisible();
+  await expect(page.getByText("1 of 14 challenges completed")).toBeVisible();
 });
 
 test("legacy configs migrate and future config versions are rejected clearly", async ({
