@@ -213,6 +213,12 @@ export const experimentRegistry: ExperimentDefinition[] = [
   },
 ];
 
+function positive(values: ExperimentValues, key: string): number {
+  const value = values[key];
+  if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${key} must be a positive finite number.`);
+  return value;
+}
+
 export function getExperiment(id: string): ExperimentDefinition {
   const experiment = experimentRegistry.find((item) => item.id === id);
   if (!experiment) throw new RangeError("Unknown experiment.");
@@ -220,6 +226,7 @@ export function getExperiment(id: string): ExperimentDefinition {
 }
 
 export function calculateExperiment(id: string, values: ExperimentValues): OptimizationResult {
+  getExperiment(id);
   if (id === "weights") {
     const bytes = estimateModelMemory(positive(values, "parametersB") * 1e9, positive(values, "weightBits"));
     return {
