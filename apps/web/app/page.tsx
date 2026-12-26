@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   AudioWaveform,
   Blocks,
-  BookOpen,
   BrainCircuit,
   ChevronRight,
   CircleDot,
