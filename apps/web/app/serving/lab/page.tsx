@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ServingGraphEditor from "./graph-editor";
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
@@ -594,6 +595,8 @@ export default function ServingLabPage() {
           </div>
         </section>
 
+        <ServingGraphEditor />
+
         <section className="serving-fidelity-note">
           <div>
             <Cpu size={15} />
@@ -613,13 +616,13 @@ export default function ServingLabPage() {
               <span className="serving-panel-index">NEXT</span>
               <h2>Simulator roadmap</h2>
             </div>
-            <span>PLANNED · NOT IMPLEMENTED</span>
+            <span>GRAPH EDITOR · INTERACTIVE / EXECUTION · PLANNED</span>
           </div>
           <div className="serving-milestone-grid">
             <article>
               <div>
                 <Layers3 size={16} />
-                <span>MILESTONE 01</span>
+                <span>AVAILABLE NOW</span>
               </div>
               <h3>Graph editing</h3>
               <p>

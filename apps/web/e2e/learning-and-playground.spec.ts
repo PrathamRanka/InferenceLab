@@ -154,6 +154,29 @@ test("serving simulator starts idle and plays an interactive event trace", async
   await expect(page.getByText("THROUGHPUT", { exact: true })).toBeVisible();
 });
 
+test("serving graph editor supports drag, connect and remove interactions", async ({
+  page,
+}) => {
+  await page.goto("/serving/lab");
+  const canvas = page.locator(".serving-graph-canvas");
+  await expect(canvas).toBeVisible();
+  await expect(page.locator(".serving-graph-node")).toHaveCount(6);
+
+  await page.getByRole("button", { name: /Request source/ }).dragTo(canvas, {
+    targetPosition: { x: 180, y: 310 },
+  });
+  await expect(page.locator(".serving-graph-node")).toHaveCount(7);
+  await expect(page.getByText("7 NODES · 6 LINKS")).toBeVisible();
+
+  await page.locator(".serving-graph-node").filter({ hasText: "source-1" }).click();
+  await page.locator(".serving-graph-node").filter({ hasText: "kv-1" }).click();
+  await expect(page.getByText("7 NODES · 7 LINKS")).toBeVisible();
+
+  await page.locator(".serving-graph-node").last().click();
+  await page.getByRole("button", { name: "Remove selected node" }).click();
+  await expect(page.locator(".serving-graph-node")).toHaveCount(6);
+});
+
 test("community lab metadata can be validated without executing code", async ({
   page,
 }) => {

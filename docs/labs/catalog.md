@@ -97,12 +97,12 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 
 ## Next simulator milestones
 
-| Milestone                | Status  | Scope                                                                                             |
-| ------------------------ | ------- | ------------------------------------------------------------------------------------------------- |
-| Graph editing            | Planned | Editable serving nodes, connections, topology validation and saved graph configurations           |
-| Discrete-event execution | Planned | Virtual-time event queue, deterministic event scheduling, stepping, pause/resume and cancellation |
+| Milestone                | Status  | Scope                                                                                                                  |
+| ------------------------ | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Graph editing            | Partial | Drag/drop node palette, repositioning, click-to-connect and remove; validation and saved configurations remain planned |
+| Discrete-event execution | Planned | Virtual-time event queue, deterministic event scheduling, stepping, pause/resume and cancellation                      |
 
-The serving UI currently plays back a precomputed deterministic trace. It is not an editable graph simulator or a discrete-event engine.
+The serving UI now includes a local interactive graph editor for adding, moving, connecting and removing topology nodes. The graph is not yet validated, persisted or connected to the serving trace runner. Trace playback still uses a precomputed deterministic trace, not a discrete-event engine.
 
 ## Truth about current implementation
 
