@@ -19,7 +19,7 @@ export default function HomePage() {
   return <main>
     <header className="site-header">
       <Link href="/" className="brand" aria-label="InferenceLab home"><span className="brand-mark"><span /></span><span>inference<span className="brand-light">lab</span></span></Link>
-      <nav className="main-nav" aria-label="Main navigation"><Link href="/learn">Learn</Link><Link href="/playground">Playground</Link><Link href="/simulator">Simulator</Link><Link href="#modules">Explore</Link><Link href="#method">How it works</Link></nav>
+      <nav className="main-nav" aria-label="Main navigation"><Link href="/learn">Learn</Link><Link href="/community-labs">Community labs</Link><Link href="/playground">Playground</Link><Link href="/simulator">Simulator</Link><Link href="#modules">Explore</Link><Link href="#method">How it works</Link></nav>
       <div className="header-actions"><span className="availability"><span /> Free, in your browser</span><Link href="/playground" className="button button-small button-light">Open playground <ArrowUpRight size={14} /></Link></div>
     </header>
     <section className="hero page-wrap">
