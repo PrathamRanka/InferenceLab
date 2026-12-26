@@ -106,9 +106,9 @@ test("serving topology nodes can be selected with the keyboard", async ({ page }
   await source.focus();
   await page.keyboard.press("Enter");
   await expect(source).toHaveAttribute("aria-pressed", "true");
-  const queue = page.getByRole("button", { name: "Request queue, queue-1" });
-  await queue.focus();
+  const destination = page.getByRole("button", { name: "KV pool, kv-1" });
+  await destination.focus();
   await page.keyboard.press("Space");
-  await expect(queue).toHaveAttribute("aria-pressed", "true");
+  await expect(destination).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText(/7 LINKS/)).toBeVisible();
 });
