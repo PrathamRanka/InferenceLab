@@ -23,25 +23,25 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 |---|---|---|---|---|
 | GPU-01 | Weight memory | How many bytes do weights occupy at a precision? | Formula | Implemented |
 | GPU-02 | KV cache memory | How do length and concurrency change KV memory? | Formula | Implemented |
-| GPU-03 | Precision formats | What changes across FP32, FP16, BF16, INT8 and INT4? | Formula | Planned |
-| GPU-04 | Memory bandwidth | Why can decode be bandwidth-bound? | Formula / conceptual | Planned |
-| GPU-05 | Compute throughput | What do FLOPs and utilization mean? | Formula | Planned |
-| GPU-06 | Roofline explorer | Is an operation compute or bandwidth bound? | Analytical | Planned |
-| GPU-07 | Memory hierarchy | How do registers, shared memory and HBM differ? | Conceptual | Planned |
-| GPU-08 | Occupancy | How do resource limits affect active warps? | Analytical / conceptual | Planned |
+| GPU-03 | Precision formats | What changes across FP32, FP16, BF16, INT8 and INT4? | Formula | Implemented |
+| GPU-04 | Memory bandwidth | Why can decode be bandwidth-bound? | Formula / conceptual | Partial |
+| GPU-05 | Compute throughput | What do FLOPs and utilization mean? | Formula | Partial |
+| GPU-06 | Roofline explorer | Is an operation compute or bandwidth bound? | Analytical | Implemented |
+| GPU-07 | Memory hierarchy | How do registers, shared memory and HBM differ? | Conceptual | Implemented |
+| GPU-08 | Occupancy | How do resource limits affect active warps? | Analytical / conceptual | Implemented |
 
-## C. Inference execution
+| GPU-09 | Tiled matrix multiplication | How do tiles reuse operands? | Analytical / conceptual | Implemented |\n| GPU-10 | Memory coalescing | How do lane strides affect memory transactions? | Analytical | Implemented |\n| GPU-11 | FlashAttention and kernel fusion | How do IO-aware tiling and fusion reduce data movement? | Conceptual | Partial |\n\n## C. Inference execution
 | ID | Lab | Core question | Fidelity | Status |
 |---|---|---|---|---|
 | INF-01 | Request lifecycle | What happens from prompt to output? | Conceptual | Partial |
 | INF-02 | Prefill vs decode | Why do phases have different bottlenecks? | Analytical / conceptual | Planned |
 | INF-03 | KV cache lifecycle | When is cache allocated, read and released? | Conceptual | Planned |
-| INF-04 | Batch formation | How does batching affect utilization and waiting? | Discrete-event | Planned |
-| INF-05 | Continuous batching | How do requests join and leave batches? | Discrete-event | Planned |
-| INF-06 | Queueing and latency | How do arrival and service rates affect waiting? | Discrete-event | Planned |
-| INF-07 | TTFT / TPOT / ITL | What do latency metrics measure? | Formula / simulation | Planned |
-| INF-08 | Paged KV cache | How do blocks reduce allocation waste? | Conceptual / simulation | Planned |
-| INF-09 | Admission and preemption | How does a server react to memory pressure? | Discrete-event | Planned |
+| INF-04 | Batch formation | How does batching affect utilization and waiting? | Discrete-event | Partial |
+| INF-05 | Continuous batching | How do requests join and leave batches? | Discrete-event | Partial |
+| INF-06 | Queueing and latency | How do arrival and service rates affect waiting? | Discrete-event | Partial |
+| INF-07 | TTFT / TPOT / ITL | What do latency metrics measure? | Formula / simulation | Partial |
+| INF-08 | Paged KV cache | How do blocks reduce allocation waste? | Conceptual / simulation | Partial |
+| INF-09 | Admission and preemption | How does a server react to memory pressure? | Discrete-event | Partial |
 
 ## D. Kernels and optimization
 | ID | Lab | Core question | Fidelity | Status |
@@ -66,8 +66,8 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | OPS-06 | Benchmark design | How do warmup, concurrency and workload affect results? | Methodology | Planned |
 | OPS-07 | Mixture-of-Experts routing | How does expert load skew affect capacity? | Analytical | Implemented |
 
-## Truth about current implementation
-The repository contains a weight/KV memory estimator, LLM fundamentals lessons, analytical optimization experiments and an initial simplified serving simulation core. The request lifecycle page is a guided architecture preview, not an editable graph simulator. Most GPU architecture and serving catalogue entries remain planned. Keep them labelled planned until acceptance criteria pass.
+| INF-10 | Request traces and timeline | What happened to each request and when? | Discrete-event | Partial |\n| INF-11 | Tensor parallelism and multi-GPU | How do sharding and communication affect serving? | Conceptual | Partial |\n\n## Truth about current implementation
+The repository contains weight/KV estimators, a GPU architecture explorer with precision, roofline, occupancy, tiling and coalescing models, LLM fundamentals lessons, analytical optimization experiments and a deterministic educational serving workload lab. GPU and serving outputs are analytical/simulated, not hardware measurements. FlashAttention, fusion and multi-GPU are conceptual guides. The serving scheduler is simplified: it does not reproduce production continuous batching, true PagedAttention, network topology or preemption/resumption.
 
 ## Adding a lab
 Use lab-spec.md. Assign a permanent ID. Document prerequisites, fidelity, inputs, units, formulas, assumptions, limitations, tests and references.
