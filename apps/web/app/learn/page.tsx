@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowLeft, BookOpen } from "lucide-react";
 import { LearningCatalogue } from "@/components/learning-catalogue";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = {
   title: "LLM foundations | InferenceLab",
@@ -11,24 +11,16 @@ export const metadata = {
 export default function LearnPage() {
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <BookOpen size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
+      <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
         </Link>
-        <div className="learn-header-actions">
-          <Link className="back-link" href="/community-labs">
-            Contribute a lab
-          </Link>
-          <Link className="back-link" href="/">
-            <ArrowLeft size={14} /> Overview
-          </Link>
-        </div>
-      </header>
+        <span aria-hidden="true">/</span>
+        <span>Learning paths</span>
+        <Link href="/community-labs" style={{ marginLeft: "auto" }}>
+          Contribute a lab
+        </Link>
+      </nav>
       <section className="module-content learn-page">
         <div className="eyebrow">LEARNING PATH / LLM FUNDAMENTALS</div>
         <div className="module-title-row">

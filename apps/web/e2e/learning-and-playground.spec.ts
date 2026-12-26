@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
 
 test("learner can search the curriculum and open a tokenization lesson", async ({
   page,
@@ -17,7 +17,7 @@ test("learner can search the curriculum and open a tokenization lesson", async (
   await expect(
     page.getByRole("heading", { name: "Tokens and tokenization" }),
   ).toBeVisible();
-  await page.getByLabel("Prompt").fill("A new prompt, 42!");
+  await page.getByRole("textbox", { name: "Prompt" }).fill("A new prompt, 42!");
   await expect(page.locator(".llm-stat-row strong")).toHaveText("6");
 });
 
@@ -128,30 +128,42 @@ test("serving simulator starts idle and plays an interactive event trace", async
   page,
 }) => {
   await page.goto("/serving/lab");
-  await expect(page.getByText("NO SIMULATION RUNNING")).toBeVisible();
+  await expect(page.getByText("NO SIMULATION RUNNING", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "No simulation running" }),
   ).toBeVisible();
   await expect(page.getByText("0 / 0 EVENTS")).toBeVisible();
 
   await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.getByLabel("Playback speed").selectOption("4");
   await expect(page.getByText("SIMULATION PLAYING")).toBeVisible();
-  await expect(page.getByText(/EVENT \d+ \/ \d+/)).toBeVisible();
   await expect(page.getByText("NOW HAPPENING")).toBeVisible();
+  // exact: the metrics placeholder says "when the trace completes", which a
+  // substring match accepts long before playback has finished.
+  await expect(page.getByText("TRACE COMPLETE", { exact: true })).toBeVisible({
+    timeout: 25000,
+  });
+  await expect(page.locator(".serving-final-metrics")).toBeVisible();
+  await expect(page.getByText("FINAL RESULT", { exact: true })).toBeVisible();
+  await expect(
+    page.locator(".serving-final-metrics").getByText("THROUGHPUT", { exact: true }),
+  ).toBeVisible();
+});
 
+test("serving simulator can pause and step through a single event", async ({
+  page,
+}) => {
+  await page.goto("/serving/lab");
+  await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.getByLabel("Playback speed").selectOption("0.5");
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
-  const eventBeforeStep = await page.locator(".serving-clock-row strong").textContent();
+  const before = await page.locator(".serving-clock-row").innerText();
+  const beforeIndex = Number(before.match(/EVENT (\d+) \/ /)?.[1] ?? 0);
   await page.getByRole("button", { name: "Step one event" }).click();
-  await expect(page.locator(".serving-clock-row strong")).not.toHaveText(
-    eventBeforeStep ?? "",
+  await expect(page.locator(".serving-clock-row")).toContainText(
+    `EVENT ${beforeIndex + 1} /`,
   );
-
-  await page.getByLabel("Playback speed").selectOption("4");
-  await page.getByRole("button", { name: "Resume" }).click();
-  await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
-  await expect(page.getByText("FINAL RESULT")).toBeVisible();
-  await expect(page.getByText("THROUGHPUT", { exact: true })).toBeVisible();
 });
 
 test("serving graph editor supports drag, connect and remove interactions", async ({
@@ -162,9 +174,12 @@ test("serving graph editor supports drag, connect and remove interactions", asyn
   await expect(canvas).toBeVisible();
   await expect(page.locator(".serving-graph-node")).toHaveCount(6);
 
-  await page.getByRole("button", { name: /Request source/ }).dragTo(canvas, {
-    targetPosition: { x: 180, y: 310 },
-  });
+  await page
+    .locator(".serving-graph-palette button")
+    .first()
+    .dragTo(canvas, {
+      targetPosition: { x: 180, y: 310 },
+    });
   await expect(page.locator(".serving-graph-node")).toHaveCount(7);
   await expect(page.getByText("7 NODES · 6 LINKS")).toBeVisible();
 

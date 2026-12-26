@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,6 +8,7 @@ import {
   Server,
   Workflow,
 } from "lucide-react";
+import Link from "next/link";
 const components = [
   {
     name: "Request generator",
@@ -39,19 +39,13 @@ const components = [
 export default function SimulatorPage() {
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Workflow size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
+      <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
         </Link>
-        <Link className="back-link" href="/">
-          <ArrowLeft size={14} /> Overview
-        </Link>
-      </header>
+        <span aria-hidden="true">/</span>
+        <span>Architecture explorer</span>
+      </nav>
       <section className="module-content simulator-page">
         <div className="eyebrow">INFERENCE SYSTEMS / ARCHITECTURE EXPLORER</div>
         <div className="module-title-row">
@@ -60,8 +54,8 @@ export default function SimulatorPage() {
         </div>
         <p className="module-lead">
           Explore the components involved in a basic LLM inference request. This is a
-          guided architecture preview. Graph editing and the full discrete-event serving
-          simulator are planned, not available yet.
+          guided architecture overview. Open the Serving Lab to edit a topology and run
+          an educational discrete-event simulation.
         </p>
         <div className="architecture-panel">
           <div className="architecture-panel-head">
@@ -91,11 +85,24 @@ export default function SimulatorPage() {
           <div className="architecture-empty">
             <Workflow size={22} />
             <p>
-              Graph editing and discrete-event execution are the next simulator
-              milestones.
+              This overview is static. The Serving Lab contains the editable topology
+              model and request-level discrete-event simulation.
             </p>
             <span>NO SIMULATION RUNNING</span>
           </div>
+        </div>
+        <div className="simulator-action-panel">
+          <div>
+            <span className="section-kicker">INTERACTIVE NOW</span>
+            <strong>Try the topology editor</strong>
+            <p>
+              Add nodes, connect components and arrange a serving path. The graph is
+              currently an editable visual model, not an execution graph.
+            </p>
+          </div>
+          <Link className="button button-primary" href="/serving/lab">
+            Open Serving Lab <ArrowRight size={15} />
+          </Link>
         </div>
         <Link className="text-link" href="/playground">
           <FlaskConical size={15} /> Open the experiment playground{" "}

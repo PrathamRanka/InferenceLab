@@ -1,12 +1,12 @@
 "use client";
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, Cpu, Info, MemoryStick } from "lucide-react";
 import {
-  estimateModelMemory,
   estimateKvCacheMemory,
+  estimateModelMemory,
   formatBytes,
 } from "@inferencelab/simulation-core";
+import { ArrowLeft, Info, MemoryStick } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 const precisionOptions = [
   { label: "FP32", bits: 32 },
@@ -44,21 +44,17 @@ export default function MemoryPage() {
   const totalBytes = modelBytes + kvBytes;
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Cpu size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <Link className="back-link" href="/gpu">
-          <ArrowLeft size={14} /> GPU lab
-        </Link>
-      </header>
       <section className="module-content memory-page">
-        <div className="eyebrow">GPU FUNDAMENTALS / MEMORY LAB</div>
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/gpu">
+            <ArrowLeft size={13} /> GPU systems
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span>Memory lab</span>
+        </nav>
+        <div className="eyebrow">
+          <span className="eyebrow-line" /> GPU FUNDAMENTALS / MEMORY LAB
+        </div>
         <div className="module-title-row">
           <span>01.01</span>
           <h1>Where does the memory go?</h1>

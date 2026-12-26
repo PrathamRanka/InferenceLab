@@ -12,8 +12,8 @@ export default function GlobalError({
         style={{
           margin: 0,
           minHeight: "100vh",
-          background: "#0b0c0e",
-          color: "#eceeea",
+          background: "#f4f2ec",
+          color: "#171916",
           fontFamily: "Arial, sans-serif",
         }}
       >
@@ -28,31 +28,48 @@ export default function GlobalError({
         >
           <section
             style={{
-              width: "min(100%, 480px)",
-              padding: 28,
-              border: "1px solid #252a30",
-              borderRadius: 9,
-              background: "#111316",
+              width: "min(100%, 520px)",
+              padding: 34,
+              border: "1px solid #deded4",
+              borderRadius: 14,
+              background: "#fffefa",
+              boxShadow: "0 18px 48px rgba(26,31,24,.08)",
             }}
           >
-            <p style={{ color: "#aeb8b0", fontSize: 11, letterSpacing: "0.1em" }}>
-              APPLICATION ERROR
+            <p
+              style={{
+                color: "#c94319",
+                fontSize: 10,
+                letterSpacing: "0.12em",
+                fontWeight: 700,
+              }}
+            >
+              INFERENCELAB / APPLICATION ERROR
             </p>
-            <h1 style={{ fontSize: 30, lineHeight: 1.15, fontWeight: 500 }}>
-              InferenceLab couldn’t start this page.
+            <h1
+              style={{
+                fontSize: 34,
+                lineHeight: 1.08,
+                letterSpacing: "-0.06em",
+                fontWeight: 650,
+              }}
+            >
+              This workspace hit a problem.
             </h1>
-            <p style={{ color: "#939a9d", lineHeight: 1.7 }}>
-              Something went wrong while loading the application. Try again.
+            <p style={{ color: "#687067", lineHeight: 1.7, fontSize: 13 }}>
+              Something went wrong while loading the application. Your browser data is
+              left untouched. Try again.
             </p>
             <button
               onClick={reset}
               style={{
-                minHeight: 40,
-                padding: "0 14px",
+                minHeight: 43,
+                padding: "0 17px",
                 border: 0,
-                borderRadius: 6,
-                background: "#d2ddd4",
-                color: "#101412",
+                borderRadius: 7,
+                background: "#f05a28",
+                color: "#fff",
+                fontWeight: 650,
                 cursor: "pointer",
               }}
             >

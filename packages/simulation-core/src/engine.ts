@@ -1,7 +1,6 @@
 import { EventQueue } from "./event-queue";
 import { buildSimulationResult } from "./metrics";
 import { createSeededRandom } from "./random";
-import { validateSimulationRequest } from "./validate";
 import type {
   SimulatedRequest,
   SimulationProgress,
@@ -9,6 +8,7 @@ import type {
   SimulationResult,
   WorkloadEvent,
 } from "./types";
+import { validateSimulationRequest } from "./validate";
 
 export interface SimulationOptions {
   onProgress?: (progress: SimulationProgress) => void;

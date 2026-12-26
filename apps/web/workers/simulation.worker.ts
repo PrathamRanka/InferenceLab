@@ -1,10 +1,10 @@
-import {
-  runServingSimulation,
-  SimulationCancelledError,
-} from "@inferencelab/simulation-core";
 import type {
   SimulationProgress,
   SimulationRequest,
+} from "@inferencelab/simulation-core";
+import {
+  runServingSimulation,
+  SimulationCancelledError,
 } from "@inferencelab/simulation-core";
 
 type WorkerCommand =

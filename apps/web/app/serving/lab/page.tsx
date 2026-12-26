@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import ServingGraphEditor from "./graph-editor";
-import { useEffect, useMemo, useState } from "react";
+import {
+  simulateServing,
+  type BatchingPolicy,
+  type ServingResult,
+  type ServingTraceEvent,
+} from "@inferencelab/simulation-core";
 import {
   Activity,
   ArrowLeft,
-  Check,
   CircleDot,
   Clock3,
   Cpu,
@@ -18,12 +20,9 @@ import {
   SkipForward,
   Zap,
 } from "lucide-react";
-import {
-  simulateServing,
-  type BatchingPolicy,
-  type ServingResult,
-  type ServingTraceEvent,
-} from "@inferencelab/simulation-core";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import ServingGraphEditor from "./graph-editor";
 
 const REQUEST_COUNT = 12;
 const REQUESTS = Array.from({ length: REQUEST_COUNT }, (_, index) => ({
@@ -61,6 +60,10 @@ export default function ServingLabPage() {
 
   const visibleEvents = result?.events.slice(0, cursor + 1) ?? [];
   const currentEvent = visibleEvents.at(-1) ?? null;
+  // Completion is a property of the trace position, not a second independent state.
+  const traceComplete = Boolean(
+    result && result.events.length > 0 && cursor >= result.events.length - 1,
+  );
 
   const live = useMemo(() => {
     const active = new Set<string>();
@@ -90,16 +93,25 @@ export default function ServingLabPage() {
 
   useEffect(() => {
     if (runState !== "running" || !result) return;
+
+    // Complete on the same transition that reveals the final trace event.
+    // A separate timer tick left the UI in a completed-but-not-finalized state.
+    if (cursor >= result.events.length - 1) {
+      setRunState("complete");
+      return;
+    }
+
     const timer = window.setTimeout(
       () => {
-        if (cursor + 1 >= result.events.length) {
+        const nextCursor = cursor + 1;
+        setCursor(nextCursor);
+        if (nextCursor >= result.events.length - 1) {
           setRunState("complete");
-        } else {
-          setCursor(cursor + 1);
         }
       },
       Math.max(18, 105 / speed),
     );
+
     return () => window.clearTimeout(timer);
   }, [runState, result, speed, cursor]);
 
@@ -139,24 +151,17 @@ export default function ServingLabPage() {
 
   return (
     <main className="serving-shell">
-      <header className="serving-topbar">
-        <Link className="serving-brand" href="/">
-          <span className="serving-brand-mark">
-            <Activity size={17} />
-          </span>
-          <span>
-            inference<span>lab</span>
-          </span>
+      <nav className="serving-topbar page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
         </Link>
-        <div className="serving-topbar-meta">
+        <span aria-hidden="true">/</span>
+        <span>Serving Lab</span>
+        <span className="serving-topbar-meta">
           <span className="serving-build-dot" />
           EDUCATIONAL SCHEDULER
-          <span className="serving-topbar-divider" />
-          <Link href="/" className="serving-back-link">
-            <ArrowLeft size={13} /> Overview
-          </Link>
-        </div>
-      </header>
+        </span>
+      </nav>
 
       <div className="serving-workspace">
         <section className="serving-heading">
@@ -179,7 +184,7 @@ export default function ServingLabPage() {
             {runState === "idle" && "NO SIMULATION RUNNING"}
             {runState === "running" && "SIMULATION PLAYING"}
             {runState === "paused" && "SIMULATION PAUSED"}
-            {runState === "complete" && "TRACE COMPLETE"}
+            {traceComplete && "TRACE COMPLETE"}
           </div>
         </section>
 
@@ -543,10 +548,10 @@ export default function ServingLabPage() {
                   <h2>Run metrics</h2>
                 </div>
                 <span className="serving-console-tag">
-                  {runState === "complete" ? "FINAL RESULT" : "AVAILABLE AFTER RUN"}
+                  {traceComplete ? "FINAL RESULT" : "AVAILABLE AFTER RUN"}
                 </span>
               </div>
-              {runState !== "complete" || !result ? (
+              {!traceComplete || !result ? (
                 <div className="serving-metrics-placeholder">
                   <Gauge size={17} />
                   <span>
@@ -629,7 +634,7 @@ export default function ServingLabPage() {
                 Build and edit a serving topology by connecting queues, schedulers,
                 workers, KV pools and network links.
               </p>
-              <small>PLANNED</small>
+              <small>AVAILABLE</small>
             </article>
             <article>
               <div>

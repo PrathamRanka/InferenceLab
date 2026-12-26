@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { LlmLabClient } from "@/components/llm-lab-client";
 import { llmLabs } from "@/lib/llm-labs";
+import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
   return llmLabs.map((lab) => ({ slug: lab.slug }));
@@ -17,36 +17,48 @@ export default async function LlmLabPage({
   const lab = llmLabs.find((item) => item.slug === slug);
   if (!lab) notFound();
   const next = llmLabs.find((item) => item.slug === lab.next);
+  const currentIndex = llmLabs.findIndex((item) => item.slug === slug);
   return (
-    <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/learn">
-          <span className="brand-mark">
-            <BookOpen size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <Link className="back-link" href="/learn">
-          <ArrowLeft size={14} /> All lessons
-        </Link>
-      </header>
-      <section className="module-content llm-lab-page">
-        <div className="eyebrow">
-          {lab.id} / LLM FUNDAMENTALS / {lab.fidelity.toUpperCase()}
-        </div>
-        <div className="module-title-row">
+    <main className="module-layout lesson-page">
+      <section className="module-content">
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/learn">
+            <ArrowLeft size={13} /> Learning path
+          </Link>
+          <span aria-hidden="true">/</span>
           <span>{lab.id}</span>
-          <h1>{lab.title}</h1>
-        </div>
-        <p className="module-lead">{lab.summary}</p>
-        <div className="lab-objective">
+        </nav>
+        <header className="lesson-hero">
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            {lab.id} / LLM FUNDAMENTALS / {lab.fidelity.toUpperCase()}
+          </div>
+          <div className="lesson-title-row">
+            <span className="lesson-number">
+              {String(currentIndex + 1).padStart(2, "0")}
+            </span>
+            <h1>{lab.title}</h1>
+          </div>
+          <p className="module-lead">{lab.summary}</p>
+          <div className="lesson-meta">
+            <span>
+              <Clock3 size={14} /> {lab.duration}
+            </span>
+            <span>
+              <BookOpen size={14} /> {lab.concepts.length} key concepts
+            </span>
+            <span>{lab.fidelity} model</span>
+          </div>
+        </header>
+        <section className="lab-objective" aria-labelledby="lesson-objective-title">
           <span>LEARNING OBJECTIVE</span>
-          <p>{lab.objective}</p>
-        </div>
+          <p id="lesson-objective-title">{lab.objective}</p>
+        </section>
         <div className="llm-lab-layout">
-          <section className="llm-experiment">
+          <section
+            className="llm-experiment"
+            aria-label="Interactive lesson experiment"
+          >
             <LlmLabClient slug={lab.slug} />
           </section>
           <aside className="llm-explanation">

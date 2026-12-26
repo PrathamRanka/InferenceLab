@@ -1,5 +1,4 @@
 "use client";
-import { useMemo, useState } from "react";
 import {
   ArrowDown,
   Check,
@@ -11,6 +10,7 @@ import {
   Server,
   SlidersHorizontal,
 } from "lucide-react";
+import { useMemo, useState } from "react";
 type Stage = "request" | "prefill" | "cache" | "decode";
 const stageDetails: Record<Stage, { title: string; detail: string; metric: string }> = {
   request: {

@@ -1,17 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  Download,
-  FlaskConical,
-  Link2,
-  Play,
-  RotateCcw,
-  Save,
-  Upload,
-} from "lucide-react";
 import {
   calculateExperiment,
   experimentRegistry,
@@ -24,6 +12,18 @@ import type {
   ExperimentValues,
   OptimizationResult,
 } from "@inferencelab/simulation-core";
+import {
+  ArrowLeft,
+  Download,
+  FlaskConical,
+  Link2,
+  Play,
+  RotateCcw,
+  Save,
+  Upload,
+} from "lucide-react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 
 interface SavedConfiguration {
   name: string;
@@ -64,6 +64,7 @@ export default function PlaygroundPage() {
   const [result, setResult] = useState<OptimizationResult | null>(null);
   const [resultValues, setResultValues] = useState<ExperimentValues | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [preset, setPreset] = useState("");
   const [saveName, setSaveName] = useState("");
   const [saved, setSaved] = useState<SavedConfiguration[]>([]);
@@ -218,11 +219,13 @@ export default function PlaygroundPage() {
     setResult(null);
     setResultValues(null);
     setError("");
+    setNotice("");
   }
 
   function updateValue(key: string, value: number) {
     setValues((current) => ({ ...current, [key]: value }));
     setError("");
+    setNotice("");
   }
 
   function runExperiment() {
@@ -231,6 +234,7 @@ export default function PlaygroundPage() {
       setResult(nextResult);
       setResultValues({ ...values });
       setError("");
+      setNotice("");
       const record: RunRecord = {
         id: `run-${Date.now()}-${history.length}`,
         experimentId,
@@ -257,6 +261,7 @@ export default function PlaygroundPage() {
     setResult(null);
     setResultValues(null);
     setError("");
+    setNotice("");
   }
 
   function applyPreset(name: string) {
@@ -267,6 +272,7 @@ export default function PlaygroundPage() {
     setResult(null);
     setResultValues(null);
     setError("");
+    setNotice("");
   }
 
   function exportConfiguration() {
@@ -276,6 +282,8 @@ export default function PlaygroundPage() {
       JSON.stringify(config, null, 2),
       "application/json",
     );
+    setError("");
+    setNotice("Configuration exported.");
   }
 
   function importConfiguration(file?: File) {
@@ -291,7 +299,8 @@ export default function PlaygroundPage() {
         setPreset("");
         setResult(null);
         setResultValues(null);
-        setError(
+        setError("");
+        setNotice(
           normalized.migrated
             ? "Imported a legacy configuration and upgraded it to schema v1."
             : "Configuration imported and validated.",
@@ -316,8 +325,10 @@ export default function PlaygroundPage() {
     url.searchParams.set("config", JSON.stringify(values));
     try {
       await navigator.clipboard.writeText(url.toString());
-      setError("Shareable configuration link copied.");
+      setError("");
+      setNotice("Shareable configuration link copied.");
     } catch {
+      setNotice("");
       setError("Clipboard access was blocked. Export the JSON configuration instead.");
     }
   }
@@ -325,6 +336,7 @@ export default function PlaygroundPage() {
   function saveConfiguration() {
     const name = saveName.trim();
     if (!name) {
+      setNotice("");
       setError("Give this configuration a name before saving.");
       return;
     }
@@ -336,6 +348,7 @@ export default function PlaygroundPage() {
     );
     setSaveName("");
     setError("");
+    setNotice("Configuration saved on this device.");
   }
 
   function exportRun(record: RunRecord, format: "json" | "csv") {
@@ -363,21 +376,44 @@ export default function PlaygroundPage() {
 
   const comparedRuns = history.filter((record) => compareIds.includes(record.id));
 
+  if (!ready) {
+    return (
+      <main className="module-layout">
+        <section
+          className="module-content playground-loading"
+          aria-busy="true"
+          aria-live="polite"
+        >
+          <span className="eyebrow">OPEN PLAYGROUND / WORKSPACE</span>
+          <div className="loading-title-line" />
+          <div className="loading-copy-line" />
+          <div className="loading-grid">
+            <div className="loading-card">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="loading-card">
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+          <span className="sr-only">Restoring saved experiments</span>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <FlaskConical size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
+      <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
         </Link>
-        <Link className="back-link" href="/">
-          <ArrowLeft size={14} /> Overview
-        </Link>
-      </header>
+        <span aria-hidden="true">/</span>
+        <span>Experiment playground</span>
+      </nav>
       <section className="module-content open-playground">
         <div className="eyebrow">OPEN PLAYGROUND / EXPERIMENT WORKSPACE</div>
         <div className="module-title-row">
@@ -550,8 +586,13 @@ export default function PlaygroundPage() {
               <p>{experiment.objective}</p>
             </div>
             {error && (
-              <p className="experiment-message" role="status">
+              <p className="experiment-message" role="alert">
                 {error}
+              </p>
+            )}
+            {notice && (
+              <p className="experiment-success" role="status">
+                {notice}
               </p>
             )}
             {!result && (
@@ -675,6 +716,16 @@ export default function PlaygroundPage() {
               <Save size={13} /> Save current inputs
             </button>
           </div>
+          {saved.length === 0 && (
+            <div className="saved-empty-state">
+              <Save size={18} />
+              <strong>No saved configurations yet</strong>
+              <p>
+                Name your current inputs and save them here to reuse later on this
+                device.
+              </p>
+            </div>
+          )}
           {saved.length > 0 && (
             <div className="saved-config-list">
               {saved.map((item) => (

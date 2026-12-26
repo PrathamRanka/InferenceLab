@@ -1,40 +1,48 @@
-import { ModulePage } from "@/components/module-page";
+import { KernelExplorer } from "@/components/kernel-explorer";
+import { ArrowLeft, ArrowRight, Cpu } from "lucide-react";
+import Link from "next/link";
+
+export const metadata = {
+  title: "GPU kernel explorer",
+  description: "Explore CUDA-style grids, blocks, threads and memory access patterns.",
+};
+
 export default function KernelsPage() {
   return (
-    <ModulePage
-      index="04"
-      eyebrow="GPU EXECUTION / KERNEL PLAYGROUND"
-      title="Follow the data."
-      description="Explore how GPU kernels divide work, move data and reuse memory. These visual labs focus on execution concepts rather than pretending to benchmark CUDA in the browser."
-      items={[
-        {
-          title: "Thread and block explorer",
-          description:
-            "Map thread indices to blocks and understand the execution hierarchy.",
-          status: "planned",
-        },
-        {
-          title: "Memory coalescing",
-          description: "Compare contiguous and strided access patterns.",
-          status: "planned",
-        },
-        {
-          title: "Tiled matrix multiplication",
-          description: "Explore tile size, data reuse and shared-memory footprint.",
-          status: "planned",
-        },
-        {
-          title: "Reduction and softmax",
-          description: "Understand parallel reductions and numerical stability.",
-          status: "planned",
-        },
-        {
-          title: "Attention IO",
-          description:
-            "Visualize tiled attention and the motivation behind FlashAttention.",
-          status: "planned",
-        },
-      ]}
-    />
+    <main className="module-layout kernel-page">
+      <section className="module-content">
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/">
+            <ArrowLeft size={13} /> Overview
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span>Kernels</span>
+        </nav>
+        <header className="module-hero">
+          <div className="eyebrow">
+            <span className="eyebrow-line" /> GPU EXECUTION / KERNEL PLAYGROUND
+          </div>
+          <div className="module-title-row">
+            <span>04</span>
+            <h1>Follow the data.</h1>
+          </div>
+          <p className="module-lead">
+            See how GPU work is divided across grids, blocks and threads. Change memory
+            access patterns and understand why coalescing matters.
+          </p>
+        </header>
+        <KernelExplorer />
+        <aside className="module-note">
+          <Cpu size={16} />
+          <span>
+            These visual models are designed to build intuition. They do not execute
+            CUDA kernels or measure your GPU.
+          </span>
+        </aside>
+        <Link className="module-next-link" href="/optimization">
+          Next: optimization lab <ArrowRight size={15} />
+        </Link>
+      </section>
+    </main>
   );
 }
