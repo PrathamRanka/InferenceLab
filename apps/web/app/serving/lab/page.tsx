@@ -139,24 +139,15 @@ export default function ServingLabPage() {
 
   return (
     <main className="serving-shell">
-      <header className="serving-topbar">
-        <Link className="serving-brand" href="/">
-          <span className="serving-brand-mark">
-            <Activity size={17} />
-          </span>
-          <span>
-            inference<span>lab</span>
-          </span>
-        </Link>
-        <div className="serving-topbar-meta">
+      <nav className="serving-topbar page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <span aria-hidden="true">/</span>
+        <span>Serving Lab</span>
+        <span className="serving-topbar-meta">
           <span className="serving-build-dot" />
           EDUCATIONAL SCHEDULER
-          <span className="serving-topbar-divider" />
-          <Link href="/" className="serving-back-link">
-            <ArrowLeft size={13} /> Overview
-          </Link>
-        </div>
-      </header>
+        </span>
+      </nav>
 
       <div className="serving-workspace">
         <section className="serving-heading">
