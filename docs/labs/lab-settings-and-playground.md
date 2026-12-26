@@ -985,6 +985,30 @@ Fixed assumptions and exclusions:
 - Queueing, idle capacity, discounts, failures and provider billing rules are excluded.
 - The service-time estimate is not an SLO prediction.
 
+### OPS-10 — Pipeline parallelism
+
+Core:
+
+- Compute work per microbatch and microbatch count.
+- Pipeline stage count and available GPU count.
+- Per-GPU compute throughput.
+- Activation transfer per pipeline boundary.
+- Interconnect bandwidth and link latency.
+
+Canvas and outputs:
+
+- Single-GPU batch baseline.
+- Per-stage compute estimate.
+- Pipeline fill/drain compute time.
+- Inter-stage communication estimate.
+- Total pipeline batch time and analytical speedup.
+
+Fixed assumptions and exclusions:
+
+- Equal work is assigned to each stage.
+- The model uses a simplified GPipe-style fill/drain schedule.
+- Communication/computation overlap, activation memory, 1F1B scheduling, recomputation, topology and stage imbalance are excluded.
+
 ## Playground-wide learning and compatibility behavior
 
 - Each experiment exposes a guided challenge, a learner-revealed hint and an expected observation.
