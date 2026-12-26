@@ -3,6 +3,7 @@
 Every lab must use this contract. The detailed settings and shared playground behavior are defined in lab-settings-and-playground.md.
 
 ## Metadata
+
 - ID (stable, never reused)
 - Title and category
 - Status: Planned / Partial / Implemented / Research
@@ -13,25 +14,29 @@ Every lab must use this contract. The detailed settings and shared playground be
 - Related real system or engine, including version where applicable
 
 ## Learning objective
+
 State what the learner should explain or predict after the experiment.
 
 ## Primer
+
 Explain the mechanism in plain language. Define symbols, units and equations.
 
 ## Experiment contract
-| Field | Required detail |
-|---|---|
-| Inputs | Types, units, defaults, allowed bounds |
-| Presets | Named and documented configurations |
-| Outputs | Values, units and interpretation |
-| Formula/model | Exact formula or simulation rules |
-| Assumptions | Conditions under which results hold |
-| Exclusions | Factors not represented |
+
+| Field           | Required detail                          |
+| --------------- | ---------------------------------------- |
+| Inputs          | Types, units, defaults, allowed bounds   |
+| Presets         | Named and documented configurations      |
+| Outputs         | Values, units and interpretation         |
+| Formula/model   | Exact formula or simulation rules        |
+| Assumptions     | Conditions under which results hold      |
+| Exclusions      | Factors not represented                  |
 | Reproducibility | Seed, version and deterministic behavior |
 
 ## Settings parity
 
 For every meaningful real-system setting, classify it as:
+
 - Core control: visible and adjustable.
 - Advanced control: adjustable in an advanced section.
 - Fixed assumption: used by the model but not adjustable.

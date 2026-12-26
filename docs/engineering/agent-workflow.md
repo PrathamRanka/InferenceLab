@@ -26,6 +26,7 @@ This document turns the product direction into a repeatable working process. Roo
 ## Numerical and simulation review
 
 For every formula or model, record:
+
 - Variable names, units and valid ranges.
 - Formula and source/reasoning.
 - Assumptions and excluded overheads.
@@ -33,6 +34,7 @@ For every formula or model, record:
 - Whether output is conceptual, analytical, simulated or measured.
 
 For simulations, also record:
+
 - State machine and event ordering.
 - Randomness and seed behavior.
 - Queue/resource invariants.
@@ -53,6 +55,7 @@ For simulations, also record:
 ## Feature status updates
 
 When a feature moves status:
+
 1. Verify its implementation and acceptance criteria.
 2. Update this inventory.
 3. Update roadmap checkboxes and phase exit status.

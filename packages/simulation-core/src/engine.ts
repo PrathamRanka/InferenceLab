@@ -2,7 +2,13 @@ import { EventQueue } from "./event-queue";
 import { buildSimulationResult } from "./metrics";
 import { createSeededRandom } from "./random";
 import { validateSimulationRequest } from "./validate";
-import type { SimulatedRequest, SimulationProgress, SimulationRequest, SimulationResult, WorkloadEvent } from "./types";
+import type {
+  SimulatedRequest,
+  SimulationProgress,
+  SimulationRequest,
+  SimulationResult,
+  WorkloadEvent,
+} from "./types";
 
 export interface SimulationOptions {
   onProgress?: (progress: SimulationProgress) => void;
@@ -55,7 +61,11 @@ export async function runServingSimulation(
     const uniform = Math.max(Number.EPSILON, 1 - random.next());
     nextArrivalMs += (-Math.log(uniform) / config.requestRate) * 1000;
     if (nextArrivalMs >= config.durationMs) break;
-    schedule({ atMs: nextArrivalMs, type: "arrival", requestId: `req-${nextRequestId++}` });
+    schedule({
+      atMs: nextArrivalMs,
+      type: "arrival",
+      requestId: `req-${nextRequestId++}`,
+    });
   }
 
   const emitProgress = (event: string): void => {
@@ -75,7 +85,8 @@ export async function runServingSimulation(
     if (availableSlots <= 0 || pendingIds.length === 0) return;
     const batchSize = Math.min(config.maxBatchSize, availableSlots, pendingIds.length);
     const selected = pendingIds.splice(0, batchSize);
-    const prefillTimeMs = (config.promptLength / config.prefillTokensPerMs) / selected.length;
+    const prefillTimeMs =
+      config.promptLength / config.prefillTokensPerMs / selected.length;
 
     for (const requestId of selected) {
       const request = requests.get(requestId);
@@ -95,8 +106,14 @@ export async function runServingSimulation(
 
     if (event.type === "arrival") {
       const request: SimulatedRequest = {
-        id: event.requestId, arrivedAtMs: event.atMs, firstTokenAtMs: null, completedAtMs: null,
-        promptTokens: config.promptLength, outputTokens: config.outputLength, generatedTokens: 0, queueTimeMs: 0,
+        id: event.requestId,
+        arrivedAtMs: event.atMs,
+        firstTokenAtMs: null,
+        completedAtMs: null,
+        promptTokens: config.promptLength,
+        outputTokens: config.outputLength,
+        generatedTokens: 0,
+        queueTimeMs: 0,
       };
       requests.set(request.id, request);
       pendingIds.push(request.id);
@@ -105,7 +122,11 @@ export async function runServingSimulation(
       const request = requests.get(event.requestId);
       if (request && request.completedAtMs === null) {
         request.firstTokenAtMs = nowMs;
-        schedule({ atMs: nowMs + 1000 / config.decodeTokensPerMs, type: "decode-token", requestId: request.id });
+        schedule({
+          atMs: nowMs + 1000 / config.decodeTokensPerMs,
+          type: "decode-token",
+          requestId: request.id,
+        });
       }
     } else {
       const request = requests.get(event.requestId);
@@ -118,7 +139,11 @@ export async function runServingSimulation(
           activeIds.delete(request.id);
           startAvailableRequests();
         } else {
-          schedule({ atMs: nowMs + 1000 / config.decodeTokensPerMs, type: "decode-token", requestId: request.id });
+          schedule({
+            atMs: nowMs + 1000 / config.decodeTokensPerMs,
+            type: "decode-token",
+            requestId: request.id,
+          });
         }
       }
     }
@@ -130,7 +155,13 @@ export async function runServingSimulation(
     }
   }
 
-  if (processedEvents > 0 && processedEvents % progressEvery !== 0) emitProgress("complete");
+  if (processedEvents > 0 && processedEvents % progressEvery !== 0)
+    emitProgress("complete");
   if (options.shouldCancel?.()) throw new SimulationCancelledError();
-  return buildSimulationResult(config.seed, config.durationMs, [...requests.values()], totalOutputTokens);
+  return buildSimulationResult(
+    config.seed,
+    config.durationMs,
+    [...requests.values()],
+    totalOutputTokens,
+  );
 }

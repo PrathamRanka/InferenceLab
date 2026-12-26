@@ -11,6 +11,7 @@ The package provides typed metadata schemas and validation helpers for lab defin
 ## Lab definition
 
 A LabDefinition contains:
+
 - Schema and semantic version.
 - Stable ID, title, category, summary and objective.
 - Fidelity and prerequisite IDs.

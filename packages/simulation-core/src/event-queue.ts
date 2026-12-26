@@ -3,7 +3,9 @@ import type { WorkloadEvent } from "./types";
 /** Binary min-heap ordered by event timestamp, then insertion id. */
 export class EventQueue {
   private readonly heap: WorkloadEvent[] = [];
-  get size(): number { return this.heap.length; }
+  get size(): number {
+    return this.heap.length;
+  }
 
   push(event: WorkloadEvent): void {
     this.heap.push(event);
@@ -39,8 +41,16 @@ export class EventQueue {
       const left = index * 2 + 1;
       const right = left + 1;
       let earliest = index;
-      if (left < this.heap.length && this.isEarlier(this.heap[left], this.heap[earliest])) earliest = left;
-      if (right < this.heap.length && this.isEarlier(this.heap[right], this.heap[earliest])) earliest = right;
+      if (
+        left < this.heap.length &&
+        this.isEarlier(this.heap[left], this.heap[earliest])
+      )
+        earliest = left;
+      if (
+        right < this.heap.length &&
+        this.isEarlier(this.heap[right], this.heap[earliest])
+      )
+        earliest = right;
       if (earliest === index) return;
       [this.heap[index], this.heap[earliest]] = [this.heap[earliest], this.heap[index]];
       index = earliest;

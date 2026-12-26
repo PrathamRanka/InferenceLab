@@ -18,6 +18,7 @@ Priority is not a delivery date. Phase dependencies take precedence. A P0 item i
 **Overall status: early development. Not a complete product.**
 
 Existing foundation:
+
 - [x] Next.js application shell and initial visual foundation.
 - [x] Initial weight and KV-cache memory estimator.
 - [x] Initial framework-independent simulation-core package.
@@ -35,6 +36,7 @@ Existing foundation:
 **Goal:** establish a reliable foundation that contributors can understand, test and extend.
 
 ### Product and documentation
+
 - [ ] Product vision, PRD, scope, requirements and roadmap reviewed and internally consistent.
 - [ ] All lab IDs, statuses, prerequisites, fidelity levels and acceptance criteria documented.
 - [ ] UI/UX system, navigation map, user journeys and interaction states documented.
@@ -44,6 +46,7 @@ Existing foundation:
 - [ ] Docs explain how an AI coding agent or new engineer should resume work without chat history.
 
 ### Engineering foundation
+
 - [ ] Clean install works from the committed lockfile.
 - [ ] CI runs lint, typecheck, unit tests and production build on PRs.
 - [ ] Fix all known simulation-core correctness issues, including request identity uniqueness, event ordering, queue invariants, drain behavior and metric accounting.
@@ -54,6 +57,7 @@ Existing foundation:
 - [ ] Add accessible app shell, route not-found and error states.
 
 ### Phase exit criteria
+
 A new contributor can clone the repo, follow the docs, install from lockfile, run the app and pass CI. Core calculations and simulation behavior have documented contracts and tests. No critical known correctness issue remains.
 
 ---
@@ -64,6 +68,7 @@ A new contributor can clone the repo, follow the docs, install from lockfile, ru
 **Goal:** deliver the complete beginner-to-intermediate learning path and a reusable lab experience.
 
 ### Learning platform
+
 - [x] Learning home and topic catalogue with search, filters, difficulty and prerequisites.
 - [x] Clear learning paths and prerequisite navigation.
 - [x] Consistent lab workspace: objective, primer, interactive controls, result, explanation, formula, assumptions and challenge.
@@ -74,6 +79,7 @@ A new contributor can clone the repo, follow the docs, install from lockfile, ru
 - [ ] All links, buttons and controls perform their advertised actions.
 
 ### LLM fundamentals labs
+
 - [x] Tokenization and token IDs.
 - [x] Embeddings and vector dimensions.
 - [x] Transformer block walkthrough.
@@ -88,6 +94,7 @@ A new contributor can clone the repo, follow the docs, install from lockfile, ru
 - [ ] Precision formats and quantization basics.
 
 ### Phase exit criteria
+
 A learner can follow a coherent foundations path, run every Phase 1 lab, change inputs, understand the outputs and complete guided challenges. All labs meet the standard lab specification and pass unit, UI and accessibility checks.
 
 ---
@@ -98,27 +105,30 @@ A learner can follow a coherent foundations path, run every Phase 1 lab, change 
 **Goal:** teach the hardware and numerical mechanics that shape inference performance.
 
 ### GPU and memory labs
-- [ ] GPU architecture: SMs, CUDA cores, Tensor Cores, warps and thread blocks.
-- [ ] GPU memory hierarchy: registers, shared memory, L1/L2 and HBM.
-- [ ] Weight memory calculator across supported precisions.
-- [ ] KV cache calculator with GQA/MQA and configurable KV precision.
+
+- [x] GPU execution hierarchy: SMs, warps and thread blocks (conceptual; CUDA/Tensor Core architecture details remain conceptual).
+- [x] GPU memory hierarchy: registers, shared memory, L1/L2 and HBM (conceptual).
+- [x] Weight memory calculator across FP32, FP16, BF16, INT8 and INT4 raw storage.
+- [x] KV cache calculator with configurable KV precision and KV-head count for GQA/MQA shapes.
 - [ ] Memory overhead and capacity budgeting, with explicit exclusions.
-- [ ] Memory bandwidth and arithmetic intensity.
-- [ ] Compute throughput, FLOPs and utilization.
-- [ ] Roofline model explorer.
-- [ ] Occupancy and resource constraints.
-- [ ] Tensor layouts, strides and memory coalescing.
+- [x] Memory bandwidth and arithmetic intensity roofline model (user-supplied assumptions).
+- [x] Compute throughput, FLOPs and utilization ceiling (analytical).
+- [x] Roofline model explorer.
+- [x] Illustrative occupancy and resource constraints calculator.
+- [x] Simplified lane-stride memory coalescing explorer.
 
 ### Kernel labs
-- [ ] Matrix multiplication and tiled GEMM.
+
+- [x] Tiled GEMM tile-count and operand-reuse model.
 - [ ] Attention operation and memory traffic.
-- [ ] FlashAttention IO-aware tiling explanation.
+- [x] FlashAttention IO-aware tiling explanation (conceptual only).
 - [ ] Kernel launch overhead.
-- [ ] Kernel fusion and intermediate tensor traffic.
+- [x] Kernel fusion and intermediate tensor traffic explanation (conceptual only).
 - [ ] Shared-memory tiling and data reuse.
 - [ ] Quantization formats, scales, zero points and error trade-offs.
 
 ### Phase exit criteria
+
 Each lab explains the hardware mechanism, exposes meaningful inputs, provides tested analytical or conceptual outputs and clearly labels anything that is not measured. Any hardware preset has sourced specifications and provenance.
 
 ---
@@ -129,31 +139,34 @@ Each lab explains the hardware mechanism, exposes meaningful inputs, provides te
 **Goal:** make request serving and runtime trade-offs explorable with a validated educational simulator.
 
 ### Serving and runtime labs
-- [ ] Request lifecycle from arrival through completion.
-- [ ] Static batching versus continuous batching.
-- [ ] Request queueing, service rate and arrival rate.
-- [ ] Prefill and decode scheduling.
-- [ ] Time to first token (TTFT), time per output token (TPOT), inter-token latency (ITL) and end-to-end latency.
-- [ ] Throughput, concurrency and tail latency.
-- [ ] KV cache allocation, fragmentation and paging.
-- [ ] Admission control, queue limits and overload behavior.
-- [ ] Preemption and request resumption.
+
+- [x] Request lifecycle trace from arrival through completion/rejection (simplified simulator).
+- [ ] Static batching versus production-faithful continuous batching (basic policy selector exists; token-level continuous scheduling remains).
+- [x] Synthetic request arrivals, FIFO queue and configurable service-rate assumptions (simplified).
+- [x] Prefill and decode stages in the simplified simulator.
+- [x] TTFT, average TPOT/ITL proxy and end-to-end latency; full ITL distribution remains.
+- [x] Throughput, active concurrency and P50/P95 latency in the synthetic workload.
+- [ ] KV cache fragmentation and production paging (fixed-size KV block accounting exists; allocator behavior remains).
+- [x] Admission control and KV-capacity rejection in the educational simulator.
+- [ ] Preemption and request resumption (not implemented in the UI).
 - [ ] Fair scheduling and tenant isolation.
-- [ ] Tensor and pipeline parallelism concepts.
-- [ ] Multi-GPU communication overhead.
+- [x] Tensor parallelism concept explanation; pipeline parallelism remains planned.
+- [ ] Multi-GPU communication overhead simulation (conceptual explanation only).
 
 ### Simulator product requirements
+
 - [ ] Typed workload and model configuration.
 - [ ] Deterministic seed and reproducible scenarios.
 - [ ] Progress and cancellation that actually work.
-- [ ] Event timeline and request-level trace.
-- [ ] Queue, batch and KV cache visualizations.
+- [x] Event timeline and request-level trace.
+- [ ] Queue, batch and KV cache visualizations (trace and peak block metrics exist; dedicated live visualizations remain).
 - [ ] Metric definitions and aggregation rules visible in the UI.
 - [ ] Compare scenarios and explain trade-offs.
 - [ ] Model limitations and simplifications documented.
 - [ ] Reference scenarios and invariants tested.
 
 ### Phase exit criteria
+
 A learner can configure a workload, run a deterministic simulation, inspect request traces and understand how scheduling and resource constraints affect metrics. Results are clearly labelled as simulated, not hardware benchmark measurements.
 
 ---
@@ -164,6 +177,7 @@ A learner can configure a workload, run a deterministic simulation, inspect requ
 **Goal:** cover the optimization techniques used in modern inference stacks.
 
 ### Labs
+
 - [ ] Weight-only and activation quantization trade-offs.
 - [ ] Quantization-aware memory and throughput models.
 - [x] Speculative decoding and acceptance rate.
@@ -177,6 +191,7 @@ A learner can configure a workload, run a deterministic simulation, inspect requ
 - [ ] Cost, throughput and latency trade-off explorer.
 
 ### Phase exit criteria
+
 Each optimization has a clear baseline, adjustable variables, explanation of trade-offs and a fidelity label. No performance claim is made without a documented measurement or explicitly identified analytical model.
 
 ---
@@ -201,6 +216,7 @@ Each optimization has a clear baseline, adjustable variables, explanation of tra
 - [ ] Clear handling of old or incompatible config versions.
 
 ### Phase exit criteria
+
 A learner can discover, launch, customize, compare, reset, save locally and share supported experiments without needing to understand internal routes or code.
 
 ---
@@ -256,6 +272,7 @@ Phase 4 and Phase 5 advanced capabilities may continue after v1 unless the produ
 - [ ] Localization and additional learning formats.
 
 ### Phase exit criteria
+
 Community and integration features have security, privacy, moderation, compatibility and maintenance plans. These capabilities are additive and must not compromise the core browser-first learning experience.
 
 ---

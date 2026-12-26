@@ -49,6 +49,7 @@ Use existing repository conventions and established project dependencies. Prefer
 ## Components and abstractions
 
 Before creating a helper/component/hook, ask:
+
 1. Is this logic used in more than one place?
 2. Does the abstraction communicate a real domain concept?
 3. Does it reduce complexity for callers?

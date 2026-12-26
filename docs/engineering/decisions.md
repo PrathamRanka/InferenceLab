@@ -10,4 +10,5 @@ Add one dated ADR for each significant decision under engineering/adr.
 - Docs as source of truth: update product and lab docs in the same PR as material feature changes.
 
 ## ADR template
+
 Date and status; context and problem; decision; alternatives; consequences and follow-up.
