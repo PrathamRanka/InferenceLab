@@ -60,6 +60,10 @@ export default function ServingLabPage() {
 
   const visibleEvents = result?.events.slice(0, cursor + 1) ?? [];
   const currentEvent = visibleEvents.at(-1) ?? null;
+  // Completion is a property of the trace position, not a second independent state.
+  const traceComplete = Boolean(
+    result && result.events.length > 0 && cursor >= result.events.length - 1,
+  );
 
   const live = useMemo(() => {
     const active = new Set<string>();
@@ -180,7 +184,7 @@ export default function ServingLabPage() {
             {runState === "idle" && "NO SIMULATION RUNNING"}
             {runState === "running" && "SIMULATION PLAYING"}
             {runState === "paused" && "SIMULATION PAUSED"}
-            {runState === "complete" && "TRACE COMPLETE"}
+            {traceComplete && "TRACE COMPLETE"}
           </div>
         </section>
 
@@ -544,10 +548,10 @@ export default function ServingLabPage() {
                   <h2>Run metrics</h2>
                 </div>
                 <span className="serving-console-tag">
-                  {runState === "complete" ? "FINAL RESULT" : "AVAILABLE AFTER RUN"}
+                  {traceComplete ? "FINAL RESULT" : "AVAILABLE AFTER RUN"}
                 </span>
               </div>
-              {runState !== "complete" || !result ? (
+              {!traceComplete || !result ? (
                 <div className="serving-metrics-placeholder">
                   <Gauge size={17} />
                   <span>
