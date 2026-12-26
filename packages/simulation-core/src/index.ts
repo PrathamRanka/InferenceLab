@@ -9,3 +9,13 @@ export type {
   SimulationRequest,
   SimulationResult,
 } from "./types";
+
+export {
+  applyRope,
+  calculateSampling,
+  calculateToyAttention,
+  createToyEmbedding,
+  estimatePrefillDecode,
+  tokenizeIllustratively,
+} from "./llm-fundamentals";
+export type { AttentionResult, PrefillDecodeEstimate, SamplingInput, TokenPiece, TokenProbability } from "./llm-fundamentals";

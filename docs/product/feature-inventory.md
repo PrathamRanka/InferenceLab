@@ -38,33 +38,35 @@ Fidelity labels:
 
 | Feature | Status | Priority | Phase | Notes |
 |---|---|---:|---:|---|
-| Learning home/dashboard | Planned | P1 | 1 | Clear entry point and recommended learning path. |
-| Topic and lab catalogue | Planned | P1 | 1 | Search, filters, tags, difficulty and prerequisites. |
-| Guided learning paths | Planned | P1 | 1 | Ordered learning journey with prerequisite links. |
-| Lab detail/workspace shell | Partial | P1 | 1 | Initial experiment surfaces exist; reusable complete lab shell remains. |
-| Lab registry and typed schemas | Planned | P1 | 1 | Dynamic discovery and control generation. |
-| Lab explanations and glossary | Planned | P1 | 1 | Concept, intuition, equation and terminology. |
+| Learning home/dashboard | Implemented | P1 | 1 | `/learn` provides two guided paths and a searchable lesson catalogue. |
+| Topic and lab catalogue | Implemented | P1 | 1 | Search, learning-path filter, prerequisites, duration and fidelity labels. |
+| Guided learning paths | Implemented | P1 | 1 | Two ordered paths link into the lesson sequence. |
+| Lab detail/workspace shell | Implemented | P1 | 1 | Shared responsive lesson workspace with objective, interactive experiment, explanation, concepts, challenge and next lesson. |
+| Lab registry and typed schemas | Partial | P1 | 1 | Typed curriculum metadata registry; experiment controls currently use explicit per-lab renderers. |
+| Lab explanations and glossary | Implemented | P1 | 1 | Every LLM lesson includes explanations and key concepts; formula details appear in analytical labs. |
 | Guided challenges | Planned | P2 | 1/5 | Tasks, hints and expected observations. |
 | Learning progress | Planned | P2 | 5 | Local-first progress before any account system. |
-| Search and filtering | Planned | P1 | 1/5 | Catalogue and playground discovery. |
+| Search and filtering | Implemented | P1 | 1/5 | `/learn` supports text search and learning-path filtering. |
 
 ## LLM fundamentals
 
 | Feature / lab | Status | Priority | Phase | Fidelity target |
 |---|---|---:|---:|---|
-| Tokenization and token IDs | Planned | P1 | 1 | Conceptual |
-| Embeddings and vector dimensions | Planned | P1 | 1 | Conceptual |
-| Transformer block walkthrough | Planned | P1 | 1 | Conceptual |
-| Self-attention Q/K/V | Planned | P1 | 1 | Analytical |
-| Causal masking | Planned | P1 | 1 | Conceptual |
-| Positional encoding and RoPE | Planned | P1 | 1 | Conceptual |
-| Logits and next-token probabilities | Planned | P1 | 1 | Analytical |
-| Greedy and sampling strategies | Planned | P1 | 1 | Analytical |
-| Temperature, top-k and top-p | Planned | P1 | 1 | Analytical |
-| Prefill versus decode | Planned | P1 | 1 | Conceptual |
-| KV cache lifecycle | Planned | P1 | 1/2 | Analytical |
-| Context length implications | Planned | P1 | 1 | Analytical |
+| Tokenization and token IDs | Implemented | P1 | 1 | Conceptual; transparent illustrative tokenizer, explicitly not model BPE. |
+| Embeddings and vector dimensions | Implemented | P1 | 1 | Conceptual; deterministic toy vectors, not trained embeddings. |
+| Transformer block walkthrough | Implemented | P1 | 1 | Conceptual decoder block data-flow walkthrough. |
+| Self-attention Q/K/V | Implemented | P1 | 1 | Analytical toy scaled dot-product attention. |
+| Causal masking | Implemented | P1 | 1 | Analytical causal attention mask with toggle. |
+| Positional encoding and RoPE | Implemented | P1 | 1 | Analytical rotary pair transform. |
+| Logits and next-token probabilities | Implemented | P1 | 1 | Analytical softmax probability distribution over fixed toy logits. |
+| Greedy and sampling strategies | Implemented | P1 | 1 | Analytical greedy, temperature, top-k and top-p filters. |
+| Temperature, top-k and top-p | Implemented | P1 | 1 | Analytical controls and normalized filtered probability output. |
+| Prefill versus decode | Implemented | P1 | 1 | Analytical two-stage estimate with explicitly hypothetical rates. |
+| KV cache lifecycle | Partial | P1 | 1/2 | Dense KV memory estimator and explanation; allocation/release lifecycle visualization remains for Phase 3. |
+| Context length implications | Implemented | P1 | 1 | Dense KV memory estimate responds to context and concurrency. |
 | Precision and quantization basics | Planned | P1 | 1/2 | Analytical |
+| Prefill versus decode stages | Implemented | P1 | 1 | Analytical | Separate hypothetical stage-rate estimate with disclosed assumptions. |
+| Context length and dense KV cache sizing | Implemented | P1 | 1 | Analytical | Adjustable dense allocation estimate; lifecycle remains Phase 3. |
 
 ## GPU, memory and kernels
 

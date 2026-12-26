@@ -7,13 +7,13 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 ## A. LLM foundations
 | ID | Lab | Core question | Fidelity | Status |
 |---|---|---|---|---|
-| LLM-01 | Tokens and tokenization | How does text become token IDs? | Conceptual | Planned |
-| LLM-02 | Embeddings | How do token IDs map to vectors? | Conceptual | Planned |
-| LLM-03 | Transformer block | What happens inside a layer? | Conceptual | Planned |
-| LLM-04 | Self-attention | How are Q, K and V combined? | Conceptual | Planned |
-| LLM-05 | Causal masking | Why are future positions masked? | Conceptual | Planned |
-| LLM-06 | Positional information | How is token order represented? | Conceptual | Planned |
-| LLM-07 | Sampling | How do temperature, top-k and top-p change selection? | Analytical / conceptual | Planned |
+| LLM-01 | Tokens and tokenization | How does text become token IDs? | Conceptual | Implemented |
+| LLM-02 | Embeddings | How do token IDs map to vectors? | Conceptual | Implemented |
+| LLM-03 | Transformer block | What happens inside a layer? | Conceptual | Implemented |
+| LLM-04 | Self-attention | How are Q, K and V combined? | Analytical / conceptual | Implemented |
+| LLM-05 | Causal masking | Why are future positions masked? | Analytical / conceptual | Implemented |
+| LLM-06 | Positional information / RoPE | How is token order represented? | Analytical / conceptual | Implemented |
+| LLM-07 | Logits and sampling | How do temperature, top-k and top-p change selection? | Analytical | Implemented |
 
 ## B. GPU and memory
 | ID | Lab | Core question | Fidelity | Status |
