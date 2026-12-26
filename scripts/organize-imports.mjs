@@ -27,7 +27,7 @@ let editsApplied = 0;
 for (const configPath of configFiles) {
   const config = ts.readConfigFile(configPath, ts.sys.readFile);
   if (config.error) {
-    console.warn(\`Skipping \${configPath}: unable to read TypeScript config.\`);
+    console.warn(`Skipping ${configPath}: unable to read TypeScript config.`);
     continue;
   }
 
@@ -90,6 +90,6 @@ for (const configPath of configFiles) {
 }
 
 console.log(
-  \`Import cleanup complete: updated \${changedFiles} files across \${configFiles.length} TypeScript projects (\${editsApplied} edits).\n\` +
+  `Import cleanup complete: updated ${changedFiles} files across ${configFiles.length} TypeScript projects (${editsApplied} edits).\n` +
     "Uses the TypeScript language service to remove unused imports and organize import declarations.",
 );
