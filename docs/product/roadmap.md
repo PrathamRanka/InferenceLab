@@ -220,7 +220,7 @@ A learner can discover, launch, customize, compare, reset, save locally and shar
 - [ ] Verify all documentation links and catalogue statuses.
 - [ ] Validate numerical examples independently.
 - [ ] Optional measured benchmark ingestion with environment metadata.
-- [ ] Deployment, rollback and release checklist.
+- [x] Deployment and rollback runbook documented; production deployment and rollback drill remain unverified.
 - [ ] Public product documentation and getting-started guide.
 - [ ] Final v1 acceptance review against the PRD.
 
@@ -245,14 +245,14 @@ Phase 4 and Phase 5 advanced capabilities may continue after v1 unless the produ
 **Priority:** P3  
 **Goal:** grow beyond a single-user browser learning tool.
 
-- [ ] Optional accounts and cross-device progress sync.
-- [ ] Community-contributed labs with review and versioning.
-- [ ] Instructor/course paths and cohort progress.
-- [ ] Real hardware benchmark dataset and reproducible run uploads.
-- [ ] Integrations with selected inference engines and profiling tools.
+- [ ] Optional accounts and cross-device progress sync. Deferred pending an explicit identity, privacy, retention, deletion and security decision.
+- [ ] Community-contributed labs with review and versioning. Versioned metadata validation and a trusted-runtime contribution policy are in place; a hosted submission/review workflow remains.
+- [ ] Instructor/course paths and cohort progress. A course-path metadata schema exists; instructor dashboards, cohort membership and progress reporting remain.
+- [ ] Real hardware benchmark dataset and reproducible run uploads. A measured-run schema and provenance policy exist; no measured dataset or upload workflow is bundled.
+- [ ] Integrations with selected inference engines and profiling tools. A typed engine-adapter contract exists; no engine adapter is implemented.
 - [ ] Advanced multi-GPU and distributed serving labs.
 - [ ] Collaboration and shared experiment sessions.
-- [ ] Public API or SDK for third-party lab definitions.
+- [ ] Public API or SDK for third-party lab definitions. The versioned lab SDK package and validation schemas exist; a hosted public API and publishing process remain.
 - [ ] Localization and additional learning formats.
 
 ### Phase exit criteria
