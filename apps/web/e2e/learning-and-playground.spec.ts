@@ -21,6 +21,31 @@ test("learner can search the curriculum and open a tokenization lesson", async (
   await expect(page.locator(".llm-stat-row strong")).toHaveText("6");
 });
 
+test("LLM lesson challenges and completion progress persist locally", async ({
+  page,
+}) => {
+  await page.goto("/learn/tokenization");
+  await expect(page.getByText("Lesson not marked complete yet.")).toBeVisible();
+  await page.getByText("Reveal a hint").click();
+  await expect(page.getByText(/same word with and without punctuation/)).toBeVisible();
+  await page.getByRole("button", { name: "Mark lesson complete" }).click();
+  await expect(
+    page.getByText("Lesson completion saved in this browser."),
+  ).toBeVisible();
+
+  await page.goto("/learn");
+  await expect(
+    page.getByText("1 of 10 lessons completed on this device."),
+  ).toBeVisible();
+  await expect(
+    page.locator('a.learn-card[href="/learn/tokenization"]'),
+  ).toContainText("COMPLETED");
+  await page.reload();
+  await expect(
+    page.getByText("1 of 10 lessons completed on this device."),
+  ).toBeVisible();
+});
+
 test("learner can run a schema-driven quantization experiment", async ({ page }) => {
   await page.goto("/playground");
   await page.getByLabel("Choose experiment").selectOption("quantization");
