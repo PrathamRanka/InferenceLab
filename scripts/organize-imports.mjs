@@ -67,6 +67,7 @@ for (const configPath of configFiles) {
     const changes = ts.organizeImports(
       { type: "file", fileName: absolutePath },
       { convertTabsToSpaces: true, tabSize: 2, indentSize: 2, newLineCharacter: "\n" },
+      {},
       service,
     );
 
