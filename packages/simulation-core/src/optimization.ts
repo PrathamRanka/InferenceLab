@@ -413,7 +413,7 @@ export function calculateOptimizationExperiment(
         { label: "Latency target", value: targetLatencyMs, unit: "ms" },
       ],
       explanation:
-        "This is a capacity and unit-cost calculator using user-supplied throughput and cloud price assumptions. It is not a cloud price quote or an SLO prediction. Throughput is treated as sustained aggregate output-token rate; prompt processing, queueing, idle capacity, discounts and failures are not modeled.",
+        "This is a capacity and unit-cost calculator using user-supplied throughput and cloud price assumptions. It is not a cloud price quote or an SLO prediction. Prefill and output throughput are separate sustained aggregate rates; queueing, idle capacity, discounts and failures are not modeled.",
       formula:
         "cost per million output tokens = GPU count × hourly price ÷ (aggregate output tokens/s × 3600 ÷ 1,000,000)",
       fidelity: "Analytical estimate",
