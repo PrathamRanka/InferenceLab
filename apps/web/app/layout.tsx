@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
+import "./redesign.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({
@@ -10,9 +12,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "InferenceLab — Learn inference by experimenting",
+  title: {
+    default: "InferenceLab — Understand the systems behind every token",
+    template: "%s · InferenceLab",
+  },
   description:
-    "An interactive playground for understanding GPU memory, LLM serving, and inference performance.",
+    "An interactive learning and experimentation environment for understanding LLM inference, GPU systems, memory, kernels and serving.",
 };
 
 export default function RootLayout({
@@ -20,7 +25,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }
