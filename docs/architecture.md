@@ -6,7 +6,6 @@ InferenceLab is a browser-first learning environment for LLM inference engineeri
 
 - `apps/web` owns routing, presentation, user interaction and browser persistence.
 - `packages/simulation-core` owns framework-independent calculations and, later, discrete-event simulation.
-- `packages/hardware-profiles` will hold sourced hardware specifications.
 - `content/` will hold lessons and guided experiments.
 
 ## Rules
@@ -14,8 +13,8 @@ InferenceLab is a browser-first learning environment for LLM inference engineeri
 1. Simulation logic must not import React, Next.js or browser UI modules.
 2. UI components configure and visualize domain models; they do not own performance formulas.
 3. Domain helpers should be narrow and named after the inference concept they implement.
-4. Do not add generic utility abstractions that duplicate functionality from established libraries.
-5. Do not reimplement graph editing, charting, schema validation or state management primitives.
+4. Prefer mature libraries for graph editing, charting, schema validation and state management. Do not recreate their primitives.
+5. Avoid generic helper collections. Add a helper only when it represents a concrete domain operation and has a real caller.
 6. Distinguish formulas, analytical estimates and measured benchmarks in both types and UI copy.
 
 ## Browser execution
