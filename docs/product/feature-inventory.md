@@ -46,7 +46,7 @@ Fidelity labels:
 | Lab registry and typed schemas | Partial     |       P1 |     1 | Typed curriculum metadata registry; experiment controls currently use explicit per-lab renderers.                            |
 | Lab explanations and glossary  | Implemented |       P1 |     1 | Every LLM lesson includes explanations and key concepts; formula details appear in analytical labs.                          |
 | Guided challenges              | Partial     |       P2 |   1/5 | Every playground experiment has a challenge, hint and expected observation; per-lesson completion tracking remains.          |
-| Learning progress              | Partial     |       P2 |     5 | Playground challenge completion is browser-local; lesson/course progress is not tracked.                                     |
+| Learning progress              | Implemented |       P2 |     5 | Completed LLM lessons and playground experiment challenges persist in browser local storage; no account sync or grading.      |
 | Search and filtering           | Implemented |       P1 |   1/5 | `/learn` supports text search and learning-path filtering.                                                                   |
 
 ## LLM fundamentals
