@@ -323,6 +323,7 @@ export function calculateOptimizationExperiment(
     const tokenThroughput = positive(values, "tokenThroughput");
     const schedulerOverheadMs = positive(values, "schedulerOverheadMs");
     const continuousEfficiency = positive(values, "continuousEfficiency");
+    const continuousJoinIntervalMs = positive(values, "continuousJoinIntervalMs");
     const tokensPerBatch = batchSize * (promptTokens + outputTokens);
     const staticFillWaitMs = ((batchSize - 1) / arrivalRate) * 500;
     const continuousFillWaitMs = 500 / arrivalRate;
@@ -361,7 +362,7 @@ export function calculateOptimizationExperiment(
         },
       ],
       explanation:
-        "This is a deliberately simplified comparison. Static batching waits for a full batch; the continuous case uses a user-supplied join-wait and throughput-efficiency assumption. It does not implement token-level scheduling, sequence admission, preemption or a production engine scheduler.",
+        "This is a deliberately simplified comparison. Static batching waits for a full batch; the continuous case uses a user-supplied scheduler join interval and throughput-efficiency assumption. It does not implement token-level scheduling, sequence admission, preemption or a production engine scheduler.",
       formula:
         "static wait ≈ (batch size − 1) ÷ arrival rate ÷ 2; service time = batch tokens ÷ assumed throughput + scheduler overhead",
       fidelity: "Analytical estimate",
