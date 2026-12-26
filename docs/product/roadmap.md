@@ -178,17 +178,17 @@ A learner can configure a workload, run a deterministic simulation, inspect requ
 
 ### Labs
 
-- [ ] Weight-only and activation quantization trade-offs.
-- [ ] Quantization-aware memory and throughput models.
+- [x] Weight-only and activation quantization trade-offs (analytical storage, metadata and normalized error proxy).
+- [x] Quantization-aware memory and throughput models (user-supplied bandwidth and overhead assumptions).
 - [x] Speculative decoding and acceptance rate.
 - [x] Prefix caching and prompt caching.
 - [x] Chunked prefill.
 - [x] LoRA adapter loading and adapter-aware routing.
 - [x] Disaggregated prefill and decode.
 - [x] Expert routing and MoE serving concepts.
-- [ ] Parallelism strategies and communication trade-offs.
-- [ ] Batching and scheduler policy comparisons.
-- [ ] Cost, throughput and latency trade-off explorer.
+- [x] Tensor-parallel compute and collective communication trade-off model (analytical).
+- [x] Static and continuous batching assumption comparison (analytical, not token-level scheduling).
+- [x] Cost, throughput and latency trade-off explorer (user-supplied rates and GPU-hour price).
 
 ### Phase exit criteria
 
@@ -208,16 +208,16 @@ Each optimization has a clear baseline, adjustable variables, explanation of tra
 - [x] Shareable, versioned experiment configurations.
 - [x] Export/import experiment JSON with validation.
 - [x] Download results as CSV or JSON where appropriate.
-- [ ] Charts and traces with accessible textual alternatives.
-- [ ] Learning progress and completed lab state.
-- [ ] Guided challenges and expected-observation hints.
+- [x] Relative metric chart with accessible name and equivalent textual metric list.
+- [x] Browser-local challenge completion progress (learner-marked, not graded).
+- [x] Guided challenge, revealable hint and expected-observation guidance for every experiment.
 - [x] Saved local experiments with clear browser-local persistence disclosure.
 - [x] Deep links to a lab and encoded experiment configuration.
-- [ ] Clear handling of old or incompatible config versions.
+- [x] Versionless legacy configuration migration and clear rejection of unknown keys/future schema versions.
 
 ### Phase exit criteria
 
-A learner can discover, launch, customize, compare, reset, save locally and share supported experiments without needing to understand internal routes or code.
+A learner can discover, launch, customize, compare, reset, save locally and share supported experiments without needing to understand internal routes or code. Every experiment provides a guided challenge and accessible result summary; completion state is clearly browser-local and self-reported.
 
 ---
 
