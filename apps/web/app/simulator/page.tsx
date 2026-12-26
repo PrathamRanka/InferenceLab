@@ -40,17 +40,11 @@ export default function SimulatorPage() {
   return (
     <main className="module-layout">
       <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Workflow size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <Link className="back-link" href="/">
-          <ArrowLeft size={14} /> Overview
-        </Link>
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+          <span aria-hidden="true">/</span>
+          <span>Architecture explorer</span>
+        </nav>
       </header>
       <section className="module-content simulator-page">
         <div className="eyebrow">INFERENCE SYSTEMS / ARCHITECTURE EXPLORER</div>
