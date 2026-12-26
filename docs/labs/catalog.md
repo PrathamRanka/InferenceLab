@@ -50,6 +50,7 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | INF-09 | Admission and preemption         | How does a server react to memory pressure?       | Simulated               | Partial     |
 | INF-10 | Request traces and timeline      | What happened to each request and when?           | Simulated               | Implemented |
 | INF-11 | Tensor parallelism and multi-GPU | How do sharding and communication affect serving? | Analytical              | Implemented |
+| INF-12 | Interactive trace playback | How do request states change as scheduler events occur? | Simulated | Implemented |
 
 ## D. Kernels and optimization
 
@@ -93,6 +94,15 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | Challenge hints and expected observations    | Implemented | Per experiment         | Hints are learner-revealed; completion is self-reported                                                          |
 | Challenge completion progress                | Implemented | Browser-local          | Completion state remains on the current device and is not an assessment                                          |
 | Saved experiment configurations              | Implemented | Browser-local          | No account or cross-device synchronization                                                                       |
+
+## Next simulator milestones
+
+| Milestone | Status | Scope |
+| --- | --- | --- |
+| Graph editing | Planned | Editable serving nodes, connections, topology validation and saved graph configurations |
+| Discrete-event execution | Planned | Virtual-time event queue, deterministic event scheduling, stepping, pause/resume and cancellation |
+
+The serving UI currently plays back a precomputed deterministic trace. It is not an editable graph simulator or a discrete-event engine.
 
 ## Truth about current implementation
 
