@@ -17,7 +17,7 @@ test("learner can search the curriculum and open a tokenization lesson", async (
   await expect(
     page.getByRole("heading", { name: "Tokens and tokenization" }),
   ).toBeVisible();
-  await page.getByLabel("Prompt").fill("A new prompt, 42!");
+  await page.getByRole("textbox", { name: "Prompt" }).fill("A new prompt, 42!");
   await expect(page.locator(".llm-stat-row strong")).toHaveText("6");
 });
 
