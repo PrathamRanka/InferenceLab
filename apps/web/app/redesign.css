@@ -3428,3 +3428,14 @@ textarea:focus {
 .section-kicker {
   color: #9f351a;
 }
+
+
+/* WCAG AA foregrounds for the learning route on the paper surface. */
+.page-breadcrumbs > span,
+.module-title-row > span,
+.module-lead {
+  color: #50574f;
+}
+.eyebrow {
+  color: #8f3018;
+}
