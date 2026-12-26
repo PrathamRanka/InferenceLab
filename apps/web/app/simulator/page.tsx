@@ -60,8 +60,8 @@ export default function SimulatorPage() {
         </div>
         <p className="module-lead">
           Explore the components involved in a basic LLM inference request. This is a
-          guided architecture preview. Graph editing and the full discrete-event serving
-          simulator are planned, not available yet.
+          guided architecture overview. Open the Serving Lab to edit a topology and run an
+          educational discrete-event simulation.
         </p>
         <div className="architecture-panel">
           <div className="architecture-panel-head">
@@ -91,8 +91,8 @@ export default function SimulatorPage() {
           <div className="architecture-empty">
             <Workflow size={22} />
             <p>
-              Graph editing and discrete-event execution are the next simulator
-              milestones.
+              This overview is static. The Serving Lab contains the editable topology model
+              and request-level discrete-event simulation.
             </p>
             <span>NO SIMULATION RUNNING</span>
           </div>
