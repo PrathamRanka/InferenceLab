@@ -56,7 +56,7 @@ describe("runServingSimulation", () => {
     });
     expect(progress.every((event) => event.activeRequests <= 3)).toBe(true);
     expect(progress.every((event) => event.queuedRequests >= 0)).toBe(true);
-    expect(progress.every((event) => event.generatedRequests >= event.activeRequests + event.queuedRequests)).toBe(true);
+    expect(progress.every((event) => event.generatedRequests === event.activeRequests + event.queuedRequests + event.completedRequests)).toBe(true);
   });
 
   it("supports cooperative cancellation between event-loop yields", async () => {
