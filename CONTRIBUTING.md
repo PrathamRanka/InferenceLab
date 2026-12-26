@@ -25,6 +25,38 @@ Read [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md) first. The docs
 - Do not mark planned labs as implemented based on static UI.
 - Every visible control must perform its advertised action.
 
+## Formatting and quality gates
+
+Prettier is the repository-wide formatter. The root `.prettierrc.json` and `.editorconfig` define the shared style.
+
+After cloning, run:
+
+```bash
+pnpm install
+```
+
+The install step configures the tracked Git pre-commit hook. It formats staged supported files and runs the repository formatting check before allowing a commit.
+
+Useful commands:
+
+```bash
+pnpm format          # Format every supported repository file
+pnpm format:check    # Check formatting without changing files
+pnpm hooks:install   # Install the tracked Git hook again if needed
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:e2e
+pnpm build
+pnpm check           # Format check, lint, typecheck and unit tests
+make format          # Same as pnpm format
+make check           # Same as pnpm check
+```
+
+Pull-request CI runs Prettier over the entire repository and commits formatting fixes to same-repository PR branches before running lint, typecheck, tests and build. CI then verifies formatting. A PR from a fork is checked but not modified by the workflow because GitHub does not grant it write access.
+
+Prettier handles formatting and indentation. ESLint, TypeScript, unit tests and Playwright handle different classes of correctness. Formatting does not fix broken logic or guarantee that code is well-designed. Keep functions small, name concepts clearly, avoid compressed one-line JSX and add tests for behavior.
+
 ## Community lab contributions
 
 Community lab metadata must validate against `@inferencelab/lab-sdk`. Include stable IDs, semantic version, prerequisites, control defaults, formula, assumptions, limitations, tests and fidelity. Executable runtime code must be reviewed and bundled as trusted application code. Do not submit JavaScript in JSON or ask the browser to execute remote code. Benchmark claims require measured provenance and the metadata described in [the benchmark policy](docs/ecosystem/benchmark-data.md).
@@ -40,9 +72,4 @@ Requirements: Node.js 24 and pnpm.
 ```bash
 pnpm install
 pnpm dev
-pnpm lint
-pnpm typecheck
-pnpm test
-pnpm test:e2e
-pnpm build
 ```
