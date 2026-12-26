@@ -42,8 +42,6 @@ export interface ExperimentDefinition {
   formula: string;
   explanation: string;
   challenge: string;
-  challengeHint?: string;
-  expectedObservation?: string;
 }
 
 const precisionOptions = [
