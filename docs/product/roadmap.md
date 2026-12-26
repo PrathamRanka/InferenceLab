@@ -98,23 +98,23 @@ A learner can follow a coherent foundations path, run every Phase 1 lab, change 
 **Goal:** teach the hardware and numerical mechanics that shape inference performance.
 
 ### GPU and memory labs
-- [ ] GPU architecture: SMs, CUDA cores, Tensor Cores, warps and thread blocks.
-- [ ] GPU memory hierarchy: registers, shared memory, L1/L2 and HBM.
-- [ ] Weight memory calculator across supported precisions.
-- [ ] KV cache calculator with GQA/MQA and configurable KV precision.
+- [x] GPU execution hierarchy: SMs, warps and thread blocks (conceptual; CUDA/Tensor Core architecture details remain conceptual).
+- [x] GPU memory hierarchy: registers, shared memory, L1/L2 and HBM (conceptual).
+- [x] Weight memory calculator across FP32, FP16, BF16, INT8 and INT4 raw storage.
+- [x] KV cache calculator with configurable KV precision and KV-head count for GQA/MQA shapes.
 - [ ] Memory overhead and capacity budgeting, with explicit exclusions.
-- [ ] Memory bandwidth and arithmetic intensity.
-- [ ] Compute throughput, FLOPs and utilization.
-- [ ] Roofline model explorer.
-- [ ] Occupancy and resource constraints.
-- [ ] Tensor layouts, strides and memory coalescing.
+- [x] Memory bandwidth and arithmetic intensity roofline model (user-supplied assumptions).
+- [x] Compute throughput, FLOPs and utilization ceiling (analytical).
+- [x] Roofline model explorer.
+- [x] Illustrative occupancy and resource constraints calculator.
+- [x] Simplified lane-stride memory coalescing explorer.
 
 ### Kernel labs
-- [ ] Matrix multiplication and tiled GEMM.
+- [x] Tiled GEMM tile-count and operand-reuse model.
 - [ ] Attention operation and memory traffic.
-- [ ] FlashAttention IO-aware tiling explanation.
+- [x] FlashAttention IO-aware tiling explanation (conceptual only).
 - [ ] Kernel launch overhead.
-- [ ] Kernel fusion and intermediate tensor traffic.
+- [x] Kernel fusion and intermediate tensor traffic explanation (conceptual only).
 - [ ] Shared-memory tiling and data reuse.
 - [ ] Quantization formats, scales, zero points and error trade-offs.
 
@@ -129,25 +129,25 @@ Each lab explains the hardware mechanism, exposes meaningful inputs, provides te
 **Goal:** make request serving and runtime trade-offs explorable with a validated educational simulator.
 
 ### Serving and runtime labs
-- [ ] Request lifecycle from arrival through completion.
-- [ ] Static batching versus continuous batching.
-- [ ] Request queueing, service rate and arrival rate.
-- [ ] Prefill and decode scheduling.
-- [ ] Time to first token (TTFT), time per output token (TPOT), inter-token latency (ITL) and end-to-end latency.
-- [ ] Throughput, concurrency and tail latency.
-- [ ] KV cache allocation, fragmentation and paging.
-- [ ] Admission control, queue limits and overload behavior.
-- [ ] Preemption and request resumption.
+- [x] Request lifecycle trace from arrival through completion/rejection (simplified simulator).
+- [ ] Static batching versus production-faithful continuous batching (basic policy selector exists; token-level continuous scheduling remains).
+- [x] Synthetic request arrivals, FIFO queue and configurable service-rate assumptions (simplified).
+- [x] Prefill and decode stages in the simplified simulator.
+- [x] TTFT, average TPOT/ITL proxy and end-to-end latency; full ITL distribution remains.
+- [x] Throughput, active concurrency and P50/P95 latency in the synthetic workload.
+- [ ] KV cache fragmentation and production paging (fixed-size KV block accounting exists; allocator behavior remains).
+- [x] Admission control and KV-capacity rejection in the educational simulator.
+- [ ] Preemption and request resumption (not implemented in the UI).
 - [ ] Fair scheduling and tenant isolation.
-- [ ] Tensor and pipeline parallelism concepts.
-- [ ] Multi-GPU communication overhead.
+- [x] Tensor parallelism concept explanation; pipeline parallelism remains planned.
+- [ ] Multi-GPU communication overhead simulation (conceptual explanation only).
 
 ### Simulator product requirements
 - [ ] Typed workload and model configuration.
 - [ ] Deterministic seed and reproducible scenarios.
 - [ ] Progress and cancellation that actually work.
-- [ ] Event timeline and request-level trace.
-- [ ] Queue, batch and KV cache visualizations.
+- [x] Event timeline and request-level trace.
+- [ ] Queue, batch and KV cache visualizations (trace and peak block metrics exist; dedicated live visualizations remain).
 - [ ] Metric definitions and aggregation rules visible in the UI.
 - [ ] Compare scenarios and explain trade-offs.
 - [ ] Model limitations and simplifications documented.
