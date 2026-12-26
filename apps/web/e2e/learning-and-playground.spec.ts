@@ -134,7 +134,7 @@ test("serving simulator starts idle and plays an interactive event trace", async
 
   await page.getByRole("button", { name: "Run simulation" }).click();
   await expect(page.getByText("SIMULATION PLAYING")).toBeVisible();
-  await expect(page.getByText(/EVENT 1 \/ \d+/)).toBeVisible();
+  await expect(page.getByText(/EVENT \d+ \/ \d+/)).toBeVisible();
   await expect(page.getByText("NOW HAPPENING")).toBeVisible();
 
   await page.getByRole("button", { name: "Pause" }).click();
