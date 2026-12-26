@@ -98,9 +98,17 @@ export default function ServingGraphEditor() {
         </aside>
         <div className="serving-graph-canvas" onDragOver={(event) => event.preventDefault()} onDrop={(event) => {
           event.preventDefault();
+          const rect = event.currentTarget.getBoundingClientRect();
+          const moving = event.dataTransfer.getData("application/inferencelab-move");
+          if (moving) {
+            const x = Math.max(8, Math.min(rect.width - 174, event.clientX - rect.left - 82));
+            const y = Math.max(8, Math.min(rect.height - 74, event.clientY - rect.top - 34));
+            setNodes((current) => current.map((node) => node.id === moving ? { ...node, x, y } : node));
+            setDragging(null);
+            return;
+          }
           const kind = event.dataTransfer.getData("application/inferencelab-node") as NodeKind;
           if (!PALETTE.includes(kind)) return;
-          const rect = event.currentTarget.getBoundingClientRect();
           addNode(kind, event.clientX - rect.left, event.clientY - rect.top);
         }}>
           <div className="serving-graph-canvas-meta"><span>WORKSPACE / TOPOLOGY-01</span><span>{nodes.length} NODES · {edges.length} LINKS</span></div>
