@@ -31,7 +31,7 @@ export function LearningCatalogue() {
       </select>
     </div>
     <div className="learn-catalogue">
-      {visibleLabs.map((lab, index) => <Link className="learn-card" href={`/learn/${lab.slug}`} key={lab.id}>
+      {visibleLabs.map((lab) => <Link className="learn-card" href={`/learn/${lab.slug}`} key={lab.id}>
         <span className="learn-card-index">{String(llmLabs.indexOf(lab) + 1).padStart(2, "0")}</span>
         <div className="learn-card-copy"><span>{lab.id} · {lab.fidelity.toUpperCase()}</span><h3>{lab.title}</h3><p>{lab.summary}</p><small><Clock3 size={12} /> {lab.duration} <span>·</span> {lab.prerequisites.length ? `Requires ${lab.prerequisites.map((slug) => llmLabs.find((item) => item.slug === slug)?.title).join(", ")}` : "No prerequisites"}</small></div>
         <ArrowRight size={17} />
