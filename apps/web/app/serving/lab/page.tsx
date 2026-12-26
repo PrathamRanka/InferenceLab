@@ -97,13 +97,16 @@ export default function ServingLabPage() {
       return;
     }
 
-    const timer = window.setTimeout(() => {
-      const nextCursor = cursor + 1;
-      setCursor(nextCursor);
-      if (nextCursor >= result.events.length - 1) {
-        setRunState("complete");
-      }
-    }, Math.max(18, 105 / speed));
+    const timer = window.setTimeout(
+      () => {
+        const nextCursor = cursor + 1;
+        setCursor(nextCursor);
+        if (nextCursor >= result.events.length - 1) {
+          setRunState("complete");
+        }
+      },
+      Math.max(18, 105 / speed),
+    );
 
     return () => window.clearTimeout(timer);
   }, [runState, result, speed, cursor]);
