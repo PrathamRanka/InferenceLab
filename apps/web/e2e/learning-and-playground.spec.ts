@@ -9,7 +9,7 @@ test("learner can search the curriculum and open a tokenization lesson", async (
   await page.getByRole("link", { name: /Tokens and tokenization/ }).click();
   await expect(page.getByRole("heading", { name: "Tokens and tokenization" })).toBeVisible();
   await page.getByLabel("Prompt").fill("A new prompt, 42!");
-  await expect(page.getByText("6", { exact: true })).toBeVisible();
+  await expect(page.locator(".llm-stat-row strong")).toHaveText("6");
 });
 
 test("learner can run a schema-driven quantization experiment", async ({ page }) => {
