@@ -947,6 +947,7 @@ Core:
 - Prompt and output tokens per request.
 - Assumed aggregate token throughput.
 - Scheduler overhead.
+- Continuous-policy scheduler join interval.
 - Continuous-policy efficiency multiplier.
 
 Canvas and outputs:
@@ -958,7 +959,7 @@ Canvas and outputs:
 Fixed assumptions and exclusions:
 
 - This is an analytical comparison, not token-level continuous batching.
-- The continuous join-wait and throughput multiplier are explicit teaching assumptions.
+- The continuous scheduler join interval and throughput multiplier are explicit teaching assumptions.
 - Sequence admission, preemption, queue policy and production scheduler behavior are not implemented by this experiment.
 
 ### OPS-09 — Inference cost and throughput
