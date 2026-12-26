@@ -1,0 +1,5 @@
+{
+  "name":"inferencelab","private":true,"packageManager":"pnpm@12.16.1","engines":{"node":">=24.0.0"},
+  "scripts":{"dev":"pnpm --filter @inferencelab/web dev","build":"pnpm --filter @inferencelab/web build","lint":"pnpm --filter @inferencelab/web lint","typecheck":"pnpm --filter @inferencelab/web typecheck && pnpm --filter @inferencelab/simulation-core typecheck","test":"pnpm --filter @inferencelab/simulation-core test"},
+  "devDependencies":{"turbo":"^2.5.4","typescript":"^5.8.3"}
+}
