@@ -49,7 +49,6 @@ jobs:
             packages/simulation-core/tests/serving.test.ts \
             apps/web/app/gpu/architecture/page.tsx \
             apps/web/app/serving/lab/page.tsx
-          git rm .github/workflows/format-pr.yml
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
