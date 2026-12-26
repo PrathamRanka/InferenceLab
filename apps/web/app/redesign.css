@@ -3029,4 +3029,13 @@ textarea:focus {
   }
 }
 
-.experiment-success { margin:10px 0; padding:11px 13px; border:1px solid #cbdccf; border-radius:7px; color:#315d3c; background:#edf4ed; font-size:10px; line-height:1.6; }
+.experiment-success {
+  margin: 10px 0;
+  padding: 11px 13px;
+  border: 1px solid #cbdccf;
+  border-radius: 7px;
+  color: #315d3c;
+  background: #edf4ed;
+  font-size: 10px;
+  line-height: 1.6;
+}
