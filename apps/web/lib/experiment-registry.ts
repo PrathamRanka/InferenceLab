@@ -1044,6 +1044,35 @@ export const experimentRegistry: ExperimentDefinition[] = [
     challenge:
       "Increase tensor-parallel degree, then reduce interconnect bandwidth. Find when communication dominates.",
   },
+
+  {
+    id: "pipeline-parallelism",
+    title: "Pipeline parallelism trade-offs",
+    category: "Serving",
+    description: "Estimate pipeline fill/drain bubbles and inter-stage communication cost.",
+    objective: "Understand how microbatch count and stage count affect pipeline utilization.",
+    fidelity: "Analytical estimate",
+    tags: ["pipeline parallelism", "multi-GPU", "microbatching", "communication"],
+    prerequisites: ["Tensor parallelism trade-offs", "Serving fundamentals"],
+    controls: [
+      { key: "workTflops", label: "Compute work per microbatch", type: "range", min: 1, max: 1000, step: 1, unit: "TFLOP" },
+      { key: "microbatches", label: "Microbatch count", type: "range", min: 1, max: 128 },
+      { key: "pipelineStages", label: "Pipeline stages", type: "range", min: 1, max: 16 },
+      { key: "gpuCount", label: "Available GPUs", type: "range", min: 1, max: 16 },
+      { key: "computeTflopsPerGpu", label: "Assumed compute per GPU", type: "range", min: 10, max: 2000, step: 10, unit: "TFLOP/s" },
+      { key: "communicationMbPerBoundary", label: "Activation transfer per boundary", type: "range", min: 1, max: 4096, step: 1, unit: "MB" },
+      { key: "interconnectGbps", label: "Interconnect bandwidth", type: "range", min: 10, max: 1600, step: 10, unit: "Gbps" },
+      { key: "linkLatencyMs", label: "Link latency", type: "range", min: 0.01, max: 5, step: 0.01, unit: "ms" },
+    ],
+    defaults: { workTflops: 40, microbatches: 16, pipelineStages: 4, gpuCount: 8, computeTflopsPerGpu: 500, communicationMbPerBoundary: 32, interconnectGbps: 400, linkLatencyMs: 0.05 },
+    presets: [
+      { name: "Few microbatches", values: { workTflops: 40, microbatches: 4, pipelineStages: 4, gpuCount: 8, computeTflopsPerGpu: 500, communicationMbPerBoundary: 32, interconnectGbps: 400, linkLatencyMs: 0.05 } },
+      { name: "More microbatches", values: { workTflops: 40, microbatches: 32, pipelineStages: 4, gpuCount: 8, computeTflopsPerGpu: 500, communicationMbPerBoundary: 32, interconnectGbps: 400, linkLatencyMs: 0.05 } },
+    ],
+    formula: "pipeline compute time = stage time × (microbatches + stages − 1) + inter-stage communication",
+    explanation: "Simplified GPipe-style model with equal stage work and no communication/computation overlap. It excludes activation memory, 1F1B scheduling, stage imbalance, recomputation and topology.",
+    challenge: "Increase microbatch count while holding stage count fixed. Watch the fill/drain overhead relative to total pipeline work.",
+  },
   {
     id: "batching-comparison",
     title: "Batching policy comparison",
