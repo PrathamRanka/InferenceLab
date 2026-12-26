@@ -1,42 +1,28 @@
-import { ModulePage } from "@/components/module-page";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Gauge } from "lucide-react";
+import { OptimizationLab } from "@/components/optimization-lab";
+
+export const metadata = {
+  title: "Inference optimization lab",
+  description: "Explore quantization and batching trade-offs with interactive analytical models.",
+};
+
 export default function OptimizationPage() {
   return (
-    <ModulePage
-      index="03"
-      eyebrow="PERFORMANCE / OPTIMIZATION LAB"
-      title="Find the bottleneck."
-      description="Explore the decisions that shape inference performance. Compare configurations against the same workload and inspect the trade-offs."
-      items={[
-        {
-          title: "Static vs continuous batching",
-          description:
-            "Compare request scheduling and batch formation under variable arrivals.",
-          status: "planned",
-        },
-        {
-          title: "Quantization",
-          description:
-            "Explore memory savings and the performance assumptions behind lower precision.",
-          status: "planned",
-        },
-        {
-          title: "Paged KV cache",
-          description:
-            "Understand fixed-size blocks, allocation and internal fragmentation.",
-          status: "planned",
-        },
-        {
-          title: "Prefix caching",
-          description: "Explore reuse of shared prompt prefixes across requests.",
-          status: "planned",
-        },
-        {
-          title: "Chunked prefill",
-          description:
-            "Study the trade-off between long prompt processing and decode responsiveness.",
-          status: "planned",
-        },
-      ]}
-    />
+    <main className="module-layout optimization-page">
+      <section className="module-content">
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/"><ArrowLeft size={13}/> Overview</Link><span aria-hidden="true">/</span><span>Optimization</span>
+        </nav>
+        <header className="module-hero">
+          <div className="eyebrow"><span className="eyebrow-line"/> PERFORMANCE / OPTIMIZATION LAB</div>
+          <div className="module-title-row"><span>03</span><h1>Find the bottleneck.</h1></div>
+          <p className="module-lead">Explore the decisions that shape inference performance. Compare configurations and learn what each trade-off changes before reaching for a benchmark.</p>
+        </header>
+        <OptimizationLab />
+        <aside className="module-note"><Gauge size={16}/><span>These analytical models show storage estimates and conceptual scheduling behavior, not measured latency or throughput.</span></aside>
+        <Link className="module-next-link" href="/serving/lab">Explore the serving stack <ArrowRight size={15}/></Link>
+      </section>
+    </main>
   );
 }
