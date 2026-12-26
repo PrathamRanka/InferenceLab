@@ -261,7 +261,7 @@ export default function PlaygroundPage() {
         <div className="experiment-section-heading"><div><span className="section-kicker">BROWSER-LOCAL</span><h2>Save a configuration</h2></div><span>STAYS ON THIS DEVICE</span></div>
         <div className="save-config-row"><label className="sr-only" htmlFor="save-config-name">Configuration name</label><input id="save-config-name" value={saveName} onChange={(event) => setSaveName(event.target.value)} placeholder="Name this experiment" /><button type="button" className="reset-button" onClick={saveConfiguration}><Save size={13} /> Save current inputs</button></div>
         {saved.length > 0 && <div className="saved-config-list">{saved.map((item) => <div key={item.name}><button type="button" onClick={() => { selectExperiment(item.experimentId); setValues(item.values); }}>{item.name}<small>{getExperiment(item.experimentId).title}</small></button><button type="button" aria-label={`Delete saved configuration ${item.name}`} onClick={() => setSaved((current) => current.filter((savedItem) => savedItem.name !== item.name))}>Remove</button></div>)}</div>}
-        <p className="playground-footnote">Saved configurations and run history use this browser's local storage. They are not uploaded or synced.</p>
+        <p className="playground-footnote">Saved configurations and run history stay in local storage on this device. They are not uploaded or synced.</p>
       </section>
 
       <section className="experiment-saved-section">
