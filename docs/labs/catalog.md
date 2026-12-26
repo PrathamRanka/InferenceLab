@@ -78,6 +78,7 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | OPS-07 | Mixture-of-Experts routing    | How does expert load skew affect capacity?                   | Analytical  | Implemented |
 | OPS-08 | Batching policy comparison    | How do simplified static and continuous assumptions compare? | Analytical  | Implemented |
 | OPS-09 | Inference cost and throughput | How do GPU price and sustained throughput affect unit cost?  | Analytical  | Implemented |
+| OPS-10 | Pipeline parallelism | How do microbatches, fill/drain bubbles and inter-stage communication affect scaling? | Analytical | Implemented |
 
 ## F. Shared playground learning tools
 
