@@ -93,27 +93,27 @@ Fidelity labels:
 
 ## Inference serving and runtime
 
-| Feature / lab                        | Status      | Priority | Phase | Fidelity target                                                                              |
-| ------------------------------------ | ----------- | -------: | ----: | -------------------------------------------------------------------------------------------- |
-| Request lifecycle                    | Implemented |       P1 |     3 | Simulated                                                                                    |
-| Static batching                      | Partial     |       P1 |     3 | Simulated                                                                                    |
-| Continuous batching                  | Partial     |       P1 |     3 | Simulated                                                                                    |
-| Queueing and service rates           | Implemented |       P1 |     3 | Simulated                                                                                    |
-| TTFT, TPOT, ITL and E2E latency      | Partial     |       P1 |     3 | Simulated                                                                                    |
-| Throughput and tail latency          | Implemented |       P1 |     3 | Simulated                                                                                    |
-| KV allocation and fragmentation      | Partial     |       P1 |     3 | Simulated                                                                                    |
-| Paged KV cache                       | Partial     |       P1 |     3 | Conceptual/simulated                                                                         |
-| Admission control and overload       | Implemented |       P1 |     3 | Simulated                                                                                    |
-| Preemption and resumption            | Planned     |       P2 |     3 | Simulated                                                                                    |
-| Fair scheduling and tenant isolation | Planned     |       P2 |     3 | Simulated                                                                                    |
-| Tensor and pipeline parallelism      | Partial     |       P2 |     3 | Conceptual                                                                                   |
-| Multi-GPU communication              | Planned     |       P2 |   3/4 | Analytical                                                                                   |
-| Request traces and event timeline    | Implemented |       P1 |     3 | Simulated                                                                                    |
-| Interactive serving trace playback   | Implemented |       P1 |     3 | Browser playback of precomputed deterministic events; not discrete-event execution.          |
+| Feature / lab                        | Status      | Priority | Phase | Fidelity target                                                                                                                                                        |
+| ------------------------------------ | ----------- | -------: | ----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Request lifecycle                    | Implemented |       P1 |     3 | Simulated                                                                                                                                                              |
+| Static batching                      | Partial     |       P1 |     3 | Simulated                                                                                                                                                              |
+| Continuous batching                  | Partial     |       P1 |     3 | Simulated                                                                                                                                                              |
+| Queueing and service rates           | Implemented |       P1 |     3 | Simulated                                                                                                                                                              |
+| TTFT, TPOT, ITL and E2E latency      | Partial     |       P1 |     3 | Simulated                                                                                                                                                              |
+| Throughput and tail latency          | Implemented |       P1 |     3 | Simulated                                                                                                                                                              |
+| KV allocation and fragmentation      | Partial     |       P1 |     3 | Simulated                                                                                                                                                              |
+| Paged KV cache                       | Partial     |       P1 |     3 | Conceptual/simulated                                                                                                                                                   |
+| Admission control and overload       | Implemented |       P1 |     3 | Simulated                                                                                                                                                              |
+| Preemption and resumption            | Planned     |       P2 |     3 | Simulated                                                                                                                                                              |
+| Fair scheduling and tenant isolation | Planned     |       P2 |     3 | Simulated                                                                                                                                                              |
+| Tensor and pipeline parallelism      | Partial     |       P2 |     3 | Conceptual                                                                                                                                                             |
+| Multi-GPU communication              | Planned     |       P2 |   3/4 | Analytical                                                                                                                                                             |
+| Request traces and event timeline    | Implemented |       P1 |     3 | Simulated                                                                                                                                                              |
+| Interactive serving trace playback   | Implemented |       P1 |     3 | Browser playback of precomputed deterministic events; not discrete-event execution.                                                                                    |
 | Serving graph editor                 | Partial     |       P2 |     3 | Drag-and-drop palette, node repositioning, click-to-connect and node removal work locally; typed configuration, topology validation, persistence and execution remain. |
-| Discrete-event execution engine      | Planned     |       P1 |     3 | Virtual-time event queue, stepping, cancellation and event-driven state are not implemented. |
-| Deterministic scenarios and seeds    | Planned     |       P0 |   0/3 | Simulated                                                                                    |
-| Real cancellation and progress       | Planned     |       P0 |   0/3 | Simulated                                                                                    |
+| Discrete-event execution engine      | Planned     |       P1 |     3 | Virtual-time event queue, stepping, cancellation and event-driven state are not implemented.                                                                           |
+| Deterministic scenarios and seeds    | Planned     |       P0 |   0/3 | Simulated                                                                                                                                                              |
+| Real cancellation and progress       | Planned     |       P0 |   0/3 | Simulated                                                                                                                                                              |
 
 ## Advanced optimization
 

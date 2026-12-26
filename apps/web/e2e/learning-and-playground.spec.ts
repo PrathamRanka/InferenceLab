@@ -154,8 +154,9 @@ test("serving simulator starts idle and plays an interactive event trace", async
   await expect(page.getByText("THROUGHPUT", { exact: true })).toBeVisible();
 });
 
-
-test("serving graph editor supports drag, connect and remove interactions", async ({ page }) => {
+test("serving graph editor supports drag, connect and remove interactions", async ({
+  page,
+}) => {
   await page.goto("/serving/lab");
   const canvas = page.locator(".serving-graph-canvas");
   await expect(canvas).toBeVisible();
