@@ -128,7 +128,7 @@ test("serving simulator starts idle and plays an interactive event trace", async
   page,
 }) => {
   await page.goto("/serving/lab");
-  await expect(page.getByText("NO SIMULATION RUNNING")).toBeVisible();
+  await expect(page.getByText("NO SIMULATION RUNNING", { exact: true })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "No simulation running" }),
   ).toBeVisible();
@@ -162,7 +162,7 @@ test("serving graph editor supports drag, connect and remove interactions", asyn
   await expect(canvas).toBeVisible();
   await expect(page.locator(".serving-graph-node")).toHaveCount(6);
 
-  await page.getByRole("button", { name: /Request source/ }).dragTo(canvas, {
+  await page.locator(".serving-graph-palette button").first().dragTo(canvas, {
     targetPosition: { x: 180, y: 310 },
   });
   await expect(page.locator(".serving-graph-node")).toHaveCount(7);
