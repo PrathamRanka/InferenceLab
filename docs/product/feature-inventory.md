@@ -126,6 +126,7 @@ Fidelity labels:
 | Disaggregated prefill/decode     | Implemented |       P2 |     4 | Analytical stage and KV transfer estimates.                                                                                                                    |
 | Mixture-of-Experts routing       | Implemented |       P2 |     4 | Analytical expert capacity and skew overflow estimate.                                                                                                         |
 | Tensor parallelism trade-offs    | Implemented |       P2 |   3/4 | Analytical sharded compute plus per-layer collective communication estimate; no topology or measured scaling.                                                  |
+| Pipeline parallelism trade-offs  | Implemented |       P2 |     4 | Simplified GPipe-style microbatch fill/drain and inter-stage communication estimate; no 1F1B or activation-memory model.                                       |
 | Batching policy comparison       | Implemented |       P2 |     4 | Analytical static fill-wait vs explicit continuous scheduler join-interval and efficiency assumptions; not production scheduling.                              |
 | Cost/latency/throughput explorer | Implemented |       P2 |   4/5 | Analytical GPU-hour cost, output capacity, utilization and unit cost from user-supplied prices and separate prefill/decode rates.                              |
 
