@@ -109,6 +109,9 @@ Fidelity labels:
 | Tensor and pipeline parallelism      | Partial     |       P2 |     3 | Conceptual           |
 | Multi-GPU communication              | Planned     |       P2 |   3/4 | Analytical           |
 | Request traces and event timeline    | Implemented |       P1 |     3 | Simulated            |
+| Interactive serving trace playback   | Implemented |       P1 |     3 | Browser playback of precomputed deterministic events; not discrete-event execution. |
+| Serving graph editor                 | Planned     |       P2 |     3 | Editable nodes, connections, validation and saved topology are not implemented. |
+| Discrete-event execution engine      | Planned     |       P1 |     3 | Virtual-time event queue, stepping, cancellation and event-driven state are not implemented. |
 | Deterministic scenarios and seeds    | Planned     |       P0 |   0/3 | Simulated            |
 | Real cancellation and progress       | Planned     |       P0 |   0/3 | Simulated            |
 
