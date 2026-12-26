@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -6,6 +5,7 @@ import {
   CheckCircle2,
   LockKeyhole,
 } from "lucide-react";
+import Link from "next/link";
 
 export interface ModuleItem {
   title: string;

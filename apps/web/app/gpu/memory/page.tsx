@@ -1,12 +1,12 @@
 "use client";
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, Cpu, Info, MemoryStick } from "lucide-react";
 import {
-  estimateModelMemory,
   estimateKvCacheMemory,
+  estimateModelMemory,
   formatBytes,
 } from "@inferencelab/simulation-core";
+import { ArrowLeft, Info, MemoryStick } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 const precisionOptions = [
   { label: "FP32", bits: 32 },

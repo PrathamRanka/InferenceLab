@@ -1,10 +1,10 @@
 "use client";
 
+import type { LabDefinition } from "@inferencelab/lab-sdk";
+import { validateLabDefinition } from "@inferencelab/lab-sdk";
+import { ArrowLeft, CheckCircle2, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, CheckCircle2, FileCheck2, ShieldAlert } from "lucide-react";
-import { validateLabDefinition } from "@inferencelab/lab-sdk";
-import type { LabDefinition } from "@inferencelab/lab-sdk";
 
 const example = {
   schemaVersion: 1,

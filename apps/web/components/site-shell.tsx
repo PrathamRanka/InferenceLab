@@ -1,9 +1,9 @@
 "use client";
 
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/learn", label: "Learn" },

@@ -1,7 +1,7 @@
 "use client";
 
+import { Cpu, Info, MemoryStick } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Cpu, Grid3X3, Info, MemoryStick } from "lucide-react";
 
 export function KernelExplorer() {
   const [threadsPerBlock, setThreadsPerBlock] = useState(128);

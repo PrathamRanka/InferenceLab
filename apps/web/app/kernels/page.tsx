@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Cpu } from "lucide-react";
 import { KernelExplorer } from "@/components/kernel-explorer";
+import { ArrowLeft, ArrowRight, Cpu } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = {
   title: "GPU kernel explorer",

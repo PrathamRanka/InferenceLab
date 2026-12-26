@@ -104,6 +104,8 @@ console.log(
 );
 
 if (checkOnly && changedFiles > 0) {
-  console.error("Run `pnpm imports:fix` to organize imports and remove unused imports.");
+  console.error(
+    "Run `pnpm imports:fix` to organize imports and remove unused imports.",
+  );
   process.exitCode = 1;
 }

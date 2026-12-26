@@ -1,7 +1,7 @@
 "use client";
 
+import { Activity, Info, Layers3, MemoryStick } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Activity, Info, Layers3, MemoryStick, Zap } from "lucide-react";
 
 const bits = [
   { label: "FP32", bits: 32 },

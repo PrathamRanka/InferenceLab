@@ -1,6 +1,5 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
 import {
   applyRope,
   calculateSampling,
@@ -9,6 +8,7 @@ import {
   estimatePrefillDecode,
   tokenizeIllustratively,
 } from "@inferencelab/simulation-core";
+import { Fragment, useMemo, useState } from "react";
 
 const sampleLogits = [2.4, 1.7, 0.9, 0.2, -0.4];
 const sampleTokens = ["the", "a", "model", "inference", "GPU"];

@@ -1,9 +1,9 @@
 "use client";
 
+import { learningPaths, llmLabs } from "@/lib/llm-labs";
+import { ArrowRight, Clock3, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, Clock3, Search, X } from "lucide-react";
-import { learningPaths, llmLabs } from "@/lib/llm-labs";
 
 export function LearningCatalogue() {
   const [query, setQuery] = useState("");

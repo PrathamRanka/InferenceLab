@@ -1,17 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import {
-  ArrowLeft,
-  Download,
-  FlaskConical,
-  Link2,
-  Play,
-  RotateCcw,
-  Save,
-  Upload,
-} from "lucide-react";
 import {
   calculateExperiment,
   experimentRegistry,
@@ -24,6 +12,18 @@ import type {
   ExperimentValues,
   OptimizationResult,
 } from "@inferencelab/simulation-core";
+import {
+  ArrowLeft,
+  Download,
+  FlaskConical,
+  Link2,
+  Play,
+  RotateCcw,
+  Save,
+  Upload,
+} from "lucide-react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 
 interface SavedConfiguration {
   name: string;

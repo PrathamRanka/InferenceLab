@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from "lucide-react";
 import { LlmLabClient } from "@/components/llm-lab-client";
 import { llmLabs } from "@/lib/llm-labs";
+import { ArrowLeft, ArrowRight, BookOpen, Clock3 } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
   return llmLabs.map((lab) => ({ slug: lab.slug }));

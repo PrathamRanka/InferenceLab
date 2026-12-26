@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
-import ServingGraphEditor from "./graph-editor";
-import { useEffect, useMemo, useState } from "react";
+import {
+  simulateServing,
+  type BatchingPolicy,
+  type ServingResult,
+  type ServingTraceEvent,
+} from "@inferencelab/simulation-core";
 import {
   Activity,
   ArrowLeft,
-  Check,
   CircleDot,
   Clock3,
   Cpu,
@@ -18,12 +20,9 @@ import {
   SkipForward,
   Zap,
 } from "lucide-react";
-import {
-  simulateServing,
-  type BatchingPolicy,
-  type ServingResult,
-  type ServingTraceEvent,
-} from "@inferencelab/simulation-core";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import ServingGraphEditor from "./graph-editor";
 
 const REQUEST_COUNT = 12;
 const REQUESTS = Array.from({ length: REQUEST_COUNT }, (_, index) => ({

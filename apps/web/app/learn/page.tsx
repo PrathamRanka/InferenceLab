@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowLeft, BookOpen } from "lucide-react";
 import { LearningCatalogue } from "@/components/learning-catalogue";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = {
   title: "LLM foundations | InferenceLab",

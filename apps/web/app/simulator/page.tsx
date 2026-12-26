@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,6 +8,7 @@ import {
   Server,
   Workflow,
 } from "lucide-react";
+import Link from "next/link";
 const components = [
   {
     name: "Request generator",

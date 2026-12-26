@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -12,6 +11,7 @@ import {
   Radio,
   Workflow,
 } from "lucide-react";
+import Link from "next/link";
 
 const modules = [
   {

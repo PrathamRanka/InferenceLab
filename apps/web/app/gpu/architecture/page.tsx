@@ -1,7 +1,4 @@
 "use client";
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, Cpu } from "lucide-react";
 import {
   calculateRoofline,
   comparePrecision,
@@ -10,6 +7,9 @@ import {
   estimateTiledMatmul,
   MEMORY_HIERARCHY,
 } from "@inferencelab/simulation-core";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { useMemo, useState } from "react";
 
 export default function GpuArchitecturePage() {
   const [params, setParams] = useState(8),

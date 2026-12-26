@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useState, type DragEvent } from "react";
 import {
   ArrowRight,
   Boxes,
@@ -12,6 +11,7 @@ import {
   Trash2,
   Workflow,
 } from "lucide-react";
+import { useMemo, useState, type DragEvent } from "react";
 
 type NodeKind = "source" | "queue" | "scheduler" | "prefill" | "decode" | "kv";
 type GraphNode = { id: string; kind: NodeKind; x: number; y: number };

@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Gauge } from "lucide-react";
 import { OptimizationLab } from "@/components/optimization-lab";
+import { ArrowLeft, ArrowRight, Gauge } from "lucide-react";
+import Link from "next/link";
 
 export const metadata = {
   title: "Inference optimization lab",

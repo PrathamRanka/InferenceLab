@@ -1,6 +1,6 @@
+import { SiteShell } from "@/components/site-shell";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 import "./redesign.css";
 

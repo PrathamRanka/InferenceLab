@@ -1,14 +1,14 @@
-import {
-  calculateOptimizationExperiment,
-  estimateKvCacheMemory,
-  estimateModelMemory,
-  formatBytes,
-} from "@inferencelab/simulation-core";
 import type {
   ExperimentMetric,
   ExperimentValues,
   OptimizationLabId,
   OptimizationResult,
+} from "@inferencelab/simulation-core";
+import {
+  calculateOptimizationExperiment,
+  estimateKvCacheMemory,
+  estimateModelMemory,
+  formatBytes,
 } from "@inferencelab/simulation-core";
 
 export interface ExperimentControl {
