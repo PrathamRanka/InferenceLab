@@ -16,7 +16,9 @@ import {
   calculateExperiment,
   experimentRegistry,
   formatMetric,
+  getChallengeGuidance,
   getExperiment,
+  normalizeExperimentConfig,
 } from "@/lib/experiment-registry";
 import type {
   ExperimentValues,
@@ -67,11 +69,16 @@ export default function PlaygroundPage() {
   const [saved, setSaved] = useState<SavedConfiguration[]>([]);
   const [history, setHistory] = useState<RunRecord[]>([]);
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [completedIds, setCompletedIds] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const experiment = getExperiment(experimentId);
   const isStale =
     result !== null && JSON.stringify(values) !== JSON.stringify(resultValues);
   const categories = ["All", "Memory", "Optimization", "Serving"];
+  const challengeGuidance = getChallengeGuidance(experimentId);
+  const chartMaximum = result
+    ? Math.max(1, ...result.metrics.map((metric) => Math.abs(metric.value)))
+    : 1;
   const filtered = useMemo(
     () =>
       experimentRegistry.filter(
@@ -91,22 +98,76 @@ export default function PlaygroundPage() {
     try {
       const storedSaved = localStorage.getItem("inferencelab:saved-experiments:v1");
       const storedHistory = localStorage.getItem("inferencelab:run-history:v1");
-      if (storedSaved) setSaved(JSON.parse(storedSaved) as SavedConfiguration[]);
-      if (storedHistory) setHistory(JSON.parse(storedHistory) as RunRecord[]);
+      const storedCompleted = localStorage.getItem("inferencelab:completed-experiments:v1");
+
+      if (storedSaved) {
+        const parsedSaved = JSON.parse(storedSaved) as unknown;
+        if (Array.isArray(parsedSaved)) {
+          const validSaved = parsedSaved.flatMap((item) => {
+            if (!item || typeof item !== "object") return [];
+            const candidate = item as Record<string, unknown>;
+            if (typeof candidate.name !== "string") return [];
+            try {
+              const normalized = normalizeExperimentConfig({
+                experimentId: candidate.experimentId,
+                values: candidate.values,
+              });
+              return [{
+                name: candidate.name,
+                experimentId: normalized.experimentId,
+                values: normalized.values,
+              }];
+            } catch {
+              return [];
+            }
+          });
+          setSaved(validSaved);
+        }
+      }
+
+      if (storedHistory) {
+        const parsedHistory = JSON.parse(storedHistory) as unknown;
+        if (Array.isArray(parsedHistory)) {
+          setHistory(parsedHistory.filter((item): item is RunRecord =>
+            Boolean(item && typeof item === "object" &&
+              typeof (item as RunRecord).id === "string" &&
+              typeof (item as RunRecord).experimentId === "string" &&
+              experimentRegistry.some((definition) => definition.id === (item as RunRecord).experimentId) &&
+              Array.isArray((item as RunRecord).result?.metrics))
+          ));
+        }
+      }
+
+      if (storedCompleted) {
+        const parsedCompleted = JSON.parse(storedCompleted) as unknown;
+        if (Array.isArray(parsedCompleted)) {
+          setCompletedIds(parsedCompleted.filter((id): id is string =>
+            typeof id === "string" &&
+            experimentRegistry.some((definition) => definition.id === id)
+          ));
+        }
+      }
+
       const params = new URLSearchParams(window.location.search);
       const sharedId = params.get("experiment");
       const sharedValues = params.get("config");
       if (sharedId && sharedValues) {
-        const definition = getExperiment(sharedId);
-        const parsed = JSON.parse(sharedValues) as ExperimentValues;
-        const merged = { ...definition.defaults, ...parsed };
-        calculateExperiment(sharedId, merged);
-        setExperimentId(sharedId);
-        setValues(merged);
+        const normalized = normalizeExperimentConfig({
+          schemaVersion: Number(params.get("schema") ?? 0),
+          experimentId: sharedId,
+          values: JSON.parse(sharedValues),
+        });
+        setExperimentId(normalized.experimentId);
+        setValues(normalized.values);
+        if (normalized.migrated) {
+          setError("Loaded a legacy share link and upgraded its settings to the current schema.");
+        }
       }
-    } catch {
+    } catch (caught) {
       setError(
-        "A saved or shared configuration could not be loaded. The default experiment is still available.",
+        caught instanceof Error
+          ? caught.message
+          : "A saved or shared configuration could not be loaded. The default experiment is still available.",
       );
     }
     setReady(true);
@@ -124,6 +185,14 @@ export default function PlaygroundPage() {
       JSON.stringify(history.slice(0, 30)),
     );
   }, [history, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    localStorage.setItem(
+      "inferencelab:completed-experiments:v1",
+      JSON.stringify(completedIds),
+    );
+  }, [completedIds, ready]);
 
   function selectExperiment(id: string) {
     const next = getExperiment(id);
@@ -198,24 +267,19 @@ export default function PlaygroundPage() {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const config = JSON.parse(String(reader.result)) as Partial<ConfigFile>;
-        if (
-          config.schemaVersion !== 1 ||
-          typeof config.experimentId !== "string" ||
-          !config.values ||
-          typeof config.values !== "object"
-        ) {
-          throw new Error("Unsupported configuration format or version.");
-        }
-        const definition = getExperiment(config.experimentId);
-        const nextValues = { ...definition.defaults, ...config.values };
-        calculateExperiment(config.experimentId, nextValues);
-        setExperimentId(config.experimentId);
-        setValues(nextValues);
+        const normalized = normalizeExperimentConfig(
+          JSON.parse(String(reader.result)) as unknown,
+        );
+        setExperimentId(normalized.experimentId);
+        setValues(normalized.values);
         setPreset("");
         setResult(null);
         setResultValues(null);
-        setError("");
+        setError(
+          normalized.migrated
+            ? "Imported a legacy configuration and upgraded it to schema v1."
+            : "Configuration imported and validated.",
+        );
       } catch (caught) {
         setError(
           caught instanceof Error
@@ -232,6 +296,7 @@ export default function PlaygroundPage() {
     const url = new URL(window.location.href);
     url.search = "";
     url.searchParams.set("experiment", experimentId);
+    url.searchParams.set("schema", "1");
     url.searchParams.set("config", JSON.stringify(values));
     try {
       await navigator.clipboard.writeText(url.toString());
