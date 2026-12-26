@@ -11,9 +11,7 @@ test("learner can search the curriculum and open a tokenization lesson", async (
     }),
   ).toBeVisible();
   await page.getByLabel("Search lessons").fill("tokenization");
-  const tokenizationLesson = page.getByRole("link", {
-    name: /Tokens and tokenization/,
-  });
+  const tokenizationLesson = page.locator('a.learn-card[href="/learn/tokenization"]');
   await expect(tokenizationLesson).toBeVisible();
   await tokenizationLesson.click();
   await expect(
@@ -27,8 +25,78 @@ test("learner can run a schema-driven quantization experiment", async ({ page })
   await page.goto("/playground");
   await page.getByLabel("Choose experiment").selectOption("quantization");
   await page.getByRole("button", { name: /Run experiment/ }).click();
-  await expect(page.getByText("Quantized + scale storage")).toBeVisible();
-  await expect(page.getByText("Estimated storage reduction")).toBeVisible();
+  const metrics = page.locator(".experiment-metrics");
+  await expect(metrics.getByText("Quantized + scale storage")).toBeVisible();
+  await expect(metrics.getByText("Estimated storage reduction")).toBeVisible();
+});
+
+test("remaining Phase 4 experiments expose analytical results", async ({ page }) => {
+  await page.goto("/playground");
+  const selector = page.getByLabel("Choose experiment");
+  const cases = [
+    ["activation-quantization", "Uniform quantizer relative RMS error proxy"],
+    ["parallelism", "Collective communication estimate"],
+    ["pipeline-parallelism", "Pipeline fill/drain compute"],
+    ["batching-comparison", "Static average batch-fill wait"],
+    ["cost-tradeoff", "Cost per million output tokens"],
+  ] as const;
+
+  for (const [experimentId, expectedMetric] of cases) {
+    await selector.selectOption(experimentId);
+    await page.getByRole("button", { name: /Run experiment/ }).click();
+    await expect(
+      page.locator(".experiment-metrics").getByText(expectedMetric),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: new RegExp(expectedMetric) }),
+    ).toBeVisible();
+  }
+});
+
+test("challenge progress persists locally and exposes guided hints", async ({
+  page,
+}) => {
+  await page.goto("/playground");
+  await expect(page.getByText("0 of 14 challenges completed")).toBeVisible();
+  await page.getByText("Reveal a hint").click();
+  await expect(page.getByText(/Change only the precision selector/)).toBeVisible();
+  await page.getByRole("button", { name: "Mark challenge complete" }).click();
+  await expect(page.getByText("1 of 14 challenges completed")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("1 of 14 challenges completed")).toBeVisible();
+});
+
+test("legacy configs migrate and future config versions are rejected clearly", async ({
+  page,
+}) => {
+  await page.goto("/playground");
+  const upload = page.locator('input[type="file"]');
+  await upload.setInputFiles({
+    name: "legacy-config.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        experimentId: "weights",
+        values: { parametersB: 8, weightBits: 16 },
+      }),
+    ),
+  });
+  await expect(
+    page.getByText(/Imported a legacy configuration and upgraded it to schema v1/),
+  ).toBeVisible();
+
+  await upload.setInputFiles({
+    name: "future-config.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        schemaVersion: 99,
+        experimentId: "weights",
+        values: { parametersB: 8, weightBits: 16 },
+      }),
+    ),
+  });
+  await expect(page.getByText(/created by a newer InferenceLab version/)).toBeVisible();
 });
 
 test("learning catalogue fits a narrow mobile viewport", async ({ page }) => {
@@ -54,6 +122,15 @@ test("learning catalogue has no automated WCAG 2.1 A/AA violations", async ({
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   expect(accessibility.violations).toEqual([]);
+});
+
+test("serving event trace has a semantic textual timeline", async ({ page }) => {
+  await page.goto("/serving/lab");
+  const timeline = page.getByRole("list", {
+    name: /Request event timeline, showing first/,
+  });
+  await expect(timeline).toBeVisible();
+  await expect(timeline.getByRole("listitem").first()).toContainText("req-01");
 });
 
 test("community lab metadata can be validated without executing code", async ({

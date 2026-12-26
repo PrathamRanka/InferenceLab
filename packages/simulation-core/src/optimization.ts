@@ -5,7 +5,12 @@ export type OptimizationLabId =
   | "chunked-prefill"
   | "lora-routing"
   | "disaggregation"
-  | "moe-routing";
+  | "moe-routing"
+  | "activation-quantization"
+  | "parallelism"
+  | "pipeline-parallelism"
+  | "batching-comparison"
+  | "cost-tradeoff";
 
 export interface ExperimentValues {
   [key: string]: number;
@@ -212,6 +217,243 @@ export function calculateOptimizationExperiment(
         "The model divides stage work by the configured worker counts and adds one KV transfer. It excludes queueing, parallel request overlap, network contention, protocol overhead and worker heterogeneity.",
       formula:
         "prompt ÷ (prefill workers × rate) + transfer latency + KV MiB ÷ (Gbps × 125 MB/s) × 1000 + output ÷ (decode workers × rate)",
+      fidelity: "Analytical estimate",
+    };
+  }
+
+  if (lab === "activation-quantization") {
+    const elementsM = positive(values, "elementsM");
+    const sourceBits = positive(values, "sourceBits");
+    const targetBits = positive(values, "targetBits");
+    const groupSize = positive(values, "groupSize");
+    const scaleBits = positive(values, "scaleBits");
+    const bandwidthGbps = positive(values, "bandwidthGbps");
+    const quantizationOverheadMs = positive(values, "quantizationOverheadMs");
+    if (targetBits >= sourceBits) {
+      throw new RangeError("Target precision must be lower than source precision.");
+    }
+    const elements = elementsM * 1e6;
+    const sourceBytes = (elements * sourceBits) / 8;
+    const packedBytes = (elements * targetBits) / 8;
+    const scaleBytes = (Math.ceil(elements / groupSize) * scaleBits) / 8;
+    const quantizedBytes = packedBytes + scaleBytes;
+    const baselineTransferMs = (sourceBytes / (bandwidthGbps * 125_000_000)) * 1000;
+    const quantizedTransferMs = (quantizedBytes / (bandwidthGbps * 125_000_000)) * 1000;
+    const quantizedTotalMs = quantizedTransferMs + quantizationOverheadMs;
+    const levels = 2 ** targetBits - 1;
+    const relativeRmsErrorPercent = (2 / levels / Math.sqrt(12)) * 100;
+    return {
+      metrics: [
+        {
+          label: "Source activation storage",
+          value: sourceBytes / 1024 ** 2,
+          unit: "MiB",
+        },
+        {
+          label: "Quantized + scale storage",
+          value: quantizedBytes / 1024 ** 2,
+          unit: "MiB",
+        },
+        {
+          label: "Storage reduction",
+          value: (1 - quantizedBytes / sourceBytes) * 100,
+          unit: "%",
+        },
+        { label: "Baseline transfer estimate", value: baselineTransferMs, unit: "ms" },
+        { label: "Quantized transfer + overhead", value: quantizedTotalMs, unit: "ms" },
+        {
+          label: "Uniform quantizer relative RMS error proxy",
+          value: relativeRmsErrorPercent,
+          unit: "%",
+        },
+      ],
+      explanation:
+        "This is a uniform symmetric quantizer proxy over a user-supplied normalized range. It estimates storage and bandwidth time, not model accuracy. It excludes calibration distributions, clipping, outliers, fused kernels, dequantization placement and hardware-specific INT throughput.",
+      formula:
+        "quantized bytes = elements × target bits ÷ 8 + ceil(elements ÷ group size) × scale bits ÷ 8; transfer time = bytes ÷ assumed bandwidth + quantization overhead",
+      fidelity: "Analytical estimate",
+    };
+  }
+
+  if (lab === "parallelism") {
+    const workTflops = positive(values, "workTflops");
+    const gpuCount = positive(values, "gpuCount");
+    const tpDegree = positive(values, "tpDegree");
+    const computeTflopsPerGpu = positive(values, "computeTflopsPerGpu");
+    const layers = positive(values, "layers");
+    const communicationMbPerLayer = positive(values, "communicationMbPerLayer");
+    const interconnectGbps = positive(values, "interconnectGbps");
+    const collectiveLatencyMs = positive(values, "collectiveLatencyMs");
+    if (tpDegree > gpuCount) {
+      throw new RangeError("Tensor-parallel degree cannot exceed available GPUs.");
+    }
+    const baselineMs = (workTflops / computeTflopsPerGpu) * 1000;
+    const parallelComputeMs = (workTflops / (computeTflopsPerGpu * tpDegree)) * 1000;
+    const transferMs = (communicationMbPerLayer / (interconnectGbps * 125)) * 1000;
+    const communicationMs = layers * (collectiveLatencyMs + transferMs);
+    const parallelTotalMs = parallelComputeMs + communicationMs;
+    return {
+      metrics: [
+        { label: "Single-GPU compute estimate", value: baselineMs, unit: "ms" },
+        { label: "Sharded compute estimate", value: parallelComputeMs, unit: "ms" },
+        {
+          label: "Collective communication estimate",
+          value: communicationMs,
+          unit: "ms",
+        },
+        { label: "Parallel total estimate", value: parallelTotalMs, unit: "ms" },
+        {
+          label: "Estimated speedup vs one GPU",
+          value: baselineMs / parallelTotalMs,
+          unit: "×",
+        },
+      ],
+      explanation:
+        "This idealized tensor-parallel model divides compute evenly across the selected degree and adds one collective per layer. It excludes imbalance, overlap, topology, contention, memory capacity, kernel efficiency and pipeline parallelism. More GPUs can be slower when communication dominates.",
+      formula:
+        "parallel time = compute work ÷ (per-GPU throughput × TP degree) + layers × (collective latency + communication bytes ÷ link bandwidth)",
+      fidelity: "Analytical estimate",
+    };
+  }
+
+  if (lab === "pipeline-parallelism") {
+    const workTflops = positive(values, "workTflops");
+    const microbatches = positive(values, "microbatches");
+    const pipelineStages = positive(values, "pipelineStages");
+    const gpuCount = positive(values, "gpuCount");
+    const computeTflopsPerGpu = positive(values, "computeTflopsPerGpu");
+    const communicationMbPerBoundary = positive(values, "communicationMbPerBoundary");
+    const interconnectGbps = positive(values, "interconnectGbps");
+    const linkLatencyMs = positive(values, "linkLatencyMs");
+    if (pipelineStages > gpuCount) {
+      throw new RangeError("Pipeline stages cannot exceed available GPUs.");
+    }
+    const baselineMs = ((workTflops * microbatches) / computeTflopsPerGpu) * 1000;
+    const stageComputeMs = (workTflops / pipelineStages / computeTflopsPerGpu) * 1000;
+    const pipelineComputeMs = stageComputeMs * (microbatches + pipelineStages - 1);
+    const transferMs = (communicationMbPerBoundary / (interconnectGbps * 125)) * 1000;
+    const communicationMs =
+      (pipelineStages - 1) * microbatches * (linkLatencyMs + transferMs);
+    const totalMs = pipelineComputeMs + communicationMs;
+    return {
+      metrics: [
+        { label: "Single-GPU batch baseline", value: baselineMs, unit: "ms" },
+        { label: "Pipeline stage compute", value: stageComputeMs, unit: "ms" },
+        { label: "Pipeline fill/drain compute", value: pipelineComputeMs, unit: "ms" },
+        { label: "Inter-stage communication", value: communicationMs, unit: "ms" },
+        { label: "Pipeline batch estimate", value: totalMs, unit: "ms" },
+        { label: "Estimated pipeline speedup", value: baselineMs / totalMs, unit: "×" },
+      ],
+      explanation:
+        "This simplified GPipe-style estimate assumes equal stage work, one microbatch at a time per stage and no communication/computation overlap. It exposes fill/drain bubbles and inter-stage transfer cost. It excludes activation memory, 1F1B scheduling, stage imbalance, recomputation, topology and real pipeline runtimes.",
+      formula:
+        "pipeline compute time = stage time × (microbatches + stages − 1); total time = pipeline compute + (stages − 1) × microbatches × link transfer time",
+      fidelity: "Analytical estimate",
+    };
+  }
+
+  if (lab === "batching-comparison") {
+    const arrivalRate = positive(values, "arrivalRate");
+    const batchSize = positive(values, "batchSize");
+    const promptTokens = positive(values, "promptTokens");
+    const outputTokens = positive(values, "outputTokens");
+    const tokenThroughput = positive(values, "tokenThroughput");
+    const schedulerOverheadMs = positive(values, "schedulerOverheadMs");
+    const continuousEfficiency = positive(values, "continuousEfficiency");
+    const continuousJoinIntervalMs = positive(values, "continuousJoinIntervalMs");
+    const tokensPerBatch = batchSize * (promptTokens + outputTokens);
+    const staticFillWaitMs = ((batchSize - 1) / arrivalRate) * 500;
+    const continuousFillWaitMs = 500 / arrivalRate;
+    const staticServiceMs =
+      (tokensPerBatch / tokenThroughput) * 1000 + schedulerOverheadMs;
+    const continuousServiceMs =
+      (tokensPerBatch / (tokenThroughput * continuousEfficiency)) * 1000 +
+      schedulerOverheadMs;
+    return {
+      metrics: [
+        {
+          label: "Static average batch-fill wait",
+          value: staticFillWaitMs,
+          unit: "ms",
+        },
+        {
+          label: "Continuous average join wait",
+          value: continuousFillWaitMs,
+          unit: "ms",
+        },
+        { label: "Static batch service estimate", value: staticServiceMs, unit: "ms" },
+        {
+          label: "Continuous batch service estimate",
+          value: continuousServiceMs,
+          unit: "ms",
+        },
+        {
+          label: "Static effective token throughput",
+          value: (tokensPerBatch / staticServiceMs) * 1000,
+          unit: "tokens/s",
+        },
+        {
+          label: "Continuous effective token throughput",
+          value: (tokensPerBatch / continuousServiceMs) * 1000,
+          unit: "tokens/s",
+        },
+      ],
+      explanation:
+        "This is a deliberately simplified comparison. Static batching waits for a full batch; the continuous case uses a user-supplied scheduler join interval and throughput-efficiency assumption. It does not implement token-level scheduling, sequence admission, preemption or a production engine scheduler.",
+      formula:
+        "static wait ≈ (batch size − 1) ÷ arrival rate ÷ 2; service time = batch tokens ÷ assumed throughput + scheduler overhead",
+      fidelity: "Analytical estimate",
+    };
+  }
+
+  if (lab === "cost-tradeoff") {
+    const gpuCount = positive(values, "gpuCount");
+    const gpuHourlyCost = positive(values, "gpuHourlyCost");
+    const prefillTokensPerSecond = positive(values, "prefillTokensPerSecond");
+    const outputTokensPerSecond = positive(values, "outputTokensPerSecond");
+    const requestsPerHour = positive(values, "requestsPerHour");
+    const promptTokens = positive(values, "promptTokens");
+    const outputTokens = positive(values, "outputTokens");
+    const targetLatencyMs = positive(values, "targetLatencyMs");
+    const hourlyCost = gpuCount * gpuHourlyCost;
+    const outputTokensPerHour = outputTokensPerSecond * 3600;
+    const capacityRequestsPerHour = outputTokensPerHour / outputTokens;
+    const utilizationPercent = (requestsPerHour / capacityRequestsPerHour) * 100;
+    const costPerMillionOutputTokens = hourlyCost / (outputTokensPerHour / 1e6);
+    const costPerRequest = hourlyCost / requestsPerHour;
+    const serviceEstimateMs =
+      (promptTokens / prefillTokensPerSecond + outputTokens / outputTokensPerSecond) *
+      1000;
+    return {
+      metrics: [
+        { label: "Total GPU cost per hour", value: hourlyCost, unit: "USD/h" },
+        {
+          label: "Estimated output capacity",
+          value: capacityRequestsPerHour,
+          unit: "requests/h",
+        },
+        {
+          label: "Configured capacity utilization",
+          value: utilizationPercent,
+          unit: "%",
+        },
+        {
+          label: "Cost per million output tokens",
+          value: costPerMillionOutputTokens,
+          unit: "USD",
+        },
+        { label: "Cost per request", value: costPerRequest, unit: "USD" },
+        {
+          label: "Prefill + decode service estimate",
+          value: serviceEstimateMs,
+          unit: "ms",
+        },
+        { label: "Latency target", value: targetLatencyMs, unit: "ms" },
+      ],
+      explanation:
+        "This is a capacity and unit-cost calculator using user-supplied throughput and cloud price assumptions. It is not a cloud price quote or an SLO prediction. Prefill and output throughput are separate sustained aggregate rates; queueing, idle capacity, discounts and failures are not modeled.",
+      formula:
+        "cost per million output tokens = GPU count × hourly price ÷ (aggregate output tokens/s × 3600 ÷ 1,000,000)",
       fidelity: "Analytical estimate",
     };
   }

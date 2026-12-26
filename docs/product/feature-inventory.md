@@ -45,8 +45,8 @@ Fidelity labels:
 | Lab detail/workspace shell     | Implemented |       P1 |     1 | Shared responsive lesson workspace with objective, interactive experiment, explanation, concepts, challenge and next lesson. |
 | Lab registry and typed schemas | Partial     |       P1 |     1 | Typed curriculum metadata registry; experiment controls currently use explicit per-lab renderers.                            |
 | Lab explanations and glossary  | Implemented |       P1 |     1 | Every LLM lesson includes explanations and key concepts; formula details appear in analytical labs.                          |
-| Guided challenges              | Planned     |       P2 |   1/5 | Tasks, hints and expected observations.                                                                                      |
-| Learning progress              | Planned     |       P2 |     5 | Local-first progress before any account system.                                                                              |
+| Guided challenges              | Partial     |       P2 |   1/5 | Every playground experiment has a challenge, hint and expected observation; per-lesson completion tracking remains.          |
+| Learning progress              | Partial     |       P2 |     5 | Playground challenge completion is browser-local; lesson/course progress is not tracked.                                     |
 | Search and filtering           | Implemented |       P1 |   1/5 | `/learn` supports text search and learning-path filtering.                                                                   |
 
 ## LLM fundamentals
@@ -114,36 +114,42 @@ Fidelity labels:
 
 ## Advanced optimization
 
-| Feature / lab                    | Status      | Priority | Phase | Notes                                                                           |
-| -------------------------------- | ----------- | -------: | ----: | ------------------------------------------------------------------------------- |
-| Weight-only quantization         | Implemented |       P2 |     4 | Analytical storage and scale metadata model; quality and speed are not modeled. |
-| Activation quantization          | Planned     |       P2 |     4 | Include calibration and error caveats.                                          |
-| Speculative decoding             | Implemented |       P2 |     4 | Analytical draft acceptance and round-cost estimate.                            |
-| Prefix/prompt caching            | Implemented |       P2 |     4 | Analytical reuse estimate based on hit rate and capacity.                       |
-| Chunked prefill                  | Implemented |       P2 |     4 | Analytical chunk count and largest chunk service time.                          |
-| LoRA adapter loading             | Implemented |       P2 |     4 | Analytical adapter residency and load overhead.                                 |
-| Adapter-aware routing            | Implemented |       P2 |     4 | Capacity-only locality model; no queue-aware routing.                           |
-| Disaggregated prefill/decode     | Implemented |       P2 |     4 | Analytical stage and KV transfer estimates.                                     |
-| Mixture-of-Experts routing       | Implemented |       P2 |     4 | Analytical expert capacity and skew overflow estimate.                          |
-| Cost/latency/throughput explorer | Planned     |       P2 |   4/5 | Comparable scenario analysis.                                                   |
+| Feature / lab                    | Status      | Priority | Phase | Notes                                                                                                                                                          |
+| -------------------------------- | ----------- | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Weight-only quantization         | Implemented |       P2 |     4 | Analytical storage and scale metadata model; quality and speed are not modeled.                                                                                |
+| Activation quantization          | Implemented |       P2 |     4 | Analytical storage, scale metadata, bandwidth-time estimate and normalized uniform-quantizer error proxy. Calibration and model-quality loss are not measured. |
+| Speculative decoding             | Implemented |       P2 |     4 | Analytical draft acceptance and round-cost estimate.                                                                                                           |
+| Prefix/prompt caching            | Implemented |       P2 |     4 | Analytical reuse estimate based on hit rate and capacity.                                                                                                      |
+| Chunked prefill                  | Implemented |       P2 |     4 | Analytical chunk count and largest chunk service time.                                                                                                         |
+| LoRA adapter loading             | Implemented |       P2 |     4 | Analytical adapter residency and load overhead.                                                                                                                |
+| Adapter-aware routing            | Implemented |       P2 |     4 | Capacity-only locality model; no queue-aware routing.                                                                                                          |
+| Disaggregated prefill/decode     | Implemented |       P2 |     4 | Analytical stage and KV transfer estimates.                                                                                                                    |
+| Mixture-of-Experts routing       | Implemented |       P2 |     4 | Analytical expert capacity and skew overflow estimate.                                                                                                         |
+| Tensor parallelism trade-offs    | Implemented |       P2 |   3/4 | Analytical sharded compute plus per-layer collective communication estimate; no topology or measured scaling.                                                  |
+| Pipeline parallelism trade-offs  | Implemented |       P2 |     4 | Simplified GPipe-style microbatch fill/drain and inter-stage communication estimate; no 1F1B or activation-memory model.                                       |
+| Batching policy comparison       | Implemented |       P2 |     4 | Analytical static fill-wait vs explicit continuous scheduler join-interval and efficiency assumptions; not production scheduling.                              |
+| Cost/latency/throughput explorer | Implemented |       P2 |   4/5 | Analytical GPU-hour cost, output capacity, utilization and unit cost from user-supplied prices and separate prefill/decode rates.                              |
 
 ## Open playground and experiment workflow
 
-| Feature                        | Status      | Priority | Phase | Notes                                                                                          |
-| ------------------------------ | ----------- | -------: | ----: | ---------------------------------------------------------------------------------------------- |
-| Open playground route          | Implemented |       P1 |     5 | Shared workbench discovers memory and advanced optimization experiments from a typed registry. |
-| Model weight memory experiment | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                            |
-| KV cache memory experiment     | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                            |
-| Dynamic experiment dropdown    | Implemented |       P1 |     5 | Searchable category-filtered selector backed by the typed registry.                            |
-| Schema-driven controls         | Implemented |       P1 |     5 | Range and select controls render from typed definitions with boundary validation.              |
-| Presets                        | Implemented |       P2 |     5 | Named per-experiment presets restore documented input values.                                  |
-| Reset controls                 | Implemented |       P1 |     5 | Reset restores selected experiment defaults.                                                   |
-| Compare runs                   | Implemented |       P2 |     5 | Select history entries and compare output metrics side by side.                                |
-| Shareable configurations       | Implemented |       P2 |     5 | Share link encodes experiment ID and configuration values in the URL.                          |
-| Import/export JSON             | Implemented |       P2 |     5 | Versioned JSON config import validates schema and control bounds.                              |
-| CSV/JSON result export         | Implemented |       P2 |     5 | Export run metrics as JSON or CSV.                                                             |
-| Accessible charts and traces   | Planned     |       P1 |     5 | Include textual equivalents.                                                                   |
-| Local saved experiments        | Implemented |       P2 |     5 | Named configurations and run history stored in browser local storage only.                     |
+| Feature                        | Status      | Priority | Phase | Notes                                                                                                                                                                           |
+| ------------------------------ | ----------- | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Open playground route          | Implemented |       P1 |     5 | Shared workbench discovers memory and advanced optimization experiments from a typed registry.                                                                                  |
+| Model weight memory experiment | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                                                                                                             |
+| KV cache memory experiment     | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                                                                                                             |
+| Dynamic experiment dropdown    | Implemented |       P1 |     5 | Searchable category-filtered selector backed by the typed registry.                                                                                                             |
+| Schema-driven controls         | Implemented |       P1 |     5 | Range and select controls render from typed definitions with boundary validation.                                                                                               |
+| Presets                        | Implemented |       P2 |     5 | Named per-experiment presets restore documented input values.                                                                                                                   |
+| Reset controls                 | Implemented |       P1 |     5 | Reset restores selected experiment defaults.                                                                                                                                    |
+| Compare runs                   | Implemented |       P2 |     5 | Select history entries and compare output metrics side by side.                                                                                                                 |
+| Shareable configurations       | Implemented |       P2 |     5 | Share link encodes experiment ID and configuration values in the URL.                                                                                                           |
+| Import/export JSON             | Implemented |       P2 |     5 | Versioned JSON config import validates schema and control bounds.                                                                                                               |
+| CSV/JSON result export         | Implemented |       P2 |     5 | Export run metrics as JSON or CSV.                                                                                                                                              |
+| Accessible charts and traces   | Implemented |       P1 |     5 | Relative metric bars expose an accessible name and equivalent textual metric values; serving event trace is a labelled semantic list; unlike units are not directly comparable. |
+| Local saved experiments        | Implemented |       P2 |     5 | Named configurations and run history stored in browser local storage only.                                                                                                      |
+| Guided experiment challenges   | Implemented |       P2 |     5 | Every playground experiment has a prompt, revealable hint and expected observation.                                                                                             |
+| Experiment completion progress | Implemented |       P2 |     5 | Learner-marked challenge completion persists locally; it is not graded or synced.                                                                                               |
+| Configuration compatibility    | Implemented |       P2 |     5 | Versionless legacy configs migrate to schema v1; unknown keys and unsupported future versions are rejected.                                                                     |
 
 ## Quality, operations and ecosystem
 
