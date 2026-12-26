@@ -374,6 +374,22 @@ export default function PlaygroundPage() {
           runs locally in your browser.
         </p>
 
+        <section className="learning-progress" aria-labelledby="learning-progress-title">
+          <div>
+            <span className="section-kicker">YOUR BROWSER-LOCAL PROGRESS</span>
+            <h2 id="learning-progress-title">Experiment challenges</h2>
+            <p>
+              {completedIds.length} of {experimentRegistry.length} challenges completed
+              on this device.
+            </p>
+          </div>
+          <progress
+            aria-label="Experiment challenge completion"
+            value={completedIds.length}
+            max={experimentRegistry.length}
+          />
+        </section>
+
         <div className="experiment-discovery">
           <label className="experiment-search">
             <span className="sr-only">Search experiments</span>
@@ -541,6 +557,42 @@ export default function PlaygroundPage() {
                     </div>
                   ))}
                 </div>
+                <section className="metric-chart" aria-labelledby="metric-chart-title">
+                  <h3 id="metric-chart-title">Relative metric view</h3>
+                  <div
+                    className="metric-chart-bars"
+                    role="img"
+                    aria-label={result.metrics
+                      .map((metric) => `${metric.label}: ${formatMetric(metric)}`)
+                      .join(". ")}
+                  >
+                    {result.metrics.map((metric) => (
+                      <div className="metric-chart-row" key={metric.label}>
+                        <span>{metric.label}</span>
+                        <div className="metric-chart-track" aria-hidden="true">
+                          <div
+                            className="metric-chart-fill"
+                            style={{
+                              width: `${Math.max(2, (Math.abs(metric.value) / chartMaximum) * 100)}%`,
+                            }}
+                          />
+                        </div>
+                        <strong>{formatMetric(metric)}</strong>
+                      </div>
+                    ))}
+                  </div>
+                  <ul className="sr-only" aria-label="Metric chart textual data">
+                    {result.metrics.map((metric) => (
+                      <li key={metric.label}>
+                        {metric.label}: {formatMetric(metric)}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="playground-footnote">
+                    Bars compare relative magnitudes only. Units differ between metrics,
+                    so use the labelled values rather than comparing unlike units.
+                  </p>
+                </section>
                 <div className="experiment-explanation">
                   <h3>Why this matters</h3>
                   <p>{result.explanation}</p>
@@ -552,8 +604,32 @@ export default function PlaygroundPage() {
               </>
             )}
             <div className="experiment-challenge">
-              <span>TRY THIS</span>
+              <span>GUIDED CHALLENGE</span>
               <p>{experiment.challenge}</p>
+              <details>
+                <summary>Reveal a hint</summary>
+                <p>{challengeGuidance.hint}</p>
+              </details>
+              <details>
+                <summary>What should I observe?</summary>
+                <p>{challengeGuidance.expectedObservation}</p>
+              </details>
+              <button
+                type="button"
+                className="reset-button"
+                aria-pressed={completedIds.includes(experimentId)}
+                onClick={() =>
+                  setCompletedIds((current) =>
+                    current.includes(experimentId)
+                      ? current.filter((id) => id !== experimentId)
+                      : [...current, experimentId],
+                  )
+                }
+              >
+                {completedIds.includes(experimentId)
+                  ? "Mark challenge as incomplete"
+                  : "Mark challenge complete"}
+              </button>
             </div>
           </section>
         </div>
