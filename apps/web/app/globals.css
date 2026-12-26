@@ -257,3 +257,15 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
   .playground-workspace { grid-template-columns: 1fr; }
   .playground-panel { padding: 15px; }
 }
+
+
+/* Accessible application states */
+.state-page { min-height: 100vh; display: grid; place-items: center; padding: 28px 18px; background: var(--bg); }
+.state-panel { width: min(100%, 480px); padding: 28px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); }
+.state-kicker { color: #9da69f; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; }
+.state-panel h1 { margin: 18px 0 10px; font-size: clamp(25px, 5vw, 34px); line-height: 1.15; font-weight: 500; letter-spacing: -.05em; }
+.state-panel p { margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.state-panel .button { cursor: pointer; }
+.state-spinner { width: 22px; height: 22px; margin-top: 24px; border: 2px solid var(--border-strong); border-top-color: var(--accent); border-radius: 50%; animation: state-spin .8s linear infinite; }
+@keyframes state-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .state-spinner { animation: none; border-top-color: var(--border-strong); } }
