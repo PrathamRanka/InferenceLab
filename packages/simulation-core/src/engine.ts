@@ -41,6 +41,7 @@ export async function runServingSimulation(
   let nextRequestId = 1;
   let nowMs = 0;
   let totalOutputTokens = 0;
+  let completedRequests = 0;
   let processedEvents = 0;
   let nextArrivalMs = 0;
   const progressEvery = Math.max(1, options.progressEveryEvents ?? 100);
@@ -63,7 +64,7 @@ export async function runServingSimulation(
       generatedRequests: requests.size,
       queuedRequests: pendingIds.length,
       activeRequests: activeIds.size,
-      completedRequests: [...requests.values()].filter((request) => request.completedAtMs !== null).length,
+      completedRequests,
       outputTokens: totalOutputTokens,
       event,
     });
@@ -113,6 +114,7 @@ export async function runServingSimulation(
         totalOutputTokens += 1;
         if (request.generatedTokens === request.outputTokens) {
           request.completedAtMs = nowMs;
+          completedRequests += 1;
           activeIds.delete(request.id);
           startAvailableRequests();
         } else {
