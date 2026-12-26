@@ -14,7 +14,7 @@ An interactive, browser-first learning and experimentation product for understan
 
 ## Project status
 
-Early development, not a complete product. The initial UI foundation, GPU weight/KV memory estimators and a first simplified serving simulation core exist. The learning area contains ten LLM fundamentals lessons. The open playground includes memory and analytical optimization experiments with browser-local configuration history. GPU architecture and full serving-system labs remain in development. Check the feature inventory and fidelity labels before relying on any result.
+Early development, not a complete product. The initial UI foundation, GPU weight/KV memory estimators and a first simplified serving simulation core exist. The learning area contains ten LLM fundamentals lessons. The open playground includes memory and analytical optimization experiments with browser-local configuration history. Community lab metadata can be validated locally through the Lab SDK. GPU architecture and full serving-system labs remain in development. Check the feature inventory and fidelity labels before relying on any result.
 
 ## Development
 
