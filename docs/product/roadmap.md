@@ -186,7 +186,7 @@ A learner can configure a workload, run a deterministic simulation, inspect requ
 - [x] LoRA adapter loading and adapter-aware routing.
 - [x] Disaggregated prefill and decode.
 - [x] Expert routing and MoE serving concepts.
-- [x] Tensor-parallel compute and collective communication trade-off model (analytical).
+- [x] Tensor and pipeline parallelism strategy models, including collective communication and pipeline fill/drain estimates (analytical).
 - [x] Static and continuous batching assumption comparison (analytical, not token-level scheduling).
 - [x] Cost, throughput and latency trade-off explorer (user-supplied rates and GPU-hour price).
 
