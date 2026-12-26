@@ -1,26 +1,26 @@
-# Simulation model
+# Serving simulation model
 
-## Current fidelity
+## Fidelity
 
-The initial GPU memory playground provides deterministic formula-based estimates. It is not a GPU benchmark and does not predict end-to-end inference latency.
+The initial serving engine is a deterministic discrete-event teaching model. It is not a GPU benchmark and does not predict a production server's exact latency.
 
-## Model weights
+## Workload
 
-`weight_bytes = parameter_count * bits_per_parameter / 8`
+- Requests arrive using an exponential inter-arrival distribution (Poisson process).
+- A fixed prompt length and output length are used for each request.
+- A seeded PRNG makes runs reproducible.
 
-This is raw storage. Quantization metadata, alignment, temporary allocations and runtime overhead are not included.
+## Service model
 
-## Dense decoder KV cache
+- FIFO request admission.
+- A configurable maximum batch size and concurrency limit.
+- A simplified shared prefill lane.
+- Token-by-token decode at a configurable assumed token rate.
 
-`kv_bytes = 2 * layers * sequences * context_length * kv_heads * head_dimension * bits_per_element / 8`
+The configured prefill and decode rates are modelling assumptions, not measured hardware rates. The current version does not model continuous token-level batch rescheduling, KV cache capacity, preemption, network overhead, kernel launch overhead, multiple GPUs or hardware contention.
 
-The factor of two accounts for key and value tensors. This assumes every active sequence has the same cached context length. Paging, block rounding, prefix sharing, sliding-window attention and allocator overhead are not modelled yet.
+## Metrics
 
-## Future simulation layers
+TTFT is measured from request arrival to first output token. TPOT is measured from first to final output token divided by the number of inter-token intervals. End-to-end latency is measured from arrival to completion. Aggregate throughput counts completed output tokens per simulated second.
 
-1. Analytical hardware ceilings (compute and bandwidth).
-2. Workload and request arrival generation.
-3. Discrete-event scheduling and GPU resource contention.
-4. Calibration against documented real hardware measurements.
-
-Every result must expose its fidelity and assumptions.
+A result should always be described as a simulation result with these assumptions visible.
