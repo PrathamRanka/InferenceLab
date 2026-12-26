@@ -407,19 +407,11 @@ export default function PlaygroundPage() {
 
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <FlaskConical size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <Link className="back-link" href="/">
-          <ArrowLeft size={14} /> Overview
-        </Link>
-      </header>
+      <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <span aria-hidden="true">/</span>
+        <span>Experiment playground</span>
+      </nav>
       <section className="module-content open-playground">
         <div className="eyebrow">OPEN PLAYGROUND / EXPERIMENT WORKSPACE</div>
         <div className="module-title-row">
