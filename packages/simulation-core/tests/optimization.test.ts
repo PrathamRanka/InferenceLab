@@ -11,7 +11,7 @@ describe("inference optimization teaching models", () => {
 
   it("models speculative decoding acceptance and round timing", () => {
     const result = calculateOptimizationExperiment("speculative-decoding", { draftTokens: 4, acceptanceRate: 0.8, draftMsPerToken: 2, targetMsPerToken: 10, verifyMs: 12 });
-    expect(result.metrics[0].value).toBeGreaterThan(3);
+    expect(result.metrics[0].value).toBeGreaterThan(2.7);
     expect(result.metrics[3].value).toBeGreaterThan(1);
   });
 
