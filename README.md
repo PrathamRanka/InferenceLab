@@ -1,18 +1,20 @@
 # InferenceLab
 
-An interactive, browser-first playground for understanding LLM inference systems. Explore transformer fundamentals, GPU memory, kernels, scheduling and production serving through small, reproducible experiments.
+An interactive, browser-first learning and experimentation product for understanding LLM inference systems. Explore transformer fundamentals, GPU memory, kernels, scheduling and production serving through small, reproducible experiments.
 
 ## Start here
 
-- Product and engineering source of truth: [docs/README.md](docs/README.md)
-- Product vision: [docs/product/vision.md](docs/product/vision.md)
-- Product requirements: [docs/product/prd.md](docs/product/prd.md)
-- Full lab catalogue: [docs/labs/catalog.md](docs/labs/catalog.md)
-- Roadmap: [docs/product/roadmap.md](docs/product/roadmap.md)
+- **AI coding agent rules:** [AGENTS.md](AGENTS.md)
+- **Documentation index:** [docs/README.md](docs/README.md)
+- **Product vision:** [docs/product/vision.md](docs/product/vision.md)
+- **Product requirements:** [docs/product/prd.md](docs/product/prd.md)
+- **Complete feature inventory and status:** [docs/product/feature-inventory.md](docs/product/feature-inventory.md)
+- **Full roadmap:** [docs/product/roadmap.md](docs/product/roadmap.md)
+- **Learning catalogue:** [docs/labs/catalog.md](docs/labs/catalog.md)
 
 ## Project status
 
-Early development. The initial UI foundation, GPU weight/KV memory estimator and a first simplified serving simulation core exist. The open playground currently exposes the implemented memory experiments. Most labs in the catalogue are planned. Read the status and fidelity labels before relying on any result.
+Early development, not a complete product. The initial UI foundation, GPU weight/KV memory estimators and a first simplified serving simulation core exist. The open playground currently exposes the two memory experiments. Most labs in the catalogue are planned or partial. Check the feature inventory and fidelity labels before relying on any result.
 
 ## Development
 
@@ -38,13 +40,14 @@ pnpm build
 - `packages/simulation-core` — framework-independent calculations and simulation
 - `docs` — product, UX, engineering and lab source of truth
 
-## Principles
+## Product principles
 
 - Browser-first; foundational labs need no local GPU.
+- Learning-first, with clear explanations and meaningful experiments.
 - Keep domain logic independent from UI.
-- Reuse mature library functionality.
 - Label estimates, simulations and measurements accurately.
 - Never invent hardware facts or benchmark results.
+- Do not expand scope or change direction without updating requirements and getting product-owner approval.
 
 ## License
 
