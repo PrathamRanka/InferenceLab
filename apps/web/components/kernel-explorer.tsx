@@ -11,11 +11,17 @@ export function KernelExplorer() {
 
   const blocks = Math.ceil(elements / threadsPerBlock);
   const activeThreads = elements % threadsPerBlock || threadsPerBlock;
-  const transactions = useMemo(() => {
+  const { transactions, efficiency } = useMemo(() => {
     const lanes = Math.min(32, threadsPerBlock);
-    return Math.min(lanes, Math.ceil((lanes - 1) * stride * bytesPerElement / 128) + 1);
+    const idealTransactions = Math.ceil((lanes * bytesPerElement) / 128);
+    const actualTransactions = Math.ceil(
+      (((lanes - 1) * stride) * bytesPerElement + bytesPerElement) / 128,
+    );
+    return {
+      transactions: actualTransactions,
+      efficiency: Math.min(100, Math.round((idealTransactions / actualTransactions) * 100)),
+    };
   }, [threadsPerBlock, stride, bytesPerElement]);
-  const efficiency = Math.min(100, Math.round((Math.min(32, threadsPerBlock) / transactions) * 100));
 
   return (
     <section className="kernel-lab" aria-labelledby="kernel-lab-title">
@@ -65,7 +71,7 @@ export function KernelExplorer() {
       </div>
       <div className="kernel-coalescing">
         <div className="kernel-coalescing-copy"><MemoryStick size={17}/><div><strong>Memory access pattern</strong><p>With a stride of {stride}, adjacent lanes access addresses {stride===1?"next to each other":`${stride} elements apart`}. The simplified transaction estimate below illustrates why contiguous access is usually more efficient.</p></div></div>
-        <div className="kernel-efficiency"><strong>{efficiency}%</strong><span>ESTIMATED LANE UTILIZATION</span><div><i style={{width:`${efficiency}%`}}/></div></div>
+        <div className="kernel-efficiency"><strong>{efficiency}%</strong><span>ESTIMATED TRANSACTION EFFICIENCY</span><div><i style={{width:`${efficiency}%`}}/></div></div>
       </div>
       <p className="kernel-footnote"><Info size={14}/> Simplified 32-lane warp model with 128-byte transaction assumptions. Real transaction behavior depends on architecture, cache lines, alignment and compiler-generated instructions.</p>
     </section>
