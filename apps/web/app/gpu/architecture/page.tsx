@@ -61,11 +61,15 @@ export default function GpuArchitecturePage() {
     <main className="module-layout">
       <section className="module-content memory-page">
         <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/gpu"><ArrowLeft size={13} /> GPU systems</Link>
+          <Link href="/gpu">
+            <ArrowLeft size={13} /> GPU systems
+          </Link>
           <span aria-hidden="true">/</span>
           <span>Architecture explorer</span>
         </nav>
-        <div className="eyebrow"><span className="eyebrow-line" /> PHASE 2 / GPU, MEMORY AND CUDA</div>
+        <div className="eyebrow">
+          <span className="eyebrow-line" /> PHASE 2 / GPU, MEMORY AND CUDA
+        </div>
         <div className="module-title-row">
           <span>GPU-01 → 11</span>
           <h1>Understand the hardware bottleneck.</h1>

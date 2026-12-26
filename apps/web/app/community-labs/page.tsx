@@ -66,11 +66,15 @@ export default function CommunityLabsPage() {
     <main className="module-layout">
       <section className="module-content community-labs-page">
         <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+          <Link href="/">
+            <ArrowLeft size={13} /> Overview
+          </Link>
           <span aria-hidden="true">/</span>
           <span>Community Labs</span>
         </nav>
-        <div className="eyebrow"><span className="eyebrow-line" /> ECOSYSTEM / COMMUNITY LABS</div>
+        <div className="eyebrow">
+          <span className="eyebrow-line" /> ECOSYSTEM / COMMUNITY LABS
+        </div>
         <div className="module-title-row">
           <span>SDK V1</span>
           <h1>Validate a community lab definition.</h1>

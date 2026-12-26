@@ -140,7 +140,9 @@ export default function ServingLabPage() {
   return (
     <main className="serving-shell">
       <nav className="serving-topbar page-breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
+        </Link>
         <span aria-hidden="true">/</span>
         <span>Serving Lab</span>
         <span className="serving-topbar-meta">

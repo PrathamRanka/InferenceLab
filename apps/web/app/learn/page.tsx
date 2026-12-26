@@ -12,7 +12,9 @@ export default function LearnPage() {
   return (
     <main className="module-layout">
       <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
+        </Link>
         <span aria-hidden="true">/</span>
         <span>Learning paths</span>
         <Link href="/community-labs" style={{ marginLeft: "auto" }}>

@@ -46,11 +46,15 @@ export default function MemoryPage() {
     <main className="module-layout">
       <section className="module-content memory-page">
         <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/gpu"><ArrowLeft size={13} /> GPU systems</Link>
+          <Link href="/gpu">
+            <ArrowLeft size={13} /> GPU systems
+          </Link>
           <span aria-hidden="true">/</span>
           <span>Memory lab</span>
         </nav>
-        <div className="eyebrow"><span className="eyebrow-line" /> GPU FUNDAMENTALS / MEMORY LAB</div>
+        <div className="eyebrow">
+          <span className="eyebrow-line" /> GPU FUNDAMENTALS / MEMORY LAB
+        </div>
         <div className="module-title-row">
           <span>01.01</span>
           <h1>Where does the memory go?</h1>

@@ -40,7 +40,9 @@ export default function SimulatorPage() {
   return (
     <main className="module-layout">
       <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
+        </Link>
         <span aria-hidden="true">/</span>
         <span>Architecture explorer</span>
       </nav>
@@ -52,8 +54,8 @@ export default function SimulatorPage() {
         </div>
         <p className="module-lead">
           Explore the components involved in a basic LLM inference request. This is a
-          guided architecture overview. Open the Serving Lab to edit a topology and run an
-          educational discrete-event simulation.
+          guided architecture overview. Open the Serving Lab to edit a topology and run
+          an educational discrete-event simulation.
         </p>
         <div className="architecture-panel">
           <div className="architecture-panel-head">
@@ -83,8 +85,8 @@ export default function SimulatorPage() {
           <div className="architecture-empty">
             <Workflow size={22} />
             <p>
-              This overview is static. The Serving Lab contains the editable topology model
-              and request-level discrete-event simulation.
+              This overview is static. The Serving Lab contains the editable topology
+              model and request-level discrete-event simulation.
             </p>
             <span>NO SIMULATION RUNNING</span>
           </div>

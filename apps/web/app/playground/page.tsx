@@ -408,7 +408,9 @@ export default function PlaygroundPage() {
   return (
     <main className="module-layout">
       <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <Link href="/">
+          <ArrowLeft size={13} /> Overview
+        </Link>
         <span aria-hidden="true">/</span>
         <span>Experiment playground</span>
       </nav>
