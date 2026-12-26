@@ -1027,6 +1027,60 @@ export function calculateExperiment(
   return calculateOptimizationExperiment(id as OptimizationLabId, values);
 }
 
+
+export interface NormalizedExperimentConfig {
+  experimentId: string;
+  values: ExperimentValues;
+  migrated: boolean;
+}
+
+/** Validate current configs and safely upgrade legacy versionless configs. */
+export function normalizeExperimentConfig(input: unknown): NormalizedExperimentConfig {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    throw new RangeError("Configuration must be a JSON object.");
+  }
+  const config = input as Record<string, unknown>;
+  const version = config.schemaVersion ?? 0;
+  if (typeof version !== "number" || !Number.isInteger(version) || version < 0) {
+    throw new RangeError("Configuration schema version is invalid.");
+  }
+  if (version > 1) {
+    throw new RangeError(
+      "This configuration was created by a newer InferenceLab version. Update the app before importing it.",
+    );
+  }
+  if (typeof config.experimentId !== "string") {
+    throw new RangeError("Configuration is missing its experiment ID.");
+  }
+  if (!config.values || typeof config.values !== "object" || Array.isArray(config.values)) {
+    throw new RangeError("Configuration values must be a JSON object.");
+  }
+
+  const definition = getExperiment(config.experimentId);
+  const supplied = config.values as Record<string, unknown>;
+  const supportedKeys = new Set(definition.controls.map((control) => control.key));
+  const unknownKeys = Object.keys(supplied).filter((key) => !supportedKeys.has(key));
+  if (unknownKeys.length > 0) {
+    throw new RangeError(
+      `Configuration contains unsupported settings: ${unknownKeys.join(", ")}.`,
+    );
+  }
+
+  const values = { ...definition.defaults };
+  for (const [key, value] of Object.entries(supplied)) {
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      throw new RangeError(`Configuration value for ${key} must be a finite number.`);
+    }
+    values[key] = value;
+  }
+  calculateExperiment(config.experimentId, values);
+  return {
+    experimentId: config.experimentId,
+    values,
+    migrated: version === 0,
+  };
+}
+
 export function formatMetric(metric: ExperimentMetric): string {
   if (metric.unit === "bytes") return formatBytes(metric.value);
   if (metric.unit === "GiB") return `${metric.value.toFixed(3)} GiB`;
