@@ -75,7 +75,7 @@ for (const configPath of configFiles) {
     processed.add(absolutePath);
 
     const changes = service.organizeImports(
-      absolutePath,
+      { type: "file", fileName: absolutePath },
       { convertTabsToSpaces: true, tabSize: 2, indentSize: 2, newLineCharacter: "\n" },
       {},
     );
