@@ -3,8 +3,8 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, BookOpen, ChartNoAxesCombined
 
 const modules = [
   { number: "01", title: "LLM foundations", description: "Follow text through tokenization, embeddings, attention and next-token sampling.", icon: BookOpen, href: "/learn", meta: "10 lessons" },
-  { number: "02", title: "GPU fundamentals", description: "Memory, bandwidth, compute and the hardware limits behind every token.", icon: Cpu, href: "/gpu", meta: "6 experiments" },
-  { number: "03", title: "Inference systems", description: "Follow a request through scheduling, prefill, KV cache and decode.", icon: Workflow, href: "/simulator", meta: "8 experiments" },
+  { number: "02", title: "GPU fundamentals", description: "Memory, bandwidth, compute and the hardware limits behind every token.", icon: Cpu, href: "/gpu/architecture", meta: "Interactive explorer" },
+  { number: "03", title: "Inference systems", description: "Follow a request through scheduling, prefill, KV cache and decode.", icon: Workflow, href: "/serving/lab", meta: "Serving simulator" },
   { number: "04", title: "Optimization lab", description: "Explore batching, quantization, caching and serving trade-offs.", icon: Gauge, href: "/optimization", meta: "10 experiments" },
   { number: "05", title: "Kernel playground", description: "See how threads move data and execute the work underneath inference.", icon: Cpu, href: "/kernels", meta: "8 experiments" },
 ];
@@ -19,7 +19,7 @@ export default function HomePage() {
   return <main>
     <header className="site-header">
       <Link href="/" className="brand" aria-label="InferenceLab home"><span className="brand-mark"><span /></span><span>inference<span className="brand-light">lab</span></span></Link>
-      <nav className="main-nav" aria-label="Main navigation"><Link href="/learn">Learn</Link><Link href="/community-labs">Community labs</Link><Link href="/playground">Playground</Link><Link href="/simulator">Simulator</Link><Link href="#modules">Explore</Link><Link href="#method">How it works</Link></nav>
+      <nav className="main-nav" aria-label="Main navigation"><Link href="/learn">Learn</Link><Link href="/gpu/architecture">GPU</Link><Link href="/serving/lab">Serving lab</Link><Link href="/community-labs">Community labs</Link><Link href="/playground">Playground</Link><Link href="/simulator">Simulator</Link><Link href="#modules">Explore</Link><Link href="#method">How it works</Link></nav>
       <div className="header-actions"><span className="availability"><span /> Free, in your browser</span><Link href="/playground" className="button button-small button-light">Open playground <ArrowUpRight size={14} /></Link></div>
     </header>
     <section className="hero page-wrap">
