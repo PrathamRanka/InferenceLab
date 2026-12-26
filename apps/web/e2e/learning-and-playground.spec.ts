@@ -124,13 +124,30 @@ test("learning catalogue has no automated WCAG 2.1 A/AA violations", async ({
   expect(accessibility.violations).toEqual([]);
 });
 
-test("serving event trace has a semantic textual timeline", async ({ page }) => {
+test("serving simulator starts idle and plays an interactive event trace", async ({
+  page,
+}) => {
   await page.goto("/serving/lab");
-  const timeline = page.getByRole("list", {
-    name: /Request event timeline, showing first/,
-  });
-  await expect(timeline).toBeVisible();
-  await expect(timeline.getByRole("listitem").first()).toContainText("req-01");
+  await expect(page.getByText("NO SIMULATION RUNNING")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "No simulation running" })).toBeVisible();
+  await expect(page.getByText("0 / 0 EVENTS")).toBeVisible();
+
+  await page.getByRole("button", { name: "Run simulation" }).click();
+  await expect(page.getByText("SIMULATION PLAYING")).toBeVisible();
+  await expect(page.getByText(/EVENT 1 \/ \d+/)).toBeVisible();
+  await expect(page.getByText("NOW HAPPENING")).toBeVisible();
+
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
+  const eventBeforeStep = await page.locator(".serving-clock-row strong").textContent();
+  await page.getByRole("button", { name: "Step one event" }).click();
+  await expect(page.locator(".serving-clock-row strong")).not.toHaveText(eventBeforeStep ?? "");
+
+  await page.getByLabel("Playback speed").selectOption("4");
+  await page.getByRole("button", { name: "Resume" }).click();
+  await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText("FINAL RESULT")).toBeVisible();
+  await expect(page.getByText("THROUGHPUT", { exact: true })).toBeVisible();
 });
 
 test("community lab metadata can be validated without executing code", async ({
