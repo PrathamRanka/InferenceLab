@@ -171,7 +171,7 @@ export function calculateOptimizationExperiment(
     const transferLatencyMs = positive(values, "transferLatencyMs");
     const prefillMs = promptTokens / (prefillWorkers * prefillRate);
     const decodeMs = outputTokens / (decodeWorkers * decodeRate);
-    const transferMs = transferLatencyMs + kvTransferMb / (bandwidthGbps * 125);
+    const transferMs = transferLatencyMs + (kvTransferMb / (bandwidthGbps * 125)) * 1000;
     return {
       metrics: [
         { label: "Prefill pool service estimate", value: prefillMs, unit: "ms" },
@@ -180,7 +180,7 @@ export function calculateOptimizationExperiment(
         { label: "Sum of stage estimates", value: prefillMs + transferMs + decodeMs, unit: "ms" },
       ],
       explanation: "The model divides stage work by the configured worker counts and adds one KV transfer. It excludes queueing, parallel request overlap, network contention, protocol overhead and worker heterogeneity.",
-      formula: "prompt ÷ (prefill workers × rate) + transfer latency + KV bytes ÷ bandwidth + output ÷ (decode workers × rate)",
+      formula: "prompt ÷ (prefill workers × rate) + transfer latency + KV MiB ÷ (Gbps × 125 MB/s) × 1000 + output ÷ (decode workers × rate)",
       fidelity: "Analytical estimate",
     };
   }
