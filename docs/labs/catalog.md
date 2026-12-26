@@ -13,7 +13,10 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | LLM-04 | Self-attention | How are Q, K and V combined? | Analytical / conceptual | Implemented |
 | LLM-05 | Causal masking | Why are future positions masked? | Analytical / conceptual | Implemented |
 | LLM-06 | Positional information / RoPE | How is token order represented? | Analytical / conceptual | Implemented |
-| LLM-07 | Logits and sampling | How do temperature, top-k and top-p change selection? | Analytical | Implemented |
+| LLM-07 | Logits and probabilities | How do raw scores become a probability distribution? | Analytical | Implemented |
+| LLM-08 | Sampling | How do greedy, temperature, top-k and top-p change selection? | Analytical | Implemented |
+| LLM-09 | Prefill vs decode | Why do prompt processing and token generation differ? | Analytical / conceptual | Implemented |
+| LLM-10 | Context and KV cache | How do context length and concurrency change KV memory? | Analytical | Implemented |
 
 ## B. GPU and memory
 | ID | Lab | Core question | Fidelity | Status |
@@ -48,22 +51,23 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | KRN-03 | FlashAttention | Why does IO-aware tiling reduce HBM traffic? | Conceptual | Planned |
 | KRN-04 | Kernel fusion | When does fusion reduce overhead? | Analytical / conceptual | Planned |
 | KRN-05 | Memory coalescing | How do access patterns affect transactions? | Conceptual | Planned |
-| KRN-06 | Quantization | How do bit width and scales affect storage and error? | Formula / conceptual | Planned |
-| KRN-07 | Speculative decoding | When can draft-and-verify improve speed? | Conceptual / simulation | Planned |
-| KRN-08 | Prefix caching | When can repeated prefixes reuse work? | Conceptual / simulation | Planned |
+| KRN-06 | Weight quantization | How do bit width and scales affect storage? | Formula / analytical | Implemented |
+| KRN-07 | Speculative decoding | When can draft-and-verify improve speed? | Analytical | Implemented |
+| KRN-08 | Prefix caching | When can repeated prefixes reuse work? | Analytical | Implemented |
 
 ## E. Production inference
 | ID | Lab | Core question | Fidelity | Status |
 |---|---|---|---|---|
 | OPS-01 | Throughput vs latency | What trade-offs appear under load? | Discrete-event | Planned |
 | OPS-02 | Load balancing | How do routing policies affect tail latency? | Discrete-event | Planned |
-| OPS-03 | LoRA-aware routing | What changes when adapters are loaded on workers? | Conceptual / simulation | Planned |
+| OPS-03 | LoRA-aware routing | What changes when adapters are loaded on workers? | Analytical | Implemented |
 | OPS-04 | Tensor parallelism | Why communicate between GPUs? | Conceptual | Planned |
-| OPS-05 | Prefill/decode disaggregation | Why split prompt processing from generation? | Conceptual | Planned |
+| OPS-05 | Prefill/decode disaggregation | Why split prompt processing from generation? | Analytical | Implemented |
 | OPS-06 | Benchmark design | How do warmup, concurrency and workload affect results? | Methodology | Planned |
+| OPS-07 | Mixture-of-Experts routing | How does expert load skew affect capacity? | Analytical | Implemented |
 
 ## Truth about current implementation
-The repository contains a weight/KV memory estimator and an initial simplified serving simulation core. The request lifecycle page is a guided architecture preview, not an editable graph simulator. Most catalogue entries are planned. Keep them labelled planned until acceptance criteria pass.
+The repository contains a weight/KV memory estimator, LLM fundamentals lessons, analytical optimization experiments and an initial simplified serving simulation core. The request lifecycle page is a guided architecture preview, not an editable graph simulator. Most GPU architecture and serving catalogue entries remain planned. Keep them labelled planned until acceptance criteria pass.
 
 ## Adding a lab
 Use lab-spec.md. Assign a permanent ID. Document prerequisites, fidelity, inputs, units, formulas, assumptions, limitations, tests and references.

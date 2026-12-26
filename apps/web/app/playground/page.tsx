@@ -1,76 +1,280 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, FlaskConical, RotateCcw } from "lucide-react";
-import { estimateKvCacheMemory, estimateModelMemory, formatBytes } from "@inferencelab/simulation-core";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, Download, FlaskConical, Link2, Play, RotateCcw, Save, Upload } from "lucide-react";
+import { calculateExperiment, experimentRegistry, formatMetric, getExperiment } from "@/lib/experiment-registry";
+import type { ExperimentValues, OptimizationResult } from "@inferencelab/simulation-core";
 
-type Experiment = "weights" | "kv-cache";
-const defaults = { parameters: 8, weightBits: 16, layers: 32, sequences: 8, context: 2048, kvHeads: 8, headDimension: 128, kvBits: 16 };
+interface SavedConfiguration {
+  name: string;
+  experimentId: string;
+  values: ExperimentValues;
+}
+interface RunRecord {
+  id: string;
+  experimentId: string;
+  experimentTitle: string;
+  values: ExperimentValues;
+  result: OptimizationResult;
+  createdAt: string;
+}
+interface ConfigFile {
+  schemaVersion: 1;
+  experimentId: string;
+  values: ExperimentValues;
+}
+
+function downloadText(filename: string, content: string, type: string) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function PlaygroundPage() {
-  const [experiment, setExperiment] = useState<Experiment>("weights");
-  const [parameters, setParameters] = useState(defaults.parameters);
-  const [weightBits, setWeightBits] = useState(defaults.weightBits);
-  const [layers, setLayers] = useState(defaults.layers);
-  const [sequences, setSequences] = useState(defaults.sequences);
-  const [context, setContext] = useState(defaults.context);
-  const [kvHeads, setKvHeads] = useState(defaults.kvHeads);
-  const [headDimension, setHeadDimension] = useState(defaults.headDimension);
-  const [kvBits, setKvBits] = useState(defaults.kvBits);
+  const [experimentId, setExperimentId] = useState("weights");
+  const [values, setValues] = useState<ExperimentValues>(experimentRegistry[0].defaults);
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [result, setResult] = useState<OptimizationResult | null>(null);
+  const [resultValues, setResultValues] = useState<ExperimentValues | null>(null);
+  const [error, setError] = useState("");
+  const [preset, setPreset] = useState("");
+  const [saveName, setSaveName] = useState("");
+  const [saved, setSaved] = useState<SavedConfiguration[]>([]);
+  const [history, setHistory] = useState<RunRecord[]>([]);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
+  const experiment = getExperiment(experimentId);
+  const isStale = result !== null && JSON.stringify(values) !== JSON.stringify(resultValues);
+  const categories = ["All", "Memory", "Optimization", "Serving"];
+  const filtered = useMemo(() => experimentRegistry.filter((item) =>
+    (category === "All" || item.category === category)
+    && `${item.title} ${item.description} ${item.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase())), [category, query]);
+  const selectOptions = filtered.some((item) => item.id === experimentId) ? filtered : [experiment, ...filtered];
 
-  const result = useMemo(() => experiment === "weights"
-    ? estimateModelMemory(parameters * 1e9, weightBits)
-    : estimateKvCacheMemory({ layers, sequences, contextLength: context, kvHeads, headDimension, bitsPerElement: kvBits }),
-  [experiment, parameters, weightBits, layers, sequences, context, kvHeads, headDimension, kvBits]);
+  useEffect(() => {
+    try {
+      const storedSaved = localStorage.getItem("inferencelab:saved-experiments:v1");
+      const storedHistory = localStorage.getItem("inferencelab:run-history:v1");
+      if (storedSaved) setSaved(JSON.parse(storedSaved) as SavedConfiguration[]);
+      if (storedHistory) setHistory(JSON.parse(storedHistory) as RunRecord[]);
+      const params = new URLSearchParams(window.location.search);
+      const sharedId = params.get("experiment");
+      const sharedValues = params.get("config");
+      if (sharedId && sharedValues) {
+        const definition = getExperiment(sharedId);
+        const parsed = JSON.parse(sharedValues) as ExperimentValues;
+        const merged = { ...definition.defaults, ...parsed };
+        calculateExperiment(sharedId, merged);
+        setExperimentId(sharedId);
+        setValues(merged);
+      }
+    } catch {
+      setError("A saved or shared configuration could not be loaded. The default experiment is still available.");
+    }
+    setReady(true);
+  }, []);
 
-  function reset() {
-    setParameters(defaults.parameters); setWeightBits(defaults.weightBits);
-    setLayers(defaults.layers); setSequences(defaults.sequences); setContext(defaults.context);
-    setKvHeads(defaults.kvHeads); setHeadDimension(defaults.headDimension); setKvBits(defaults.kvBits);
+  useEffect(() => {
+    if (!ready) return;
+    localStorage.setItem("inferencelab:saved-experiments:v1", JSON.stringify(saved));
+  }, [saved, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    localStorage.setItem("inferencelab:run-history:v1", JSON.stringify(history.slice(0, 30)));
+  }, [history, ready]);
+
+  function selectExperiment(id: string) {
+    const next = getExperiment(id);
+    setExperimentId(id);
+    setValues({ ...next.defaults });
+    setPreset("");
+    setResult(null);
+    setResultValues(null);
+    setError("");
   }
+
+  function updateValue(key: string, value: number) {
+    setValues((current) => ({ ...current, [key]: value }));
+    setError("");
+  }
+
+  function runExperiment() {
+    try {
+      const nextResult = calculateExperiment(experimentId, values);
+      setResult(nextResult);
+      setResultValues({ ...values });
+      setError("");
+      const record: RunRecord = {
+        id: `run-${Date.now()}-${history.length}`,
+        experimentId,
+        experimentTitle: experiment.title,
+        values: { ...values },
+        result: nextResult,
+        createdAt: new Date().toISOString(),
+      };
+      setHistory((current) => [record, ...current].slice(0, 30));
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "The experiment could not run with these settings.");
+      setResult(null);
+      setResultValues(null);
+    }
+  }
+
+  function resetExperiment() {
+    setValues({ ...experiment.defaults });
+    setPreset("");
+    setResult(null);
+    setResultValues(null);
+    setError("");
+  }
+
+  function applyPreset(name: string) {
+    const selected = experiment.presets.find((item) => item.name === name);
+    if (!selected) return;
+    setValues({ ...experiment.defaults, ...selected.values });
+    setPreset(name);
+    setResult(null);
+    setResultValues(null);
+    setError("");
+  }
+
+  function exportConfiguration() {
+    const config: ConfigFile = { schemaVersion: 1, experimentId, values };
+    downloadText(`inferencelab-${experimentId}-config.json`, JSON.stringify(config, null, 2), "application/json");
+  }
+
+  function importConfiguration(file?: File) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const config = JSON.parse(String(reader.result)) as Partial<ConfigFile>;
+        if (config.schemaVersion !== 1 || typeof config.experimentId !== "string" || !config.values || typeof config.values !== "object") {
+          throw new Error("Unsupported configuration format or version.");
+        }
+        const definition = getExperiment(config.experimentId);
+        const nextValues = { ...definition.defaults, ...config.values };
+        calculateExperiment(config.experimentId, nextValues);
+        setExperimentId(config.experimentId);
+        setValues(nextValues);
+        setPreset("");
+        setResult(null);
+        setResultValues(null);
+        setError("");
+      } catch (caught) {
+        setError(caught instanceof Error ? caught.message : "Could not import this configuration.");
+      }
+    };
+    reader.onerror = () => setError("Could not read the selected configuration file.");
+    reader.readAsText(file);
+  }
+
+  async function shareConfiguration() {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.searchParams.set("experiment", experimentId);
+    url.searchParams.set("config", JSON.stringify(values));
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setError("Shareable configuration link copied.");
+    } catch {
+      setError("Clipboard access was blocked. Export the JSON configuration instead.");
+    }
+  }
+
+  function saveConfiguration() {
+    const name = saveName.trim();
+    if (!name) {
+      setError("Give this configuration a name before saving.");
+      return;
+    }
+    setSaved((current) => [{ name, experimentId, values: { ...values } }, ...current.filter((item) => item.name !== name)].slice(0, 30));
+    setSaveName("");
+    setError("");
+  }
+
+  function exportRun(record: RunRecord, format: "json" | "csv") {
+    if (format === "json") {
+      downloadText(`${record.id}.json`, JSON.stringify(record, null, 2), "application/json");
+      return;
+    }
+    const rows = [["metric", "value", "unit"], ...record.result.metrics.map((metric) => [metric.label, String(metric.value), metric.unit])];
+    const csv = rows.map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\n");
+    downloadText(`${record.id}.csv`, csv, "text/csv");
+  }
+
+  const comparedRuns = history.filter((record) => compareIds.includes(record.id));
 
   return <main className="module-layout">
     <header className="module-header"><Link className="brand" href="/"><span className="brand-mark"><FlaskConical size={16} /></span><span>inference<span className="brand-light">lab</span></span></Link><Link className="back-link" href="/"><ArrowLeft size={14} /> Overview</Link></header>
-    <section className="module-content playground-page">
+    <section className="module-content open-playground">
       <div className="eyebrow">OPEN PLAYGROUND / EXPERIMENT WORKSPACE</div>
       <div className="module-title-row"><span>LAB 00</span><h1>Pick a concept. Change the system.</h1></div>
-      <p className="module-lead">A small open workspace for running the currently available memory experiments. More labs will appear here as their models and tests are implemented.</p>
-      <div className="playground-toolbar">
-        <label htmlFor="experiment-select">CHOOSE AN EXPERIMENT</label>
-        <select id="experiment-select" value={experiment} onChange={(event) => setExperiment(event.target.value as Experiment)}>
-          <option value="weights">Model weight memory</option>
-          <option value="kv-cache">KV cache memory</option>
+      <p className="module-lead">One workbench for memory, quantization, speculative decoding, caching, adapter routing and serving trade-offs. Each experiment exposes its assumptions and runs locally in your browser.</p>
+
+      <div className="experiment-discovery">
+        <label className="experiment-search"><span className="sr-only">Search experiments</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search experiments or concepts..." /></label>
+        <label className="sr-only" htmlFor="experiment-category">Filter experiment category</label>
+        <select id="experiment-category" value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select>
+        <label className="sr-only" htmlFor="experiment-select">Choose experiment</label>
+        <select id="experiment-select" value={experimentId} onChange={(event) => selectExperiment(event.target.value)}>
+          {selectOptions.map((item) => <option key={item.id} value={item.id}>{item.category} · {item.title}</option>)}
         </select>
-        <button type="button" className="reset-button" onClick={reset}><RotateCcw size={14} /> Reset inputs</button>
       </div>
-      <div className="playground-workspace">
-        <section className="playground-panel">
-          <div className="control-heading"><span>EXPERIMENT INPUTS</span><span>EDITABLE</span></div>
-          {experiment === "weights" ? <>
-            <label className="field-label" htmlFor="play-params">Model parameters <strong>{parameters}B</strong></label>
-            <input id="play-params" type="range" min="1" max="70" value={parameters} onChange={(event) => setParameters(Number(event.target.value))} />
-            <div className="range-labels"><span>1B</span><span>70B</span></div>
-            <label className="field-label" htmlFor="play-weight-bits">Weight precision</label>
-            <select id="play-weight-bits" value={weightBits} onChange={(event) => setWeightBits(Number(event.target.value))}><option value="32">FP32 · 32 bit</option><option value="16">FP16/BF16 · 16 bit</option><option value="8">INT8 · 8 bit</option><option value="4">INT4 · 4 bit</option></select>
-          </> : <>
-            <label className="field-label" htmlFor="play-layers">Transformer layers <strong>{layers}</strong></label><input id="play-layers" type="range" min="8" max="96" step="4" value={layers} onChange={(event) => setLayers(Number(event.target.value))} />
-            <label className="field-label" htmlFor="play-sequences">Active sequences <strong>{sequences}</strong></label><input id="play-sequences" type="range" min="1" max="128" value={sequences} onChange={(event) => setSequences(Number(event.target.value))} />
-            <label className="field-label" htmlFor="play-context">Context length <strong>{context.toLocaleString("en-US")}</strong></label><input id="play-context" type="range" min="256" max="32768" step="256" value={context} onChange={(event) => setContext(Number(event.target.value))} />
-            <label className="field-label" htmlFor="play-heads">KV heads <strong>{kvHeads}</strong></label><input id="play-heads" type="range" min="1" max="32" value={kvHeads} onChange={(event) => setKvHeads(Number(event.target.value))} />
-            <label className="field-label" htmlFor="play-dim">Head dimension</label><select id="play-dim" value={headDimension} onChange={(event) => setHeadDimension(Number(event.target.value))}><option value="64">64</option><option value="80">80</option><option value="96">96</option><option value="128">128</option><option value="192">192</option><option value="256">256</option></select>
-            <label className="field-label" htmlFor="play-kv-bits">KV precision</label><select id="play-kv-bits" value={kvBits} onChange={(event) => setKvBits(Number(event.target.value))}><option value="32">FP32 · 32 bit</option><option value="16">FP16/BF16 · 16 bit</option><option value="8">INT8 · 8 bit</option></select>
+      <div className="experiment-tags">{experiment.tags.map((tag) => <span key={tag}>{tag}</span>)}<span className="experiment-fidelity">{experiment.fidelity}</span></div>
+      <div className="experiment-workspace">
+        <section className="playground-panel experiment-controls">
+          <div className="control-heading"><span>CONFIGURATION</span><span>EDITABLE INPUTS</span></div>
+          <h2>{experiment.title}</h2><p className="experiment-description">{experiment.description}</p>
+          {experiment.controls.map((control) => <label className="experiment-control" key={control.key}>
+            <span>{control.label}<strong>{values[control.key]?.toLocaleString("en-US")}{control.unit ? ` ${control.unit}` : ""}</strong></span>
+            {control.type === "range" ? <input type="range" min={control.min} max={control.max} step={control.step ?? 1} value={values[control.key]} onChange={(event) => updateValue(control.key, Number(event.target.value))} /> : <select value={values[control.key]} onChange={(event) => updateValue(control.key, Number(event.target.value))}>{control.options?.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}</select>}
+          </label>)}
+          <div className="experiment-preset-row"><label htmlFor="experiment-preset">PRESET</label><select id="experiment-preset" value={preset} onChange={(event) => applyPreset(event.target.value)}><option value="">Choose a preset</option>{experiment.presets.map((item) => <option value={item.name} key={item.name}>{item.name}</option>)}</select></div>
+          <div className="experiment-actions"><button className="button button-primary" type="button" onClick={runExperiment}><Play size={14} /> Run experiment</button><button className="reset-button" type="button" onClick={resetExperiment}><RotateCcw size={13} /> Reset</button></div>
+          <div className="config-actions"><button type="button" onClick={exportConfiguration}><Download size={13} /> Export config</button><label><Upload size={13} /> Import config<input type="file" accept="application/json,.json" onChange={(event) => importConfiguration(event.target.files?.[0])} /></label><button type="button" onClick={shareConfiguration}><Link2 size={13} /> Copy share link</button></div>
+        </section>
+
+        <section className="playground-panel experiment-results" aria-live="polite">
+          <div className="control-heading"><span>EXPERIMENT OUTPUT</span><span>{experiment.fidelity.toUpperCase()}</span></div>
+          <div className="experiment-objective"><span>OBJECTIVE</span><p>{experiment.objective}</p></div>
+          {error && <p className="experiment-message" role="status">{error}</p>}
+          {!result && <div className="experiment-empty"><FlaskConical size={22} /><strong>Ready when you are.</strong><p>Change the inputs and run the experiment to calculate results.</p></div>}
+          {result && <>
+            {isStale && <p className="experiment-stale" role="status">Inputs changed. Run again to update these results.</p>}
+            <div className="experiment-metrics">{result.metrics.map((metric) => <div className="experiment-metric" key={metric.label}><span>{metric.label}</span><strong>{formatMetric(metric)}</strong></div>)}</div>
+            <div className="experiment-explanation"><h3>Why this matters</h3><p>{result.explanation}</p></div>
+            <div className="experiment-formula"><span>MODEL / FORMULA</span><code>{result.formula}</code></div>
           </>}
-        </section>
-        <section className="playground-panel playground-output">
-          <div className="control-heading"><span>CALCULATED RESULT</span><span>ANALYTICAL ESTIMATE</span></div>
-          <div className="playground-result"><span>{experiment === "weights" ? "RAW MODEL WEIGHT STORAGE" : "DENSE DECODER KV CACHE"}</span><strong>{formatBytes(result)}</strong><small>{(result / 1024 ** 3).toFixed(3)} GiB</small></div>
-          <div className="playground-explain"><h2>What this tells you</h2><p>{experiment === "weights" ? "Weight storage scales linearly with parameter count and bit width. This is raw storage only. Quantization metadata and runtime allocations are not included." : "KV cache grows linearly with layers, active sequences, context length, KV heads, head dimension and bytes per element. This estimate assumes dense allocation for keys and values."}</p></div>
-          <div className="playground-formula"><span>FORMULA</span><code>{experiment === "weights" ? "parameters × bits per parameter ÷ 8" : "2 × layers × sequences × context × KV heads × head dimension × bits ÷ 8"}</code></div>
+          <div className="experiment-challenge"><span>TRY THIS</span><p>{experiment.challenge}</p></div>
         </section>
       </div>
-      <div className="playground-footnote">No GPU is used. This result is calculated locally from the inputs above and is not a measured benchmark.</div>
-      <Link className="text-link" href="/gpu/memory">Open the full GPU memory lab <ArrowRight size={14} /></Link>
+
+      <section className="experiment-saved-section">
+        <div className="experiment-section-heading"><div><span className="section-kicker">BROWSER-LOCAL</span><h2>Save a configuration</h2></div><span>STAYS ON THIS DEVICE</span></div>
+        <div className="save-config-row"><label className="sr-only" htmlFor="save-config-name">Configuration name</label><input id="save-config-name" value={saveName} onChange={(event) => setSaveName(event.target.value)} placeholder="Name this experiment" /><button type="button" className="reset-button" onClick={saveConfiguration}><Save size={13} /> Save current inputs</button></div>
+        {saved.length > 0 && <div className="saved-config-list">{saved.map((item) => <div key={item.name}><button type="button" onClick={() => { selectExperiment(item.experimentId); setValues(item.values); }}>{item.name}<small>{getExperiment(item.experimentId).title}</small></button><button type="button" aria-label={`Delete saved configuration ${item.name}`} onClick={() => setSaved((current) => current.filter((savedItem) => savedItem.name !== item.name))}>Remove</button></div>)}</div>}
+        <p className="playground-footnote">Saved configurations and run history stay in local storage on this device. They are not uploaded or synced.</p>
+      </section>
+
+      <section className="experiment-saved-section">
+        <div className="experiment-section-heading"><div><span className="section-kicker">REPRODUCIBILITY</span><h2>Run history</h2></div><span>{history.length} / 30 RECENT RUNS</span></div>
+        {history.length === 0 && <p className="experiment-empty-inline">Run an experiment to create a history entry.</p>}
+        {history.length > 0 && <div className="run-history-list">{history.map((record) => <div className="run-history-row" key={record.id}>
+          <label><input type="checkbox" checked={compareIds.includes(record.id)} onChange={(event) => setCompareIds((current) => event.target.checked ? [...current, record.id] : current.filter((id) => id !== record.id))} /><span><strong>{record.experimentTitle}</strong><small>{new Date(record.createdAt).toLocaleString()}</small></span></label>
+          <div><button type="button" onClick={() => exportRun(record, "json")}>JSON</button><button type="button" onClick={() => exportRun(record, "csv")}>CSV</button><button type="button" onClick={() => { selectExperiment(record.experimentId); setValues(record.values); setResult(record.result); setResultValues(record.values); }}>Load</button></div>
+        </div>)}</div>}
+        {comparedRuns.length > 1 && <div className="run-compare"><h3>Compare selected runs</h3><div className="compare-table"><div className="compare-row compare-head" style={{ gridTemplateColumns: `minmax(120px, 1fr) repeat(${comparedRuns.length}, minmax(100px, 1fr))` }}><span>RUN</span>{comparedRuns.map((record) => <strong key={record.id}>{record.experimentTitle}</strong>)}</div>{Array.from(new Set(comparedRuns.flatMap((record) => record.result.metrics.map((metric) => metric.label)))).map((metricLabel) => <div className="compare-row" key={metricLabel} style={{ gridTemplateColumns: `minmax(120px, 1fr) repeat(${comparedRuns.length}, minmax(100px, 1fr))` }}><span>{metricLabel}</span>{comparedRuns.map((record) => { const metric = record.result.metrics.find((item) => item.label === metricLabel); return <strong key={record.id}>{metric ? formatMetric(metric) : "—"}</strong>; })}</div>)}</div></div>}
+        <button type="button" className="reset-button clear-history" onClick={() => { setHistory([]); setCompareIds([]); }}>Clear run history</button>
+      </section>
+      <div className="playground-footnote">All results are analytical teaching estimates. No GPU kernels or inference engine are executed, and no performance claim is a measured benchmark.</div>
     </section>
   </main>;
 }
