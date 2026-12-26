@@ -119,4 +119,93 @@ describe("inference optimization teaching models", () => {
       }),
     ).toThrow(RangeError);
   });
+
+  it("estimates activation storage, bandwidth time and quantization error proxy", () => {
+    const result = calculateOptimizationExperiment("activation-quantization", {
+      elementsM: 64,
+      sourceBits: 16,
+      targetBits: 8,
+      groupSize: 128,
+      scaleBits: 16,
+      bandwidthGbps: 800,
+      quantizationOverheadMs: 1,
+    });
+    expect(result.metrics[0].value).toBeCloseTo(122.07, 1);
+    expect(result.metrics[1].value).toBeLessThan(result.metrics[0].value);
+    expect(result.metrics[2].value).toBeGreaterThan(45);
+    expect(result.metrics[4].value).toBeGreaterThan(1);
+  });
+
+  it("includes communication overhead in tensor-parallel estimates", () => {
+    const result = calculateOptimizationExperiment("parallelism", {
+      workTflops: 100,
+      gpuCount: 8,
+      tpDegree: 4,
+      computeTflopsPerGpu: 500,
+      layers: 32,
+      communicationMbPerLayer: 64,
+      interconnectGbps: 400,
+      collectiveLatencyMs: 0.05,
+    });
+    expect(result.metrics[1].value).toBeLessThan(result.metrics[0].value);
+    expect(result.metrics[2].value).toBeGreaterThan(0);
+    expect(result.metrics[3].value).toBeGreaterThan(result.metrics[1].value);
+  });
+
+  it("compares static and continuous batching assumptions", () => {
+    const result = calculateOptimizationExperiment("batching-comparison", {
+      arrivalRate: 40,
+      batchSize: 16,
+      promptTokens: 512,
+      outputTokens: 128,
+      tokenThroughput: 20000,
+      schedulerOverheadMs: 1,
+      continuousEfficiency: 1.1,
+    });
+    expect(result.metrics[0].value).toBeGreaterThan(result.metrics[1].value);
+    expect(result.metrics[5].value).toBeGreaterThan(result.metrics[4].value);
+  });
+
+  it("estimates inference unit cost and capacity utilization", () => {
+    const result = calculateOptimizationExperiment("cost-tradeoff", {
+      gpuCount: 4,
+      gpuHourlyCost: 2.5,
+      outputTokensPerSecond: 1200,
+      requestsPerHour: 12000,
+      promptTokens: 512,
+      outputTokens: 128,
+      targetLatencyMs: 2000,
+    });
+    expect(result.metrics[0].value).toBe(10);
+    expect(result.metrics[1].value).toBe(33750);
+    expect(result.metrics[2].value).toBeCloseTo(35.56, 1);
+    expect(result.metrics[3].value).toBeCloseTo(0.0823, 3);
+  });
+
+  it("rejects impossible tensor parallel degree and invalid activation precision", () => {
+    expect(() =>
+      calculateOptimizationExperiment("parallelism", {
+        workTflops: 100,
+        gpuCount: 2,
+        tpDegree: 4,
+        computeTflopsPerGpu: 500,
+        layers: 32,
+        communicationMbPerLayer: 64,
+        interconnectGbps: 400,
+        collectiveLatencyMs: 0.05,
+      }),
+    ).toThrow(RangeError);
+    expect(() =>
+      calculateOptimizationExperiment("activation-quantization", {
+        elementsM: 64,
+        sourceBits: 16,
+        targetBits: 16,
+        groupSize: 128,
+        scaleBits: 16,
+        bandwidthGbps: 800,
+        quantizationOverheadMs: 1,
+      }),
+    ).toThrow(RangeError);
+  });
+
 });
