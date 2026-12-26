@@ -64,21 +64,13 @@ export default function CommunityLabsPage() {
 
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <FileCheck2 size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <Link className="back-link" href="/learn">
-          <ArrowLeft size={14} /> Learning paths
-        </Link>
-      </header>
       <section className="module-content community-labs-page">
-        <div className="eyebrow">ECOSYSTEM / COMMUNITY LABS</div>
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+          <span aria-hidden="true">/</span>
+          <span>Community Labs</span>
+        </nav>
+        <div className="eyebrow"><span className="eyebrow-line" /> ECOSYSTEM / COMMUNITY LABS</div>
         <div className="module-title-row">
           <span>SDK V1</span>
           <h1>Validate a community lab definition.</h1>
