@@ -65,6 +65,8 @@ Fidelity labels:
 | KV cache lifecycle | Partial | P1 | 1/2 | Dense KV memory estimator and explanation; allocation/release lifecycle visualization remains for Phase 3. |
 | Context length implications | Implemented | P1 | 1 | Dense KV memory estimate responds to context and concurrency. |
 | Precision and quantization basics | Planned | P1 | 1/2 | Analytical |
+| Prefill versus decode stages | Implemented | P1 | 1 | Analytical | Separate hypothetical stage-rate estimate with disclosed assumptions. |
+| Context length and dense KV cache sizing | Implemented | P1 | 1 | Analytical | Adjustable dense allocation estimate; lifecycle remains Phase 3. |
 
 ## GPU, memory and kernels
 
