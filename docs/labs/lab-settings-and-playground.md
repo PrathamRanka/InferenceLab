@@ -894,6 +894,108 @@ Canvas:
 
 - Benchmark protocol, run metadata and result distribution. A benchmark is measured only if actually run on hardware.
 
+
+### KRN-09 — Activation quantization
+
+Core:
+
+- Activation element count.
+- Source precision and target INT8/INT4 precision.
+- Group size and scale precision.
+- Assumed memory bandwidth.
+- Quantization overhead.
+
+Canvas and outputs:
+
+- Source and quantized activation storage, including scale metadata.
+- Estimated transfer time with the supplied bandwidth and overhead.
+- Normalized uniform-quantizer RMS error proxy.
+
+Fixed assumptions and exclusions:
+
+- Error proxy assumes a symmetric uniform quantizer over normalized [-1, 1].
+- It is not a measured model-quality metric.
+- Calibration distributions, clipping, outliers, zero-points, fused kernels and hardware-specific INT throughput are not modeled.
+
+### OPS-04 — Tensor parallelism trade-offs
+
+Core:
+
+- Compute work and per-GPU compute throughput.
+- Available GPU count and tensor-parallel degree.
+- Number of layers/collectives.
+- Communication volume per collective.
+- Interconnect bandwidth and collective latency.
+
+Canvas and outputs:
+
+- Single-GPU compute baseline.
+- Sharded compute estimate.
+- Collective communication estimate.
+- Total parallel estimate and analytical speedup.
+
+Fixed assumptions and exclusions:
+
+- Compute is evenly sharded across the tensor-parallel degree.
+- One collective is added per layer.
+- Topology, overlap, contention, load imbalance, memory capacity and pipeline parallelism are excluded.
+
+### OPS-08 — Batching policy comparison
+
+Core:
+
+- Request arrival rate and target batch size.
+- Prompt and output tokens per request.
+- Assumed aggregate token throughput.
+- Scheduler overhead.
+- Continuous-policy efficiency multiplier.
+
+Canvas and outputs:
+
+- Static batch-fill wait and continuous join-wait assumption.
+- Static and continuous service-time estimates.
+- Effective throughput for both assumptions.
+
+Fixed assumptions and exclusions:
+
+- This is an analytical comparison, not token-level continuous batching.
+- The continuous join-wait and throughput multiplier are explicit teaching assumptions.
+- Sequence admission, preemption, queue policy and production scheduler behavior are not implemented by this experiment.
+
+### OPS-09 — Inference cost and throughput
+
+Core:
+
+- GPU count and user-supplied GPU-hour price.
+- Separate aggregate prefill and decode throughput.
+- Request demand per hour.
+- Prompt and output token counts.
+- Target service latency.
+
+Canvas and outputs:
+
+- Total hourly GPU cost.
+- Estimated output request capacity and demand utilization.
+- Cost per million output tokens and per request.
+- Prefill plus decode service-time lower bound.
+
+Fixed assumptions and exclusions:
+
+- Prices and throughput are user inputs, not provider quotes or measured results.
+- Queueing, idle capacity, discounts, failures and provider billing rules are excluded.
+- The service-time estimate is not an SLO prediction.
+
+## Playground-wide learning and compatibility behavior
+
+- Each experiment exposes a guided challenge, a learner-revealed hint and an expected observation.
+- Challenge completion is explicitly learner-marked. It is not graded or independently verified.
+- Completion progress is stored in browser local storage and does not sync across devices.
+- Result charts must provide accessible names and equivalent textual metric values. Explain when unlike units make relative bar lengths unsuitable for direct comparison.
+- Current exported configurations use schema version 1.
+- Versionless legacy configs are treated as version 0 and migrated by applying current defaults before validation.
+- Reject unknown experiment IDs, unknown setting keys, invalid values and unsupported future schema versions with a clear message.
+- Share links include the schema version. Old versionless links remain eligible for the same legacy migration path.
+
 ## Settings parity and honesty
 
 A real inference engine has many flags and version-specific behavior. InferenceLab should not imply exact parity with vLLM, SGLang, TensorRT-LLM or another runtime unless the lab implements and validates that exact behavior.
