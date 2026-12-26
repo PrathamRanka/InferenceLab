@@ -11,7 +11,7 @@ export default function LearnPage() {
   return <main className="module-layout">
     <header className="module-header">
       <Link className="brand" href="/"><span className="brand-mark"><BookOpen size={16} /></span><span>inference<span className="brand-light">lab</span></span></Link>
-      <Link className="back-link" href="/"><ArrowLeft size={14} /> Overview</Link>
+      <div className="learn-header-actions"><Link className="back-link" href="/community-labs">Contribute a lab</Link><Link className="back-link" href="/"><ArrowLeft size={14} /> Overview</Link></div>
     </header>
     <section className="module-content learn-page">
       <div className="eyebrow">LEARNING PATH / LLM FUNDAMENTALS</div>

@@ -401,3 +401,21 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 .experiment-empty-inline { color: var(--muted); font-size: 9px; }.run-compare { margin-top: 18px; }.run-compare h3 { margin: 0 0 9px; font-size: 11px; font-weight: 550; }.compare-table { overflow-x: auto; border: 1px solid var(--border); border-radius: 5px; }.compare-row { display: grid; grid-template-columns: minmax(120px, 1fr) repeat(var(--compare-count, 2), minmax(100px, 1fr)); min-width: 400px; border-bottom: 1px solid var(--border); }.compare-row:last-child { border-bottom: 0; }.compare-row > * { padding: 9px; color: #aebbb1; font-size: 8px; text-align: left; }.compare-row strong { color: #d2ddd4; font-family: var(--font-mono); font-weight: 500; }.compare-head { background: #15191c; }.clear-history { margin-top: 13px; }
 @media (max-width: 800px) { .experiment-discovery { grid-template-columns: 1fr 1fr; }.experiment-discovery > :last-child { grid-column: 1 / -1; }.experiment-workspace { grid-template-columns: 1fr; }.open-playground { width: calc(100% - 36px); } }
 @media (max-width: 600px) { .experiment-discovery { grid-template-columns: 1fr; }.experiment-discovery > :last-child { grid-column: auto; }.experiment-metrics { grid-template-columns: 1fr 1fr; }.run-history-row { align-items: start; flex-direction: column; }.save-config-row { grid-template-columns: 1fr; }.experiment-section-heading { align-items: start; flex-direction: column; } }
+
+
+.learn-header-actions { display: flex; align-items: center; gap: 16px; }
+.community-labs-page { width: min(900px, calc(100% - 64px)); }
+.community-editor { display: flex; flex-direction: column; gap: 13px; margin-top: 24px; padding: 17px; border: 1px solid var(--border); border-radius: 7px; background: #0e1012; }
+.community-editor textarea { width: 100%; min-height: 390px; padding: 12px; border: 1px solid var(--border-strong); border-radius: 5px; outline: 0; color: #cbd7cd; background: #111619; font-family: var(--font-mono); font-size: 10px; line-height: 1.7; resize: vertical; tab-size: 2; }
+.community-editor textarea:focus-visible { outline: 2px solid #a7c0ad; outline-offset: 2px; }
+.community-editor .button { align-self: start; cursor: pointer; }
+.community-validation { display: flex; align-items: center; gap: 9px; margin-top: 14px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 5px; font-size: 9px; }
+.community-validation.is-valid { border-color: #395b43; color: #c3d9c7; background: #111a14; }
+.community-validation.has-issues { border-color: #62463c; color: #e1b8a9; background: #1b1513; }
+.community-issues { margin: 10px 0 0; padding: 12px 14px 12px 30px; border: 1px solid #62463c; border-radius: 5px; color: #dcb7aa; background: #1b1513; font-family: var(--font-mono); font-size: 9px; line-height: 1.7; }
+.community-preview { margin-top: 15px; padding: 17px; border: 1px solid var(--border); border-radius: 6px; background: #111714; }
+.community-preview h2 { margin: 10px 0 7px; font-size: 17px; font-weight: 550; }.community-preview > p { color: var(--muted); font-size: 10px; line-height: 1.7; }
+.community-preview dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin: 16px 0; }.community-preview dl div { padding: 9px; border: 1px solid var(--border); border-radius: 4px; }.community-preview dt { color: #89978d; font-size: 8px; }.community-preview dd { margin: 5px 0 0; color: #cbd7cd; font-family: var(--font-mono); font-size: 9px; overflow-wrap: anywhere; }
+.community-preview h3 { margin: 15px 0 7px; font-size: 10px; }.community-preview ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 9px; line-height: 1.8; }
+.community-safety-note { margin-top: 16px; padding: 14px; border-left: 2px solid #8eaa97; background: #111714; }.community-safety-note strong { color: #d0ddd2; font-size: 10px; }.community-safety-note p { margin: 7px 0 9px; color: var(--muted); font-size: 9px; line-height: 1.7; }.community-safety-note a { color: #b7cbbd; font-size: 9px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) { .community-labs-page { width: calc(100% - 36px); }.community-preview dl { grid-template-columns: 1fr; }.learn-header-actions { gap: 9px; }.learn-header-actions .back-link { font-size: 8px; } }
