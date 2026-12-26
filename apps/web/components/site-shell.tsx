@@ -7,10 +7,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/learn", label: "Learn" },
-  { href: "/gpu/architecture", label: "GPU systems" },
+  { href: "/gpu", label: "GPU systems" },
   { href: "/kernels", label: "Kernels" },
   { href: "/serving/lab", label: "Serving" },
   { href: "/optimization", label: "Optimization" },
+  { href: "/community-labs", label: "Community" },
 ];
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -40,8 +41,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-            <Link href="/community-labs" className="app-nav-secondary" onClick={() => setMenuOpen(false)}>Community</Link>
-            <Link href="/simulator" className="app-nav-secondary" onClick={() => setMenuOpen(false)}>Architecture</Link>
+            <Link href="/simulator" className="app-nav-secondary" onClick={() => setMenuOpen(false)}>Architecture explorer</Link>
           </nav>
           <div className="app-header-actions">
             <span className="browser-note"><i /> Runs in your browser</span>
