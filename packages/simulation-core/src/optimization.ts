@@ -52,7 +52,7 @@ export function calculateOptimizationExperiment(
     const scaleBits = positive(values, "scaleBits");
     const sourceGiB = parametersB * 1e9 * sourceBits / 8 / 1024 ** 3;
     const packedGiB = parametersB * 1e9 * targetBits / 8 / 1024 ** 3;
-    const groups = parametersB * 1e9 / groupSize;
+    const groups = Math.ceil(parametersB * 1e9 / groupSize);
     const metadataGiB = groups * scaleBits / 8 / 1024 ** 3;
     const quantizedGiB = packedGiB + metadataGiB;
     return {
