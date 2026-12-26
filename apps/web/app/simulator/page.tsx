@@ -39,13 +39,11 @@ const components = [
 export default function SimulatorPage() {
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/"><ArrowLeft size={13} /> Overview</Link>
-          <span aria-hidden="true">/</span>
-          <span>Architecture explorer</span>
-        </nav>
-      </header>
+      <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <span aria-hidden="true">/</span>
+        <span>Architecture explorer</span>
+      </nav>
       <section className="module-content simulator-page">
         <div className="eyebrow">INFERENCE SYSTEMS / ARCHITECTURE EXPLORER</div>
         <div className="module-title-row">
