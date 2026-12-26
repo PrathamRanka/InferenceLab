@@ -46,7 +46,7 @@ const modules = [
     description: "Explore batching, quantization, caching and serving trade-offs.",
     icon: Gauge,
     href: "/optimization",
-    meta: "10 experiments",
+    meta: "Interactive models",
   },
   {
     number: "05",
@@ -54,7 +54,7 @@ const modules = [
     description: "See how threads move data and execute the work underneath inference.",
     icon: Cpu,
     href: "/kernels",
-    meta: "8 experiments",
+    meta: "Interactive explorer",
   },
 ];
 const stages = [
