@@ -3418,3 +3418,14 @@ textarea:focus {
     flex-direction: column;
   }
 }
+
+
+/* Keep small learning-catalogue labels above WCAG AA contrast on paper. */
+.module-section-heading > span,
+.learn-result-count,
+.learn-footnote {
+  color: #50574f;
+}
+.section-kicker {
+  color: #9f351a;
+}
