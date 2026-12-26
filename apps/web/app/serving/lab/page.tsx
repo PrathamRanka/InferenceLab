@@ -165,9 +165,13 @@ export default function ServingLabPage() {
             <span>REQUEST TRACE / EVENT TIMELINE</span>
             <span>{result.events.length} EVENTS</span>
           </div>
-          <div className="component-list">
+          <div
+            className="component-list"
+            role="list"
+            aria-label={`Request event timeline, showing first ${Math.min(result.events.length, 80)} of ${result.events.length} events`}
+          >
             {result.events.slice(0, 80).map((e, i) => (
-              <div className="component-row" key={i}>
+              <div className="component-row" role="listitem" key={i}>
                 <span className="component-index">{e.atMs.toFixed(0)}ms</span>
                 <div>
                   <h2>
