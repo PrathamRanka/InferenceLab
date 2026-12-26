@@ -352,3 +352,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 @media (min-width: 901px) { .module-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .module-grid { grid-template-columns: 1fr; } }
+
+.probability-row { grid-template-columns: 65px 52px minmax(0,1fr) 45px 38px; }
+.probability-logit { color: #829087; font-family: var(--font-mono); font-size: 8px; }
+@media (max-width: 600px) { .probability-row { grid-template-columns: 55px 42px minmax(0,1fr) 40px; }.probability-row > small:last-child { display: none; } }
