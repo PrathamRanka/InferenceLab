@@ -1108,6 +1108,15 @@ export const experimentRegistry: ExperimentDefinition[] = [
         max: 1.5,
         step: 0.05,
       },
+      {
+        key: "continuousJoinIntervalMs",
+        label: "Continuous scheduler join interval",
+        type: "range",
+        min: 0.1,
+        max: 50,
+        step: 0.1,
+        unit: "ms",
+      },
     ],
     defaults: {
       arrivalRate: 40,
@@ -1117,6 +1126,7 @@ export const experimentRegistry: ExperimentDefinition[] = [
       tokenThroughput: 20000,
       schedulerOverheadMs: 1,
       continuousEfficiency: 1.1,
+      continuousJoinIntervalMs: 5,
     },
     presets: [
       {
@@ -1129,6 +1139,7 @@ export const experimentRegistry: ExperimentDefinition[] = [
           tokenThroughput: 20000,
           schedulerOverheadMs: 1,
           continuousEfficiency: 1.1,
+          continuousJoinIntervalMs: 5,
         },
       },
       {
@@ -1147,7 +1158,7 @@ export const experimentRegistry: ExperimentDefinition[] = [
     formula:
       "batch-fill wait + batch token work ÷ assumed throughput + scheduler overhead",
     explanation:
-      "The continuous case uses an explicit user-supplied efficiency multiplier and a simplified join-wait assumption. It is not token-level continuous batching or a production scheduler implementation.",
+      "The continuous case uses explicit user-supplied scheduler join-interval and efficiency assumptions. It is not token-level continuous batching or a production scheduler implementation.",
     challenge:
       "Raise arrival rate and compare the estimated waiting time under the two simplified policies.",
   },
