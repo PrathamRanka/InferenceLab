@@ -11,24 +11,14 @@ export const metadata = {
 export default function LearnPage() {
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <BookOpen size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
+      <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+        <Link href="/"><ArrowLeft size={13} /> Overview</Link>
+        <span aria-hidden="true">/</span>
+        <span>Learning paths</span>
+        <Link href="/community-labs" style={{ marginLeft: "auto" }}>
+          Contribute a lab
         </Link>
-        <div className="learn-header-actions">
-          <Link className="back-link" href="/community-labs">
-            Contribute a lab
-          </Link>
-          <Link className="back-link" href="/">
-            <ArrowLeft size={14} /> Overview
-          </Link>
-        </div>
-      </header>
+      </nav>
       <section className="module-content learn-page">
         <div className="eyebrow">LEARNING PATH / LLM FUNDAMENTALS</div>
         <div className="module-title-row">
