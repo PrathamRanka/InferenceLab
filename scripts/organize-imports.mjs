@@ -6,6 +6,7 @@ import ts from "typescript";
 const root = process.cwd();
 const ignored = new Set([".git", "node_modules", ".next", ".turbo", "dist", "coverage"]);
 const configFiles = [];
+const checkOnly = process.argv.includes("--check");
 
 function walk(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -80,7 +81,7 @@ for (const configPath of configFiles) {
           edit.newText +
           source.slice(edit.span.start + edit.span.length);
       }
-      writeFileSync(change.fileName, source);
+      if (!checkOnly) writeFileSync(change.fileName, source);
       changedFiles += 1;
       editsApplied += change.textChanges.length;
     }
