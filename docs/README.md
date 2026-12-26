@@ -31,10 +31,11 @@ Read this first when resuming work. This directory is the durable product and en
 19. Pull request playbook and suggested PR sequence: engineering/pull-request-playbook.md
 20. Architecture decision records: engineering/decisions.md
 21. Release and rollback runbook: engineering/release-and-rollback.md
-22. Ecosystem overview: ecosystem/overview.md
-23. Lab SDK contract: ecosystem/lab-sdk.md
-24. Benchmark data policy: ecosystem/benchmark-data.md
-25. Contribution workflow: ../CONTRIBUTING.md
+22. Frontend performance policy: engineering/performance.md
+23. Ecosystem overview: ecosystem/overview.md
+24. Lab SDK contract: ecosystem/lab-sdk.md
+25. Benchmark data policy: ecosystem/benchmark-data.md
+26. Contribution workflow: ../CONTRIBUTING.md
 
 ## Status vocabulary
 
