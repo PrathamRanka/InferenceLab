@@ -39,6 +39,7 @@ The workbench supports:
 - Shareable links that encode the experiment ID, schema version and configuration.
 - JSON and CSV result export.
 - A relative metric chart with an accessible textual metric list.
+- A labelled semantic list for the serving request-event timeline.
 - Browser-local completion tracking for guided experiment challenges.
 
 Saved configurations, run history and challenge progress stay in browser local storage. They are not uploaded or synchronized. Shared links contain experiment settings in the URL.
