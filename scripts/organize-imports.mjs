@@ -21,12 +21,12 @@ walk(root);
 
 const processed = new Set();
 let changedFiles = 0;
-let removedOrReorderedImports = 0;
+let editsApplied = 0;
 
 for (const configPath of configFiles) {
   const config = ts.readConfigFile(configPath, ts.sys.readFile);
   if (config.error) {
-    console.warn(`Skipping ${configPath}: unable to read TypeScript config.`);
+    console.warn(\`Skipping \${configPath}: unable to read TypeScript config.\`);
     continue;
   }
 
@@ -37,7 +37,7 @@ for (const configPath of configFiles) {
     undefined,
     configPath,
   );
-  const fileNames = parsed.fileNames.filter((fileName) => /\\.(?:ts|tsx)$/.test(fileName));
+  const fileNames = parsed.fileNames.filter((fileName) => /\.(?:ts|tsx)$/.test(fileName));
   if (fileNames.length === 0) continue;
 
   const host = {
@@ -66,7 +66,7 @@ for (const configPath of configFiles) {
 
     const changes = ts.organizeImports(
       { type: "file", fileName: absolutePath },
-      { convertTabsToSpaces: true, tabSize: 2, indentSize: 2, newLineCharacter: "\\n" },
+      { convertTabsToSpaces: true, tabSize: 2, indentSize: 2, newLineCharacter: "\n" },
       service,
     );
 
@@ -81,13 +81,13 @@ for (const configPath of configFiles) {
       }
       writeFileSync(change.fileName, source);
       changedFiles += 1;
-      removedOrReorderedImports += change.textChanges.length;
+      editsApplied += change.textChanges.length;
     }
   }
   service.dispose();
 }
 
 console.log(
-  `Import cleanup complete: updated ${changedFiles} files across ${configFiles.length} TypeScript projects (${removedOrReorderedImports} edits).\\n` +
-    "Uses the TypeScript language service, so unused imports are removed without deleting side-effect imports.",
+  \`Import cleanup complete: updated \${changedFiles} files across \${configFiles.length} TypeScript projects (\${editsApplied} edits).\n\` +
+    "Uses the TypeScript language service to remove unused imports and organize import declarations.",
 );
