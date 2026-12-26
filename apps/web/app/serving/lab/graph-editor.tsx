@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type DragEvent } from "react";
 import { ArrowRight, Boxes, Cpu, Database, GitBranch, Network, Plus, Trash2, Workflow } from "lucide-react";
 
 type NodeKind = "source" | "queue" | "scheduler" | "prefill" | "decode" | "kv";
@@ -66,7 +66,7 @@ export default function ServingGraphEditor() {
     }
     setConnectFrom(null);
   };
-  const moveNode = (id: string, event: React.DragEvent<HTMLDivElement>) => {
+  const moveNode = (id: string, event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     const canvas = event.currentTarget.closest(".serving-graph-canvas") as HTMLElement | null;
     if (!canvas) return;
