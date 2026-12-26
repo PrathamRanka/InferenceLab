@@ -356,3 +356,48 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 .probability-row { grid-template-columns: 65px 52px minmax(0,1fr) 45px 38px; }
 .probability-logit { color: #829087; font-family: var(--font-mono); font-size: 8px; }
 @media (max-width: 600px) { .probability-row { grid-template-columns: 55px 42px minmax(0,1fr) 40px; }.probability-row > small:last-child { display: none; } }
+
+
+/* Shared experiment workbench */
+.open-playground { width: min(1120px, calc(100% - 64px)); }
+.experiment-discovery { display: grid; grid-template-columns: 1fr 170px minmax(220px, 300px); gap: 9px; margin-top: 24px; }
+.experiment-search input, .save-config-row input { width: 100%; min-height: 34px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 5px; outline: 0; color: var(--text); background: #15191c; font-size: 10px; }
+.experiment-search input:focus-visible, .save-config-row input:focus-visible { outline: 2px solid #a7c0ad; outline-offset: 2px; }
+.experiment-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0; }
+.experiment-tags span { padding: 5px 7px; border: 1px solid var(--border); border-radius: 4px; color: #a6b3a9; font-size: 8px; }
+.experiment-tags .experiment-fidelity { margin-left: auto; color: #c0d0c3; }
+.experiment-workspace { display: grid; grid-template-columns: minmax(300px, .9fr) minmax(0, 1.1fr); gap: 13px; align-items: start; }
+.experiment-controls h2 { margin: 0 0 7px; font-size: 16px; font-weight: 550; }
+.experiment-description { margin: 0 0 17px; color: var(--muted); font-size: 10px; line-height: 1.7; }
+.experiment-control { display: flex; flex-direction: column; gap: 9px; margin: 15px 0; color: #aab4ac; font-size: 10px; }
+.experiment-control > span { display: flex; justify-content: space-between; gap: 10px; }
+.experiment-control strong { color: #e1e8e2; font-family: var(--font-mono); font-weight: 500; }
+.experiment-control select { min-height: 34px; }
+.experiment-preset-row { display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border); }
+.experiment-preset-row label { color: #a7b2aa; font-family: var(--font-mono); font-size: 8px; }
+.experiment-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.experiment-actions .button { cursor: pointer; }.experiment-actions .reset-button { min-height: 40px; }
+.config-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; padding-top: 13px; border-top: 1px solid var(--border); }
+.config-actions button, .config-actions label { display: inline-flex; align-items: center; gap: 5px; padding: 6px 7px; border: 1px solid var(--border); border-radius: 4px; color: #aab8ad; background: #121619; font-size: 8px; cursor: pointer; }
+.config-actions input { display: none; }
+.experiment-objective { padding: 11px; border: 1px solid var(--border); border-radius: 5px; background: #121619; }
+.experiment-objective span, .experiment-challenge > span { color: #91a094; font-family: var(--font-mono); font-size: 7px; letter-spacing: .07em; }
+.experiment-objective p, .experiment-challenge p { margin: 6px 0 0; color: #c4cec5; font-size: 9px; line-height: 1.65; }
+.experiment-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 190px; color: #92a195; text-align: center; }
+.experiment-empty strong { margin-top: 10px; color: #c8d4ca; font-size: 11px; font-weight: 550; }.experiment-empty p { max-width: 220px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+.experiment-message { padding: 9px 10px; border: 1px solid #58423c; border-radius: 5px; color: #e3b8a9; background: #1c1513; font-size: 9px; line-height: 1.6; }
+.experiment-stale { padding: 8px 10px; border: 1px solid #5a4c31; border-radius: 4px; color: #d8c69a; background: #1c1912; font-size: 9px; }
+.experiment-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.experiment-metric { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 5px; background: #121619; }
+.experiment-metric span { color: #8e9b91; font-size: 8px; line-height: 1.5; }.experiment-metric strong { color: #dce6dd; font-size: clamp(16px, 2vw, 22px); font-weight: 500; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.experiment-explanation { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }.experiment-explanation h3 { margin: 0 0 7px; font-size: 10px; font-weight: 550; }.experiment-explanation p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.75; }
+.experiment-formula { margin-top: 14px; padding: 11px; border: 1px solid var(--border); border-radius: 5px; }.experiment-formula span { color: #91a094; font-family: var(--font-mono); font-size: 7px; }.experiment-formula code { display: block; margin-top: 8px; color: #c3d0c5; font-family: var(--font-mono); font-size: 8px; line-height: 1.7; overflow-wrap: anywhere; }
+.experiment-challenge { margin-top: 16px; padding: 12px; border-left: 2px solid #8eaa97; background: #111714; }
+.experiment-saved-section { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border); }
+.experiment-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 13px; }.experiment-section-heading h2 { margin: 6px 0 0; font-size: 17px; font-weight: 500; letter-spacing: -.04em; }.experiment-section-heading > span { color: #78847c; font-family: var(--font-mono); font-size: 7px; }
+.save-config-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }.save-config-row .reset-button { min-height: 34px; }
+.saved-config-list { margin-top: 10px; border-top: 1px solid var(--border); }.saved-config-list > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); }.saved-config-list button { border: 0; color: #c6d1c8; background: transparent; font-size: 9px; cursor: pointer; text-align: left; }.saved-config-list button:first-child { display: flex; flex-direction: column; gap: 4px; }.saved-config-list small { color: var(--muted); font-size: 8px; }.saved-config-list button:last-child { color: #9dada1; }
+.run-history-list { border-top: 1px solid var(--border); }.run-history-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }.run-history-row label { display: flex; align-items: center; gap: 9px; min-width: 0; }.run-history-row input { accent-color: #a7c0ad; }.run-history-row label span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }.run-history-row label strong { color: #cbd6cd; font-size: 9px; font-weight: 500; }.run-history-row label small { color: var(--muted); font-size: 7px; }.run-history-row > div { display: flex; flex-wrap: wrap; gap: 5px; }.run-history-row button { padding: 5px 7px; border: 1px solid var(--border); border-radius: 4px; color: #aebbb1; background: #121619; font-size: 7px; cursor: pointer; }
+.experiment-empty-inline { color: var(--muted); font-size: 9px; }.run-compare { margin-top: 18px; }.run-compare h3 { margin: 0 0 9px; font-size: 11px; font-weight: 550; }.compare-table { overflow-x: auto; border: 1px solid var(--border); border-radius: 5px; }.compare-row { display: grid; grid-template-columns: minmax(120px, 1fr) repeat(var(--compare-count, 2), minmax(100px, 1fr)); min-width: 400px; border-bottom: 1px solid var(--border); }.compare-row:last-child { border-bottom: 0; }.compare-row > * { padding: 9px; color: #aebbb1; font-size: 8px; text-align: left; }.compare-row strong { color: #d2ddd4; font-family: var(--font-mono); font-weight: 500; }.compare-head { background: #15191c; }.clear-history { margin-top: 13px; }
+@media (max-width: 800px) { .experiment-discovery { grid-template-columns: 1fr 1fr; }.experiment-discovery > :last-child { grid-column: 1 / -1; }.experiment-workspace { grid-template-columns: 1fr; }.open-playground { width: calc(100% - 36px); } }
+@media (max-width: 600px) { .experiment-discovery { grid-template-columns: 1fr; }.experiment-discovery > :last-child { grid-column: auto; }.experiment-metrics { grid-template-columns: 1fr 1fr; }.run-history-row { align-items: start; flex-direction: column; }.save-config-row { grid-template-columns: 1fr; }.experiment-section-heading { align-items: start; flex-direction: column; } }
