@@ -141,17 +141,16 @@ test("serving simulator starts idle and plays an interactive event trace", async
 
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
-  const eventBeforeStep = await page.locator(".serving-clock-row strong").textContent();
   await page.getByRole("button", { name: "Step one event" }).click();
-  await expect(page.locator(".serving-clock-row strong")).not.toHaveText(
-    eventBeforeStep ?? "",
-  );
+  await expect(page.getByText(/EVENT 2 \/ \d+/)).toBeVisible();
 
   await page.getByLabel("Playback speed").selectOption("4");
   await page.getByRole("button", { name: "Resume" }).click();
   await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
-  await expect(page.getByText("FINAL RESULT")).toBeVisible();
-  await expect(page.getByText("THROUGHPUT", { exact: true })).toBeVisible();
+  await expect(page.locator(".serving-final-metrics")).toBeVisible();
+  await expect(
+    page.locator(".serving-final-metrics").getByText("THROUGHPUT", { exact: true }),
+  ).toBeVisible();
 });
 
 test("serving graph editor supports drag, connect and remove interactions", async ({
