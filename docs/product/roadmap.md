@@ -166,12 +166,12 @@ A learner can configure a workload, run a deterministic simulation, inspect requ
 ### Labs
 - [ ] Weight-only and activation quantization trade-offs.
 - [ ] Quantization-aware memory and throughput models.
-- [ ] Speculative decoding and acceptance rate.
-- [ ] Prefix caching and prompt caching.
-- [ ] Chunked prefill.
-- [ ] LoRA adapter loading and adapter-aware routing.
-- [ ] Disaggregated prefill and decode.
-- [ ] Expert routing and MoE serving concepts.
+- [x] Speculative decoding and acceptance rate.
+- [x] Prefix caching and prompt caching.
+- [x] Chunked prefill.
+- [x] LoRA adapter loading and adapter-aware routing.
+- [x] Disaggregated prefill and decode.
+- [x] Expert routing and MoE serving concepts.
 - [ ] Parallelism strategies and communication trade-offs.
 - [ ] Batching and scheduler policy comparisons.
 - [ ] Cost, throughput and latency trade-off explorer.
@@ -186,18 +186,18 @@ Each optimization has a clear baseline, adjustable variables, explanation of tra
 **Priority:** P1 / P2  
 **Goal:** turn the catalogue into a cohesive experimentation environment rather than disconnected demos.
 
-- [ ] Searchable experiment registry with tags and categories.
-- [ ] Dynamic controls generated from typed experiment schemas.
-- [ ] Experiment presets and reset.
-- [ ] Compare two or more runs.
-- [ ] Shareable, versioned experiment configurations.
-- [ ] Export/import experiment JSON with validation.
-- [ ] Download results as CSV or JSON where appropriate.
+- [x] Searchable experiment registry with tags and categories.
+- [x] Dynamic controls generated from typed experiment schemas.
+- [x] Experiment presets and reset.
+- [x] Compare two or more runs.
+- [x] Shareable, versioned experiment configurations.
+- [x] Export/import experiment JSON with validation.
+- [x] Download results as CSV or JSON where appropriate.
 - [ ] Charts and traces with accessible textual alternatives.
 - [ ] Learning progress and completed lab state.
 - [ ] Guided challenges and expected-observation hints.
-- [ ] Saved local experiments with clear browser-local persistence disclosure.
-- [ ] Deep links to a lab and optional encoded configuration.
+- [x] Saved local experiments with clear browser-local persistence disclosure.
+- [x] Deep links to a lab and encoded experiment configuration.
 - [ ] Clear handling of old or incompatible config versions.
 
 ### Phase exit criteria
