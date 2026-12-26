@@ -692,7 +692,14 @@ export default function PlaygroundPage() {
               <Save size={13} /> Save current inputs
             </button>
           </div>
-          {saved.length === 0 && (\n            <div className="saved-empty-state">\n              <Save size={18} />\n              <strong>No saved configurations yet</strong>\n              <p>Name your current inputs and save them here to reuse later on this device.</p>\n            </div>\n          )}\n          {saved.length > 0 && (
+          {saved.length === 0 && (
+            <div className="saved-empty-state">
+              <Save size={18} />
+              <strong>No saved configurations yet</strong>
+              <p>Name your current inputs and save them here to reuse later on this device.</p>
+            </div>
+          )}
+          {saved.length > 0 && (
             <div className="saved-config-list">
               {saved.map((item) => (
                 <div key={item.name}>
