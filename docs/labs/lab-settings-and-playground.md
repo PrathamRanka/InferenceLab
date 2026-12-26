@@ -990,7 +990,7 @@ Fixed assumptions and exclusions:
 - Each experiment exposes a guided challenge, a learner-revealed hint and an expected observation.
 - Challenge completion is explicitly learner-marked. It is not graded or independently verified.
 - Completion progress is stored in browser local storage and does not sync across devices.
-- Result charts must provide accessible names and equivalent textual metric values. Explain when unlike units make relative bar lengths unsuitable for direct comparison.
+- Result charts must provide accessible names and equivalent textual metric values. Event timelines must expose a labelled semantic list so their text remains navigable without relying on visual layout. Explain when unlike units make relative bar lengths unsuitable for direct comparison.
 - Current exported configurations use schema version 1.
 - Versionless legacy configs are treated as version 0 and migrated by applying current defaults before validation.
 - Reject unknown experiment IDs, unknown setting keys, invalid values and unsupported future schema versions with a clear message.
