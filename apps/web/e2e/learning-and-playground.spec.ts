@@ -11,9 +11,9 @@ test("learner can search the curriculum and open a tokenization lesson", async (
     }),
   ).toBeVisible();
   await page.getByLabel("Search lessons").fill("tokenization");
-  const tokenizationLesson = page.getByRole("link", {
-    name: /Tokens and tokenization/,
-  });
+  const tokenizationLesson = page.locator(
+    'a.learn-card[href="/learn/tokenization"]',
+  );
   await expect(tokenizationLesson).toBeVisible();
   await tokenizationLesson.click();
   await expect(
@@ -27,8 +27,9 @@ test("learner can run a schema-driven quantization experiment", async ({ page })
   await page.goto("/playground");
   await page.getByLabel("Choose experiment").selectOption("quantization");
   await page.getByRole("button", { name: /Run experiment/ }).click();
-  await expect(page.getByText("Quantized + scale storage")).toBeVisible();
-  await expect(page.getByText("Estimated storage reduction")).toBeVisible();
+  const metrics = page.locator(".experiment-metrics");
+  await expect(metrics.getByText("Quantized + scale storage")).toBeVisible();
+  await expect(metrics.getByText("Estimated storage reduction")).toBeVisible();
 });
 
 test("remaining Phase 4 experiments expose analytical results", async ({ page }) => {
