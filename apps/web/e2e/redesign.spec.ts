@@ -86,3 +86,15 @@ test("mobile navigation closes with Escape and after following a link", async ({
   await expect(page).toHaveURL(/\/learn$/);
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
 });
+
+
+test("serving topology nodes can be selected with the keyboard", async ({ page }) => {
+  await page.goto("/serving/lab");
+  const source = page.getByRole("button", { name: "Request source, source-1" });
+  await source.focus();
+  await page.keyboard.press("Enter");
+  await expect(source).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Request queue, queue-1" }).focus();
+  await page.keyboard.press("Space");
+  await expect(page.getByText(/SELECT A DESTINATION NODE/)).toBeVisible();
+});
