@@ -55,6 +55,7 @@ export default function PlaygroundPage() {
   const filtered = useMemo(() => experimentRegistry.filter((item) =>
     (category === "All" || item.category === category)
     && `${item.title} ${item.description} ${item.tags.join(" ")}`.toLowerCase().includes(query.toLowerCase())), [category, query]);
+  const selectOptions = filtered.some((item) => item.id === experimentId) ? filtered : [experiment, ...filtered];
 
   useEffect(() => {
     try {
@@ -224,7 +225,7 @@ export default function PlaygroundPage() {
         <select id="experiment-category" value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select>
         <label className="sr-only" htmlFor="experiment-select">Choose experiment</label>
         <select id="experiment-select" value={experimentId} onChange={(event) => selectExperiment(event.target.value)}>
-          {filtered.map((item) => <option key={item.id} value={item.id}>{item.category} · {item.title}</option>)}
+          {selectOptions.map((item) => <option key={item.id} value={item.id}>{item.category} · {item.title}</option>)}
         </select>
       </div>
       <div className="experiment-tags">{experiment.tags.map((tag) => <span key={tag}>{tag}</span>)}<span className="experiment-fidelity">{experiment.fidelity}</span></div>
@@ -270,7 +271,7 @@ export default function PlaygroundPage() {
           <label><input type="checkbox" checked={compareIds.includes(record.id)} onChange={(event) => setCompareIds((current) => event.target.checked ? [...current, record.id] : current.filter((id) => id !== record.id))} /><span><strong>{record.experimentTitle}</strong><small>{new Date(record.createdAt).toLocaleString()}</small></span></label>
           <div><button type="button" onClick={() => exportRun(record, "json")}>JSON</button><button type="button" onClick={() => exportRun(record, "csv")}>CSV</button><button type="button" onClick={() => { selectExperiment(record.experimentId); setValues(record.values); setResult(record.result); setResultValues(record.values); }}>Load</button></div>
         </div>)}</div>}
-        {comparedRuns.length > 1 && <div className="run-compare"><h3>Compare selected runs</h3><div className="compare-table"><div className="compare-row compare-head"><span>RUN</span>{comparedRuns.map((record) => <strong key={record.id}>{record.experimentTitle}</strong>)}</div>{Array.from(new Set(comparedRuns.flatMap((record) => record.result.metrics.map((metric) => metric.label)))).map((metricLabel) => <div className="compare-row" key={metricLabel}><span>{metricLabel}</span>{comparedRuns.map((record) => { const metric = record.result.metrics.find((item) => item.label === metricLabel); return <strong key={record.id}>{metric ? formatMetric(metric) : "—"}</strong>; })}</div>)}</div></div>}
+        {comparedRuns.length > 1 && <div className="run-compare"><h3>Compare selected runs</h3><div className="compare-table"><div className="compare-row compare-head" style={{ gridTemplateColumns: `minmax(120px, 1fr) repeat(${comparedRuns.length}, minmax(100px, 1fr))` }}><span>RUN</span>{comparedRuns.map((record) => <strong key={record.id}>{record.experimentTitle}</strong>)}</div>{Array.from(new Set(comparedRuns.flatMap((record) => record.result.metrics.map((metric) => metric.label)))).map((metricLabel) => <div className="compare-row" key={metricLabel} style={{ gridTemplateColumns: `minmax(120px, 1fr) repeat(${comparedRuns.length}, minmax(100px, 1fr))` }}><span>{metricLabel}</span>{comparedRuns.map((record) => { const metric = record.result.metrics.find((item) => item.label === metricLabel); return <strong key={record.id}>{metric ? formatMetric(metric) : "—"}</strong>; })}</div>)}</div></div>}
         <button type="button" className="reset-button clear-history" onClick={() => { setHistory([]); setCompareIds([]); }}>Clear run history</button>
       </section>
       <div className="playground-footnote">All results are analytical teaching estimates. No GPU kernels or inference engine are executed, and no performance claim is a measured benchmark.</div>
