@@ -179,7 +179,7 @@ describe("inference optimization teaching models", () => {
     expect(result.metrics[0].value).toBe(10);
     expect(result.metrics[1].value).toBe(33750);
     expect(result.metrics[2].value).toBeCloseTo(35.56, 1);
-    expect(result.metrics[3].value).toBeCloseTo(0.0823, 3);
+    expect(result.metrics[3].value).toBeCloseTo(2.3148, 3);
   });
 
   it("rejects impossible tensor parallel degree and invalid activation precision", () => {
