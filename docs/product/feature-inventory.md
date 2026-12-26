@@ -24,15 +24,15 @@ Fidelity labels:
 |---|---|---:|---:|---|
 | Next.js application shell | Partial | P0 | 0 | Initial shell exists; production hardening and complete states remain. |
 | Primary navigation | Partial | P0 | 0 | Initial routes exposed; full information architecture remains. |
-| Responsive design system | Partial | P0 | 0 | Initial styling exists; systematic device/accessibility validation remains. |
+| Responsive design system | Partial | P0 | 0 | Responsive layouts and a mobile overflow smoke test exist; manual device review remains. |
 | Product vision, PRD and scope | Partial | P0 | 0 | Initial source-of-truth docs exist and must evolve with product. |
 | Requirements and acceptance criteria | Partial | P0 | 0 | P0-P3 register exists; keep synchronized with shipped behavior. |
 | Full roadmap | Partial | P0 | 0 | Phases 0-7 and v1 exit criteria are defined. |
 | Feature inventory | Implemented | P0 | 0 | This document is the status register; accuracy depends on maintenance. |
 | Agent instructions and guardrails | Implemented | P0 | 0 | Root `AGENTS.md` defines direction and workflow. |
 | Contribution/onboarding guide | Partial | P0 | 0 | Initial guide exists; validate against actual commands and CI. |
-| CI quality gates | Partial | P0 | 0 | Workflow is configured; green status must be verified. |
-| Error, loading and not-found experiences | Planned | P0 | 0 | Must cover app and experiment flows. |
+| CI quality gates | Partial | P0 | 0 | Lint, typecheck, unit tests and build are required; cross-browser E2E job is added and awaits verification. |
+| Error, loading and not-found experiences | Partial | P0 | 0 | Root and route-level loading/error/404 states exist; experiment-specific error coverage remains. |
 
 ## Learning platform
 
@@ -150,19 +150,19 @@ Fidelity labels:
 |---|---|---:|---:|---|
 | Unit tests for core calculations | Partial | P0 | 0 | Expand edge cases and independent numerical checks. |
 | Simulation invariant tests | Planned | P0 | 0/3 | Identity, ordering, accounting and determinism. |
-| End-to-end learning flows | Planned | P0 | 6 | Catalogue-to-lab and playground. |
-| Accessibility audit | Planned | P0 | 6 | Keyboard, screen reader, contrast and motion. |
-| Cross-browser validation | Planned | P1 | 6 | Document supported browsers. |
+| End-to-end learning flows | Partial | P0 | 6 | Playwright smoke tests cover catalogue-to-lesson and playground run journeys; cross-browser CI result pending. |
+| Accessibility audit | Partial | P0 | 6 | Axe WCAG 2.1 A/AA automated check added for the learning catalogue; full keyboard, screen-reader and manual contrast review remains. |
+| Cross-browser validation | Partial | P1 | 6 | Playwright Chromium, Firefox and WebKit projects added; CI verification pending. |
 | Performance budget | Planned | P1 | 6 | Bundle and interaction performance. |
 | Privacy-conscious analytics | Research | P3 | 6/7 | Requires explicit product decision. |
 | Error monitoring | Research | P2 | 6 | Decide whether external service is justified. |
-| Deployment and rollback guide | Planned | P1 | 6 | Reproducible release process. |
-| User accounts and cloud sync | Deferred | P3 | 7 | Not part of browser-first v1. |
-| Community lab contributions | Planned | P3 | 7 | Requires review and versioning. |
-| Instructor/cohort features | Planned | P3 | 7 | Only after core individual learning works. |
-| Real benchmark dataset | Research | P2 | 6/7 | Requires provenance and repeatable methodology. |
-| External engine integrations | Research | P3 | 7 | Must not make foundational labs dependent on services. |
-| Public lab API/SDK | Planned | P3 | 7 | Stable schema and compatibility policy first. |
+| Deployment and rollback guide | Partial | P1 | 6 | Vercel deployment and rollback runbook documented; production deployment and rollback drill not performed. |
+| User accounts and cloud sync | Deferred | P3 | 7 | Requires explicit identity, privacy, retention, deletion and security decisions; local-first use remains available. |
+| Community lab contributions | Partial | P3 | 7 | Versioned lab metadata schema and trusted-runtime contribution policy exist; no hosted submission/review portal. |
+| Instructor/cohort features | Partial | P3 | 7 | Versioned course-path metadata schema exists; no instructor dashboard, cohorts or learner reporting. |
+| Real benchmark dataset | Partial | P2 | 6/7 | Measured-run dataset schema and provenance policy exist; no public measured dataset is bundled. |
+| External engine integrations | Partial | P3 | 7 | Typed adapter contract exists; no vLLM, SGLang or TensorRT-LLM adapter is implemented. |
+| Public lab API/SDK | Partial | P3 | 7 | Publishable @inferencelab/lab-sdk package has versioned schemas and validation; public hosted API and release process remain. |
 
 ## Current release interpretation
 
