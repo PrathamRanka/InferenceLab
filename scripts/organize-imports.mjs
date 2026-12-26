@@ -4,7 +4,14 @@ import { join, resolve } from "node:path";
 import ts from "typescript";
 
 const root = process.cwd();
-const ignored = new Set([".git", "node_modules", ".next", ".turbo", "dist", "coverage"]);
+const ignored = new Set([
+  ".git",
+  "node_modules",
+  ".next",
+  ".turbo",
+  "dist",
+  "coverage",
+]);
 const configFiles = [];
 const checkOnly = process.argv.includes("--check");
 
@@ -38,7 +45,9 @@ for (const configPath of configFiles) {
     undefined,
     configPath,
   );
-  const fileNames = parsed.fileNames.filter((fileName) => /\.(?:ts|tsx)$/.test(fileName));
+  const fileNames = parsed.fileNames.filter((fileName) =>
+    /\.(?:ts|tsx)$/.test(fileName),
+  );
   if (fileNames.length === 0) continue;
 
   const host = {
@@ -75,7 +84,9 @@ for (const configPath of configFiles) {
     for (const change of changes) {
       if (!change.textChanges.length) continue;
       let source = readFileSync(change.fileName, "utf8");
-      for (const edit of [...change.textChanges].sort((a, b) => b.span.start - a.span.start)) {
+      for (const edit of [...change.textChanges].sort(
+        (a, b) => b.span.start - a.span.start,
+      )) {
         source =
           source.slice(0, edit.span.start) +
           edit.newText +

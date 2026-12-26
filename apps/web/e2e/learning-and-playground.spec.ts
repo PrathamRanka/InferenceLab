@@ -145,7 +145,9 @@ test("serving simulator starts idle and plays an interactive event trace", async
   ).toBeVisible();
 });
 
-test("serving simulator can pause and step through a single event", async ({ page }) => {
+test("serving simulator can pause and step through a single event", async ({
+  page,
+}) => {
   await page.goto("/serving/lab");
   await page.getByRole("button", { name: "Run simulation" }).click();
   await page.getByRole("button", { name: "Pause" }).click();

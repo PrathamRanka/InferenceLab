@@ -20,4 +20,6 @@ for (const relativePath of generatedDirectories) {
   console.log(`Removed ${relativePath}`);
 }
 
-console.log("Generated build and test artifacts cleaned. Source files were not touched.");
+console.log(
+  "Generated build and test artifacts cleaned. Source files were not touched.",
+);
