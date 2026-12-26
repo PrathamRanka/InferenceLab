@@ -131,12 +131,7 @@ export function simulateServing(
       now += decodeMs;
       s.tokenTimes.push(now);
       outputTokens++;
-      emit(
-        now,
-        r.id,
-        "decode",
-        `Generated token ${token + 1}/${r.outputTokens}`,
-      );
+      emit(now, r.id, "decode", `Generated token ${token + 1}/${r.outputTokens}`);
     }
     s.done = now;
     s.status = "completed";
@@ -160,11 +155,7 @@ export function simulateServing(
         done: null,
         tokenTimes: [],
         queue: 0,
-        blocks: estimateKvBlocks(
-          r.promptTokens,
-          r.outputTokens,
-          config.blockTokens,
-        ),
+        blocks: estimateKvBlocks(r.promptTokens, r.outputTokens, config.blockTokens),
         status: "unfinished",
       });
       emit(now, r.id, "arrived", "Request entered the system");
@@ -217,11 +208,7 @@ export function simulateServing(
       pending.shift();
       batch.push(r);
       s.queue = now - s.arrival;
-      s.blocks = estimateKvBlocks(
-        r.promptTokens,
-        r.outputTokens,
-        config.blockTokens,
-      );
+      s.blocks = estimateKvBlocks(r.promptTokens, r.outputTokens, config.blockTokens);
       usedBlocks += s.blocks;
       active++;
       peakActive = Math.max(peakActive, active);

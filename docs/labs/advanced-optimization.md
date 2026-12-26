@@ -4,24 +4,26 @@ These Phase 4 experiments are analytical teaching models. They do not run vLLM, 
 
 ## Implemented optimization models
 
-| Experiment | Main controls | Outputs | Model boundary |
-|---|---|---|---|
-| Weight quantization | Parameter count, source/target precision, group size, scale precision | Source bytes, packed weights plus scale bytes, storage reduction | Includes one scale per group; excludes zero-points, alignment, outliers, activation quantization and quality loss |
-| Speculative decoding | Draft tokens, acceptance probability, draft cost, target cost, verification cost | Expected tokens per round, baseline and speculative round time, estimated speedup | Independent acceptance approximation and one bonus token; no real verifier execution |
-| Prefix caching | Requests, prefix length, hit rate, capacity, prefill rate | Expected hits, tokens and prefill time avoided | Ideal full-prefix reuse; excludes eviction, lookup, transfer and partial matching |
-| Chunked prefill | Prompt length, chunk size, prefill rate, decode-step reference | Chunk count, total prefill work and largest chunk service time | No scheduler overhead or hardware-efficiency model |
-| LoRA-aware routing | Worker count, adapter count/size, worker memory budget, requests, load cost | Adapter slots, idealized locality, expected loads and load overhead | Capacity-only model; excludes adapter popularity, eviction and queue-load routing |
-| Prefill/decode disaggregation | Stage worker counts/rates, prompt/output tokens, KV transfer size/bandwidth/latency | Stage service estimates and KV transfer cost | Single request-stage estimate; excludes queueing, overlap, contention and protocol overhead |
-| MoE routing | Tokens, experts, top-k, capacity factor, peak skew | Assignments, average capacity and estimated overflow | Synthetic peak-skew approximation; no learned router, token dropping or rerouting |
+| Experiment                    | Main controls                                                                       | Outputs                                                                           | Model boundary                                                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Weight quantization           | Parameter count, source/target precision, group size, scale precision               | Source bytes, packed weights plus scale bytes, storage reduction                  | Includes one scale per group; excludes zero-points, alignment, outliers, activation quantization and quality loss |
+| Speculative decoding          | Draft tokens, acceptance probability, draft cost, target cost, verification cost    | Expected tokens per round, baseline and speculative round time, estimated speedup | Independent acceptance approximation and one bonus token; no real verifier execution                              |
+| Prefix caching                | Requests, prefix length, hit rate, capacity, prefill rate                           | Expected hits, tokens and prefill time avoided                                    | Ideal full-prefix reuse; excludes eviction, lookup, transfer and partial matching                                 |
+| Chunked prefill               | Prompt length, chunk size, prefill rate, decode-step reference                      | Chunk count, total prefill work and largest chunk service time                    | No scheduler overhead or hardware-efficiency model                                                                |
+| LoRA-aware routing            | Worker count, adapter count/size, worker memory budget, requests, load cost         | Adapter slots, idealized locality, expected loads and load overhead               | Capacity-only model; excludes adapter popularity, eviction and queue-load routing                                 |
+| Prefill/decode disaggregation | Stage worker counts/rates, prompt/output tokens, KV transfer size/bandwidth/latency | Stage service estimates and KV transfer cost                                      | Single request-stage estimate; excludes queueing, overlap, contention and protocol overhead                       |
+| MoE routing                   | Tokens, experts, top-k, capacity factor, peak skew                                  | Assignments, average capacity and estimated overflow                              | Synthetic peak-skew approximation; no learned router, token dropping or rerouting                                 |
 
 ## Shared playground
 
 The open playground now discovers experiments from a typed registry. Each experiment definition includes:
+
 - Stable ID, category, tags, description, objective and fidelity.
 - Typed numeric/select controls, defaults and named presets.
 - Formula, assumptions, explanation and an experiment challenge.
 
 The workbench supports:
+
 - Search and category filtering.
 - Dynamic control rendering from the selected definition.
 - Explicit run and reset.

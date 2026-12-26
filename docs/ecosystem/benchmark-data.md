@@ -3,6 +3,7 @@
 InferenceLab must not fabricate benchmark results.
 
 A publishable measured run needs:
+
 - Model name, exact revision and precision.
 - Inference engine and exact version.
 - Full relevant runtime configuration.

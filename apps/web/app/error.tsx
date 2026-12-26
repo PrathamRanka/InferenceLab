@@ -20,7 +20,9 @@ export default function Error({
         <span className="state-kicker">SOMETHING WENT WRONG</span>
         <h1>This page hit an unexpected error.</h1>
         <p>Your work may still be available. Try loading the page again.</p>
-        <button className="button button-primary" onClick={reset}>Try again</button>
+        <button className="button button-primary" onClick={reset}>
+          Try again
+        </button>
       </div>
     </main>
   );

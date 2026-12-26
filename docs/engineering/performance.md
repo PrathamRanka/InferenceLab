@@ -12,6 +12,7 @@
 The project has not yet captured stable production measurements. Do not claim a bundle, LCP, INP or memory budget is met until it is measured on a production build and a documented device/network profile.
 
 Before v1, record:
+
 - Initial route JavaScript transfer size for home, learning and playground.
 - LCP and INP on a defined mid-range mobile profile.
 - Layout shift and horizontal overflow at supported viewport sizes.

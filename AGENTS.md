@@ -7,6 +7,7 @@ These rules apply to the entire repository. Read this file before changing code 
 InferenceLab is an interactive, browser-first learning and experimentation product for understanding LLM inference systems. It teaches concepts through clear explanations, reproducible experiments and honest models of system behavior.
 
 Before starting work, read:
+
 1. docs/README.md
 2. docs/product/vision.md
 3. docs/product/prd.md
@@ -57,6 +58,7 @@ Do not add unrelated features, change the product audience, introduce accounts/c
 ## 5. Lab definition of done
 
 A lab is not complete merely because a page exists. It must have:
+
 - A catalogue entry and stable ID.
 - Objective, audience, prerequisites and learning outcomes.
 - A clear explanation and required conceptual context.
@@ -74,12 +76,13 @@ Follow docs/labs/lab-spec.md and docs/labs/lab-settings-and-playground.md. Inclu
 ## 6. Testing and verification
 
 Run the narrowest relevant checks while iterating, then the full repository checks when practical:
-~~~bash
+
+```bash
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-~~~
+```
 
 Do not claim a check passed unless it was actually run and its result observed. If a command cannot run, report that plainly. Add or update tests with behavior changes. Test numerical formulas against independently calculated examples and invariants.
 
@@ -90,6 +93,7 @@ For simulation changes, verify request identity, event ordering, queue accountin
 Update documentation in the same PR when changing product behavior/scope, feature status/acceptance criteria, routes/user journeys, lab inputs/formulas/metrics/fidelity, architecture/dependencies/configuration/commands, or release readiness/known limitations.
 
 Keep these sources synchronized:
+
 - docs/product/requirements.md: what must be true.
 - docs/product/roadmap.md: sequence and phase exits.
 - docs/product/feature-inventory.md: complete feature list and status.

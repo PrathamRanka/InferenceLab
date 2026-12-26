@@ -37,7 +37,9 @@ export function createToyEmbedding(token: string, dimensions = 8): number[] {
 
 function softmax(values: number[]): number[] {
   const max = Math.max(...values);
-  const exps = values.map((value) => Number.isFinite(value) ? Math.exp(value - max) : 0);
+  const exps = values.map((value) =>
+    Number.isFinite(value) ? Math.exp(value - max) : 0,
+  );
   const sum = exps.reduce((total, value) => total + value, 0);
   if (sum === 0) return values.map(() => 0);
   return exps.map((value) => value / sum);
@@ -50,21 +52,35 @@ export interface AttentionResult {
 }
 
 /** Deterministic toy single-head scaled dot-product attention. */
-export function calculateToyAttention(sequenceLength: number, causal: boolean): AttentionResult {
-  if (!Number.isSafeInteger(sequenceLength) || sequenceLength < 1 || sequenceLength > 12) {
+export function calculateToyAttention(
+  sequenceLength: number,
+  causal: boolean,
+): AttentionResult {
+  if (
+    !Number.isSafeInteger(sequenceLength) ||
+    sequenceLength < 1 ||
+    sequenceLength > 12
+  ) {
     throw new RangeError("sequenceLength must be an integer between 1 and 12.");
   }
   const dimension = 4;
   const queries = Array.from({ length: sequenceLength }, (_, position) =>
-    Array.from({ length: dimension }, (_, axis) => Math.sin((position + 1) * (axis + 1) * 0.61)));
+    Array.from({ length: dimension }, (_, axis) =>
+      Math.sin((position + 1) * (axis + 1) * 0.61),
+    ),
+  );
   const keys = Array.from({ length: sequenceLength }, (_, position) =>
-    Array.from({ length: dimension }, (_, axis) => Math.cos((position + 1) * (axis + 1) * 0.47)));
+    Array.from({ length: dimension }, (_, axis) =>
+      Math.cos((position + 1) * (axis + 1) * 0.47),
+    ),
+  );
   const scores = queries.map((query, queryPosition) =>
     keys.map((key, keyPosition) => {
       if (causal && keyPosition > queryPosition) return Number.NEGATIVE_INFINITY;
       const dot = query.reduce((sum, value, axis) => sum + value * key[axis], 0);
       return dot / Math.sqrt(dimension);
-    }));
+    }),
+  );
   const probabilities = scores.map((row) => softmax(row));
   const mask = scores.map((row) => row.map((score) => !Number.isFinite(score)));
   return { scores, probabilities, mask };
@@ -72,9 +88,12 @@ export function calculateToyAttention(sequenceLength: number, causal: boolean): 
 
 /** Apply the rotary position embedding rotation to adjacent vector pairs. */
 export function applyRope(vector: number[], position: number, base = 10_000): number[] {
-  if (vector.length < 2 || vector.length % 2 !== 0) throw new RangeError("vector length must be positive and even.");
-  if (!Number.isSafeInteger(position) || position < 0) throw new RangeError("position must be a non-negative integer.");
-  if (!Number.isFinite(base) || base <= 1) throw new RangeError("base must be greater than 1.");
+  if (vector.length < 2 || vector.length % 2 !== 0)
+    throw new RangeError("vector length must be positive and even.");
+  if (!Number.isSafeInteger(position) || position < 0)
+    throw new RangeError("position must be a non-negative integer.");
+  if (!Number.isFinite(base) || base <= 1)
+    throw new RangeError("base must be greater than 1.");
   const result = [...vector];
   for (let pair = 0; pair < vector.length / 2; pair += 1) {
     const frequency = 1 / base ** ((2 * pair) / vector.length);
@@ -107,20 +126,35 @@ export interface TokenProbability {
 /** Apply temperature, top-k and nucleus filtering to a supplied logit vector. */
 export function calculateSampling(input: SamplingInput): TokenProbability[] {
   const { logits, temperature, topK, topP, strategy } = input;
-  if (logits.length < 2 || logits.some((value) => !Number.isFinite(value))) throw new RangeError("logits must contain at least two finite values.");
-  if (!Number.isFinite(temperature) || temperature <= 0) throw new RangeError("temperature must be greater than zero.");
-  if (!Number.isSafeInteger(topK) || topK < 1 || topK > logits.length) throw new RangeError("topK must be within the vocabulary size.");
-  if (!Number.isFinite(topP) || topP <= 0 || topP > 1) throw new RangeError("topP must be in (0, 1].");
+  if (logits.length < 2 || logits.some((value) => !Number.isFinite(value)))
+    throw new RangeError("logits must contain at least two finite values.");
+  if (!Number.isFinite(temperature) || temperature <= 0)
+    throw new RangeError("temperature must be greater than zero.");
+  if (!Number.isSafeInteger(topK) || topK < 1 || topK > logits.length)
+    throw new RangeError("topK must be within the vocabulary size.");
+  if (!Number.isFinite(topP) || topP <= 0 || topP > 1)
+    throw new RangeError("topP must be in (0, 1].");
 
   if (strategy === "greedy") {
-    const best = logits.reduce((bestIndex, value, index) => value > logits[bestIndex] ? index : bestIndex, 0);
-    return logits.map((logit, index) => ({ index, logit, probability: index === best ? 1 : 0, kept: index === best }));
+    const best = logits.reduce(
+      (bestIndex, value, index) => (value > logits[bestIndex] ? index : bestIndex),
+      0,
+    );
+    return logits.map((logit, index) => ({
+      index,
+      logit,
+      probability: index === best ? 1 : 0,
+      kept: index === best,
+    }));
   }
 
-  const ranked = logits.map((logit, index) => ({ index, logit, scaled: logit / temperature }))
+  const ranked = logits
+    .map((logit, index) => ({ index, logit, scaled: logit / temperature }))
     .sort((a, b) => b.scaled - a.scaled);
   const topKSet = new Set(ranked.slice(0, topK).map((item) => item.index));
-  const topKValues = ranked.map((item) => topKSet.has(item.index) ? item.scaled : Number.NEGATIVE_INFINITY);
+  const topKValues = ranked.map((item) =>
+    topKSet.has(item.index) ? item.scaled : Number.NEGATIVE_INFINITY,
+  );
   const topKProbabilities = softmax(topKValues);
   let cumulative = 0;
   const nucleus = new Set<number>();
@@ -130,7 +164,9 @@ export function calculateSampling(input: SamplingInput): TokenProbability[] {
     cumulative += topKProbabilities[item.index];
     if (cumulative >= topP) break;
   }
-  const finalValues = logits.map((logit, index) => nucleus.has(index) ? logit / temperature : Number.NEGATIVE_INFINITY);
+  const finalValues = logits.map((logit, index) =>
+    nucleus.has(index) ? logit / temperature : Number.NEGATIVE_INFINITY,
+  );
   const probabilities = softmax(finalValues);
   return logits.map((logit, index) => ({
     index,
@@ -155,7 +191,8 @@ export function estimatePrefillDecode(input: {
   decodeTokensPerMs: number;
 }): PrefillDecodeEstimate {
   for (const [name, value] of Object.entries(input)) {
-    if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${name} must be greater than zero.`);
+    if (!Number.isFinite(value) || value <= 0)
+      throw new RangeError(`${name} must be greater than zero.`);
   }
   const prefillMs = input.promptTokens / input.prefillTokensPerMs;
   const decodeMs = input.outputTokens / input.decodeTokensPerMs;

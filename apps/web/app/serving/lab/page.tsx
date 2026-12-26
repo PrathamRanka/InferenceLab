@@ -58,9 +58,9 @@ export default function ServingLabPage() {
           <h1>See the serving system under load.</h1>
         </div>
         <p className="module-lead">
-          Run a deterministic workload through a simplified request scheduler.
-          Inspect queueing, prefill, decode, KV block reservation, rejection and
-          request-level latency.
+          Run a deterministic workload through a simplified request scheduler. Inspect
+          queueing, prefill, decode, KV block reservation, rejection and request-level
+          latency.
         </p>
         <div className="architecture-panel">
           <div className="architecture-panel-head">
@@ -179,8 +179,8 @@ export default function ServingLabPage() {
             ))}
           </div>
           <p className="llm-disclosure">
-            Timeline is truncated to the first 80 events for readability.
-            Request metric table below includes all 12 requests.
+            Timeline is truncated to the first 80 events for readability. Request metric
+            table below includes all 12 requests.
           </p>
         </div>
         <div className="architecture-panel">
@@ -221,19 +221,17 @@ export default function ServingLabPage() {
           ))}
           <p className="llm-disclosure">
             Paged KV is represented as fixed-size block accounting, not a real
-            PagedAttention implementation. Preemption is an API-level model only
-            and is not enabled in this UI. Tensor parallelism and multi-GPU
-            communication are covered conceptually in the guide below, not
-            simulated here.
+            PagedAttention implementation. Preemption is an API-level model only and is
+            not enabled in this UI. Tensor parallelism and multi-GPU communication are
+            covered conceptually in the guide below, not simulated here.
           </p>
           <div className="component-list">
             <div className="component-row">
               <div>
                 <h2>Tensor parallelism</h2>
                 <p>
-                  Splits matrix operations across devices. Layers exchange
-                  partial results, so communication and synchronization can
-                  limit scaling.
+                  Splits matrix operations across devices. Layers exchange partial
+                  results, so communication and synchronization can limit scaling.
                 </p>
               </div>
             </div>
@@ -241,9 +239,9 @@ export default function ServingLabPage() {
               <div>
                 <h2>Multi-GPU serving</h2>
                 <p>
-                  Model placement, interconnect bandwidth, topology and per-GPU
-                  KV capacity all affect throughput and latency. This page does
-                  not emulate a network topology.
+                  Model placement, interconnect bandwidth, topology and per-GPU KV
+                  capacity all affect throughput and latency. This page does not emulate
+                  a network topology.
                 </p>
               </div>
             </div>
@@ -252,9 +250,9 @@ export default function ServingLabPage() {
                 <h2>TTFT, TPOT, ITL</h2>
                 <p>
                   TTFT measures arrival to first token. TPOT is average time per
-                  subsequent output token. ITL is the per-token interval
-                  distribution. The current table reports average TPOT/ITL
-                  proxy, not the full distribution.
+                  subsequent output token. ITL is the per-token interval distribution.
+                  The current table reports average TPOT/ITL proxy, not the full
+                  distribution.
                 </p>
               </div>
             </div>

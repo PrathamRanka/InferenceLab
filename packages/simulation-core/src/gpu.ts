@@ -26,8 +26,7 @@ export const PRECISIONS: PrecisionSpec[] = [
     bits: 16,
     bytesPerParameter: 2,
     relativeStorage: 0.5,
-    notes:
-      "16-bit format with FP32-like exponent range and fewer mantissa bits.",
+    notes: "16-bit format with FP32-like exponent range and fewer mantissa bits.",
   },
   {
     name: "INT8",
@@ -69,10 +68,8 @@ export function calculateRoofline(input: RooflineInput) {
   if (!Number.isFinite(utilization) || utilization <= 0 || utilization > 1)
     throw new RangeError("utilization must be in (0, 1]");
   const ridgePoint = input.peakFlops / input.bandwidthBytesPerSecond;
-  const bandwidthCeiling =
-    input.bandwidthBytesPerSecond * input.arithmeticIntensity;
-  const attainableFlops =
-    Math.min(input.peakFlops, bandwidthCeiling) * utilization;
+  const bandwidthCeiling = input.bandwidthBytesPerSecond * input.arithmeticIntensity;
+  const attainableFlops = Math.min(input.peakFlops, bandwidthCeiling) * utilization;
   return {
     ridgePointFlopsPerByte: ridgePoint,
     bandwidthCeilingFlops: bandwidthCeiling,
@@ -97,9 +94,7 @@ export function estimateOccupancy(i: OccupancyInput) {
   if (values.some((v) => !Number.isSafeInteger(v) || v <= 0))
     throw new RangeError("occupancy inputs must be positive integers");
   if (i.threadsPerBlock % 32 !== 0)
-    throw new RangeError(
-      "threadsPerBlock must be a multiple of warp size (32)",
-    );
+    throw new RangeError("threadsPerBlock must be a multiple of warp size (32)");
   const warpsPerBlock = i.threadsPerBlock / 32;
   const registerLimited = Math.floor(
     i.registersPerSm / (i.registersPerThread * i.threadsPerBlock),
@@ -149,11 +144,7 @@ export function estimateTiledMatmul(i: TilingInput) {
   const flops = 2 * i.m * i.n * i.k;
   const outputBytes = i.m * i.n * i.elementBytes;
   const idealTileLoads =
-    tilesM *
-    tilesN *
-    tilesK *
-    (i.tileM * i.tileK + i.tileK * i.tileN) *
-    i.elementBytes;
+    tilesM * tilesN * tilesK * (i.tileM * i.tileK + i.tileK * i.tileN) * i.elementBytes;
   const naiveLoads = (i.m * i.k + i.k * i.n) * tilesM * tilesN * i.elementBytes;
   return {
     tilesM,

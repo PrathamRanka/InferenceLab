@@ -14,48 +14,79 @@ export const LabControlSchema = z.discriminatedUnion("type", [
     key: z.string().min(1).max(64),
     label: z.string().min(1).max(120),
     type: z.literal("select"),
-    options: z.array(z.object({ label: z.string().min(1).max(80), value: z.number().finite() })).min(1).max(32),
+    options: z
+      .array(z.object({ label: z.string().min(1).max(80), value: z.number().finite() }))
+      .min(1)
+      .max(32),
     unit: z.string().max(24).optional(),
   }),
 ]);
 
-export const LabDefinitionSchema = z.object({
-  schemaVersion: z.literal(1),
-  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
-  version: z.string().regex(/^\d+\.\d+\.\d+$/),
-  title: z.string().min(3).max(120),
-  category: z.string().min(2).max(48),
-  summary: z.string().min(12).max(500),
-  objective: z.string().min(12).max(500),
-  fidelity: z.enum(["conceptual", "analytical", "simulated", "measured"]),
-  prerequisites: z.array(z.string().max(80)).max(20),
-  controls: z.array(LabControlSchema).max(32),
-  defaults: z.record(z.string(), z.number().finite()),
-  formula: z.string().min(3).max(1000),
-  assumptions: z.array(z.string().min(3).max(500)).min(1).max(30),
-  limitations: z.array(z.string().min(3).max(500)).min(1).max(30),
-}).superRefine((definition, context) => {
-  const keys = new Set<string>();
-  for (const control of definition.controls) {
-    if (keys.has(control.key)) {
-      context.addIssue({ code: z.ZodIssueCode.custom, path: ["controls"], message: `Duplicate control key: ${control.key}` });
+export const LabDefinitionSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    id: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+      .max(80),
+    version: z.string().regex(/^\d+\.\d+\.\d+$/),
+    title: z.string().min(3).max(120),
+    category: z.string().min(2).max(48),
+    summary: z.string().min(12).max(500),
+    objective: z.string().min(12).max(500),
+    fidelity: z.enum(["conceptual", "analytical", "simulated", "measured"]),
+    prerequisites: z.array(z.string().max(80)).max(20),
+    controls: z.array(LabControlSchema).max(32),
+    defaults: z.record(z.string(), z.number().finite()),
+    formula: z.string().min(3).max(1000),
+    assumptions: z.array(z.string().min(3).max(500)).min(1).max(30),
+    limitations: z.array(z.string().min(3).max(500)).min(1).max(30),
+  })
+  .superRefine((definition, context) => {
+    const keys = new Set<string>();
+    for (const control of definition.controls) {
+      if (keys.has(control.key)) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["controls"],
+          message: `Duplicate control key: ${control.key}`,
+        });
+      }
+      keys.add(control.key);
+      if (control.type === "number" && control.max < control.min) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["controls"],
+          message: `Invalid range for ${control.key}`,
+        });
+      }
+      if (
+        control.type === "select" &&
+        new Set(control.options.map((option) => option.value)).size !==
+          control.options.length
+      ) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["controls"],
+          message: `Duplicate options for ${control.key}`,
+        });
+      }
+      if (!(control.key in definition.defaults)) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["defaults", control.key],
+          message: `Missing default for ${control.key}`,
+        });
+      }
     }
-    keys.add(control.key);
-    if (control.type === "number" && control.max < control.min) {
-      context.addIssue({ code: z.ZodIssueCode.custom, path: ["controls"], message: `Invalid range for ${control.key}` });
-    }
-    if (control.type === "select" && new Set(control.options.map((option) => option.value)).size !== control.options.length) {
-      context.addIssue({ code: z.ZodIssueCode.custom, path: ["controls"], message: `Duplicate options for ${control.key}` });
-    }
-    if (!(control.key in definition.defaults)) {
-      context.addIssue({ code: z.ZodIssueCode.custom, path: ["defaults", control.key], message: `Missing default for ${control.key}` });
-    }
-  }
-});
+  });
 
 export const CoursePathSchema = z.object({
   schemaVersion: z.literal(1),
-  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+  id: z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .max(80),
   title: z.string().min(3).max(120),
   description: z.string().min(12).max(500),
   lessonIds: z.array(z.string().min(1).max(80)).min(1).max(100),
@@ -66,8 +97,16 @@ export const CoursePathSchema = z.object({
 export const BenchmarkRunSchema = z.object({
   id: z.string().min(1).max(120),
   measuredAt: z.string().datetime(),
-  model: z.object({ name: z.string().min(1), revision: z.string().min(1), precision: z.string().min(1) }),
-  engine: z.object({ name: z.string().min(1), version: z.string().min(1), configuration: z.record(z.string(), z.unknown()) }),
+  model: z.object({
+    name: z.string().min(1),
+    revision: z.string().min(1),
+    precision: z.string().min(1),
+  }),
+  engine: z.object({
+    name: z.string().min(1),
+    version: z.string().min(1),
+    configuration: z.record(z.string(), z.unknown()),
+  }),
   hardware: z.object({
     accelerator: z.string().min(1),
     count: z.number().int().positive(),
@@ -134,8 +173,13 @@ export function validateBenchmarkDataset(input: unknown) {
 }
 
 /** A runtime registry accepts only trusted, locally bundled implementations. */
-export function createLabRegistry(entries: Array<{ definition: LabDefinition; runtime: LabRuntime }>) {
-  const registry = new Map<string, { definition: LabDefinition; runtime: LabRuntime }>();
+export function createLabRegistry(
+  entries: Array<{ definition: LabDefinition; runtime: LabRuntime }>,
+) {
+  const registry = new Map<
+    string,
+    { definition: LabDefinition; runtime: LabRuntime }
+  >();
   for (const entry of entries) {
     const parsed = LabDefinitionSchema.parse(entry.definition);
     if (registry.has(parsed.id)) throw new Error(`Duplicate lab ID: ${parsed.id}`);

@@ -7,7 +7,11 @@ describe("EventQueue", () => {
     queue.push({ id: 2, atMs: 10, type: "arrival", requestId: "b" });
     queue.push({ id: 1, atMs: 5, type: "arrival", requestId: "a" });
     queue.push({ id: 3, atMs: 20, type: "arrival", requestId: "c" });
-    expect([queue.pop()?.requestId, queue.pop()?.requestId, queue.pop()?.requestId]).toEqual(["a", "b", "c"]);
+    expect([
+      queue.pop()?.requestId,
+      queue.pop()?.requestId,
+      queue.pop()?.requestId,
+    ]).toEqual(["a", "b", "c"]);
     expect(queue.pop()).toBeUndefined();
   });
 
@@ -28,7 +32,11 @@ describe("EventQueue", () => {
       { id: 1, atMs: 4, type: "arrival" as const, requestId: "d" },
     ];
     events.forEach((event) => queue.push(event));
-    expect([queue.pop()?.requestId, queue.pop()?.requestId, queue.pop()?.requestId, queue.pop()?.requestId])
-      .toEqual(["c", "d", "b", "a"]);
+    expect([
+      queue.pop()?.requestId,
+      queue.pop()?.requestId,
+      queue.pop()?.requestId,
+      queue.pop()?.requestId,
+    ]).toEqual(["c", "d", "b", "a"]);
   });
 });

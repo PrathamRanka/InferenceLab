@@ -18,13 +18,13 @@ The web application is a Next.js app in apps/web. Configure the Vercel project t
 
 The normal deployment should run the same quality gates as CI before promoting a production deployment. The production build command is:
 
-~~~bash
+```bash
 pnpm install --no-frozen-lockfile
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
-~~~
+```
 
 If the Vercel project is configured with a subdirectory root instead, verify workspace installation and build commands against that project's settings before deployment. Do not assume an environment variable or external integration exists.
 

@@ -12,8 +12,7 @@ const config = {
   preemptOnPressure: false,
 };
 describe("serving simulator", () => {
-  it("estimates paged KV blocks", () =>
-    expect(estimateKvBlocks(20, 10, 16)).toBe(2));
+  it("estimates paged KV blocks", () => expect(estimateKvBlocks(20, 10, 16)).toBe(2));
   it("emits lifecycle trace and latency metrics", () => {
     const r = simulateServing(
       [

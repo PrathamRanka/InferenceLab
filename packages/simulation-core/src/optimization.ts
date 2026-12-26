@@ -26,13 +26,15 @@ export interface OptimizationResult {
 
 function positive(values: ExperimentValues, key: string): number {
   const value = values[key];
-  if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${key} must be a positive finite number.`);
+  if (!Number.isFinite(value) || value <= 0)
+    throw new RangeError(`${key} must be a positive finite number.`);
   return value;
 }
 
 function fraction(values: ExperimentValues, key: string): number {
   const value = values[key];
-  if (!Number.isFinite(value) || value < 0 || value > 1) throw new RangeError(`${key} must be between 0 and 1.`);
+  if (!Number.isFinite(value) || value < 0 || value > 1)
+    throw new RangeError(`${key} must be between 0 and 1.`);
   return value;
 }
 
@@ -50,19 +52,25 @@ export function calculateOptimizationExperiment(
     const targetBits = positive(values, "targetBits");
     const groupSize = positive(values, "groupSize");
     const scaleBits = positive(values, "scaleBits");
-    const sourceGiB = parametersB * 1e9 * sourceBits / 8 / 1024 ** 3;
-    const packedGiB = parametersB * 1e9 * targetBits / 8 / 1024 ** 3;
-    const groups = Math.ceil(parametersB * 1e9 / groupSize);
-    const metadataGiB = groups * scaleBits / 8 / 1024 ** 3;
+    const sourceGiB = (parametersB * 1e9 * sourceBits) / 8 / 1024 ** 3;
+    const packedGiB = (parametersB * 1e9 * targetBits) / 8 / 1024 ** 3;
+    const groups = Math.ceil((parametersB * 1e9) / groupSize);
+    const metadataGiB = (groups * scaleBits) / 8 / 1024 ** 3;
     const quantizedGiB = packedGiB + metadataGiB;
     return {
       metrics: [
         { label: "Source weight storage", value: sourceGiB, unit: "GiB" },
         { label: "Quantized + scale storage", value: quantizedGiB, unit: "GiB" },
-        { label: "Estimated storage reduction", value: (1 - quantizedGiB / sourceGiB) * 100, unit: "%" },
+        {
+          label: "Estimated storage reduction",
+          value: (1 - quantizedGiB / sourceGiB) * 100,
+          unit: "%",
+        },
       ],
-      explanation: "This estimate includes one scale value per group. It excludes zero-points, packing alignment, outlier handling, activation quantization and runtime workspaces. Lower storage does not guarantee faster inference or unchanged model quality.",
-      formula: "parameters × target bits ÷ 8 + (parameters ÷ group size) × scale bits ÷ 8",
+      explanation:
+        "This estimate includes one scale value per group. It excludes zero-points, packing alignment, outlier handling, activation quantization and runtime workspaces. Lower storage does not guarantee faster inference or unchanged model quality.",
+      formula:
+        "parameters × target bits ÷ 8 + (parameters ÷ group size) × scale bits ÷ 8",
       fidelity: "Analytical estimate",
     };
   }
@@ -73,7 +81,12 @@ export function calculateOptimizationExperiment(
     const draftMs = positive(values, "draftMsPerToken");
     const targetMs = positive(values, "targetMsPerToken");
     const verifyMs = positive(values, "verifyMs");
-    const expectedAccepted = Array.from({ length: draftTokens }, (_, index) => acceptance ** (index + 1)).reduce((sum, value) => sum + value, 0) + acceptance ** draftTokens;
+    const expectedAccepted =
+      Array.from(
+        { length: draftTokens },
+        (_, index) => acceptance ** (index + 1),
+      ).reduce((sum, value) => sum + value, 0) +
+      acceptance ** draftTokens;
     const baselineMs = (draftTokens + 1) * targetMs;
     const speculativeMs = draftTokens * draftMs + verifyMs;
     const speedup = baselineMs / speculativeMs;
@@ -84,8 +97,10 @@ export function calculateOptimizationExperiment(
         { label: "Draft + verify round time", value: speculativeMs, unit: "ms" },
         { label: "Analytical speedup", value: speedup, unit: "×" },
       ],
-      explanation: "The model treats each draft token as independently accepted with the supplied probability and adds one bonus target token when all drafts are accepted. Real acceptance is correlated and verifier cost depends on model, batch and hardware.",
-      formula: "expected accepted = Σ acceptance^i + acceptance^k; speedup ≈ baseline target time ÷ (draft time + verify time)",
+      explanation:
+        "The model treats each draft token as independently accepted with the supplied probability and adds one bonus target token when all drafts are accepted. Real acceptance is correlated and verifier cost depends on model, batch and hardware.",
+      formula:
+        "expected accepted = Σ acceptance^i + acceptance^k; speedup ≈ baseline target time ÷ (draft time + verify time)",
       fidelity: "Analytical estimate",
     };
   }
@@ -107,7 +122,8 @@ export function calculateOptimizationExperiment(
         { label: "Prefill time avoided", value: savedMs, unit: "ms" },
         { label: "Reusable prefix per hit", value: reusable, unit: "tokens" },
       ],
-      explanation: "This idealized model assumes a hit reuses the entire prefix that fits in the configured capacity. It excludes hash lookup, eviction, transfer, partial-prefix matching and cache warm-up.",
+      explanation:
+        "This idealized model assumes a hit reuses the entire prefix that fits in the configured capacity. It excludes hash lookup, eviction, transfer, partial-prefix matching and cache warm-up.",
       formula: "requests × hit rate × min(prefix tokens, cache capacity)",
       fidelity: "Analytical estimate",
     };
@@ -128,8 +144,10 @@ export function calculateOptimizationExperiment(
         { label: "Largest chunk service time", value: maxChunkMs, unit: "ms" },
         { label: "Decode step reference", value: decodeStepMs, unit: "ms" },
       ],
-      explanation: "Chunking does not remove prompt computation in this model. It limits the size of one prefill scheduling unit, creating opportunities to interleave decode work. Scheduler overhead and real GPU efficiency are not modeled.",
-      formula: "chunks = ceil(prompt tokens ÷ chunk tokens); largest chunk time = min(prompt, chunk) ÷ prefill rate",
+      explanation:
+        "Chunking does not remove prompt computation in this model. It limits the size of one prefill scheduling unit, creating opportunities to interleave decode work. Scheduler overhead and real GPU efficiency are not modeled.",
+      formula:
+        "chunks = ceil(prompt tokens ÷ chunk tokens); largest chunk time = min(prompt, chunk) ÷ prefill rate",
       fidelity: "Analytical estimate",
     };
   }
@@ -142,7 +160,8 @@ export function calculateOptimizationExperiment(
     const requests = positive(values, "requests");
     const loadMs = positive(values, "adapterLoadMs");
     const residentPerWorker = Math.floor(budgetMb / adapterMb);
-    if (residentPerWorker < 1) throw new RangeError("Adapter budget must fit at least one adapter per worker.");
+    if (residentPerWorker < 1)
+      throw new RangeError("Adapter budget must fit at least one adapter per worker.");
     const totalSlots = residentPerWorker * workers;
     const hitRate = Math.min(1, totalSlots / adapters);
     const expectedMisses = requests * (1 - hitRate);
@@ -151,9 +170,14 @@ export function calculateOptimizationExperiment(
         { label: "Resident adapter slots", value: totalSlots, unit: "adapters" },
         { label: "Idealized locality hit rate", value: hitRate * 100, unit: "%" },
         { label: "Expected adapter loads", value: expectedMisses, unit: "loads" },
-        { label: "Estimated load overhead", value: expectedMisses * loadMs, unit: "ms" },
+        {
+          label: "Estimated load overhead",
+          value: expectedMisses * loadMs,
+          unit: "ms",
+        },
       ],
-      explanation: "This capacity-only model assumes adapter slots are evenly available across workers and requests are uniformly distributed. It does not simulate a cache eviction policy, queue load or adapter popularity skew. Routing to a worker with the adapter resident can avoid a load.",
+      explanation:
+        "This capacity-only model assumes adapter slots are evenly available across workers and requests are uniformly distributed. It does not simulate a cache eviction policy, queue load or adapter popularity skew. Routing to a worker with the adapter resident can avoid a load.",
       formula: "slots = workers × floor(adapter memory budget ÷ adapter size)",
       fidelity: "Analytical estimate",
     };
@@ -171,16 +195,23 @@ export function calculateOptimizationExperiment(
     const transferLatencyMs = positive(values, "transferLatencyMs");
     const prefillMs = promptTokens / (prefillWorkers * prefillRate);
     const decodeMs = outputTokens / (decodeWorkers * decodeRate);
-    const transferMs = transferLatencyMs + (kvTransferMb / (bandwidthGbps * 125)) * 1000;
+    const transferMs =
+      transferLatencyMs + (kvTransferMb / (bandwidthGbps * 125)) * 1000;
     return {
       metrics: [
         { label: "Prefill pool service estimate", value: prefillMs, unit: "ms" },
         { label: "Decode pool service estimate", value: decodeMs, unit: "ms" },
         { label: "KV transfer estimate", value: transferMs, unit: "ms" },
-        { label: "Sum of stage estimates", value: prefillMs + transferMs + decodeMs, unit: "ms" },
+        {
+          label: "Sum of stage estimates",
+          value: prefillMs + transferMs + decodeMs,
+          unit: "ms",
+        },
       ],
-      explanation: "The model divides stage work by the configured worker counts and adds one KV transfer. It excludes queueing, parallel request overlap, network contention, protocol overhead and worker heterogeneity.",
-      formula: "prompt ÷ (prefill workers × rate) + transfer latency + KV MiB ÷ (Gbps × 125 MB/s) × 1000 + output ÷ (decode workers × rate)",
+      explanation:
+        "The model divides stage work by the configured worker counts and adds one KV transfer. It excludes queueing, parallel request overlap, network contention, protocol overhead and worker heterogeneity.",
+      formula:
+        "prompt ÷ (prefill workers × rate) + transfer latency + KV MiB ÷ (Gbps × 125 MB/s) × 1000 + output ÷ (decode workers × rate)",
       fidelity: "Analytical estimate",
     };
   }
@@ -203,8 +234,10 @@ export function calculateOptimizationExperiment(
       { label: "Capacity per expert", value: capacityPerExpert, unit: "tokens" },
       { label: "Estimated peak overflow", value: overflow, unit: "tokens" },
     ],
-    explanation: "This simplified load model applies a user-controlled skew factor to the ideal average expert load. It is not a learned router and does not model token dropping, rerouting, all-to-all communication or real expert popularity distributions.",
-    formula: "assignments = tokens × top-k; capacity = ceil(assignments ÷ experts × capacity factor)",
+    explanation:
+      "This simplified load model applies a user-controlled skew factor to the ideal average expert load. It is not a learned router and does not model token dropping, rerouting, all-to-all communication or real expert popularity distributions.",
+    formula:
+      "assignments = tokens × top-k; capacity = ceil(assignments ÷ experts × capacity factor)",
     fidelity: "Analytical estimate",
   };
 }

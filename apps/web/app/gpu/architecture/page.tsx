@@ -79,9 +79,9 @@ export default function GpuArchitecturePage() {
           <h1>Understand the hardware bottleneck.</h1>
         </div>
         <p className="module-lead">
-          Explore precision, memory hierarchy, bandwidth, compute ceilings,
-          occupancy and tiled memory access. These are analytical teaching
-          models, not measurements from your GPU.
+          Explore precision, memory hierarchy, bandwidth, compute ceilings, occupancy
+          and tiled memory access. These are analytical teaching models, not
+          measurements from your GPU.
         </p>
         <div className="architecture-panel">
           <div className="architecture-panel-head">
@@ -108,9 +108,9 @@ export default function GpuArchitecturePage() {
             ))}
           </div>
           <p className="llm-disclosure">
-            FP16 and BF16 have equal storage but different exponent/mantissa
-            layouts. INT8/INT4 figures exclude scales, zero-points, packing
-            padding and runtime buffers.
+            FP16 and BF16 have equal storage but different exponent/mantissa layouts.
+            INT8/INT4 figures exclude scales, zero-points, packing padding and runtime
+            buffers.
           </p>
         </div>
         <div className="architecture-panel">
@@ -164,14 +164,12 @@ export default function GpuArchitecturePage() {
             </div>
             <div className="experiment-metric">
               <span>ATTAINABLE CEILING</span>
-              <strong>
-                {(roof.attainableFlops / 1e12).toFixed(2)} TFLOP/s
-              </strong>
+              <strong>{(roof.attainableFlops / 1e12).toFixed(2)} TFLOP/s</strong>
             </div>
           </div>
           <p className="llm-disclosure">
-            Roofline upper bound = min(peak compute, bandwidth × arithmetic
-            intensity). Values are supplied assumptions, not a device profile.
+            Roofline upper bound = min(peak compute, bandwidth × arithmetic intensity).
+            Values are supplied assumptions, not a device profile.
           </p>
         </div>
         <div className="architecture-panel">
@@ -215,8 +213,8 @@ export default function GpuArchitecturePage() {
             </div>
           </div>
           <p className="llm-disclosure">
-            Uses an illustrative SM resource budget (65,536 registers, 100 KiB
-            shared memory, 64 warps). Real architectures vary.
+            Uses an illustrative SM resource budget (65,536 registers, 100 KiB shared
+            memory, 64 warps). Real architectures vary.
           </p>
         </div>
         <div className="architecture-panel">
@@ -266,8 +264,8 @@ export default function GpuArchitecturePage() {
             </div>
           </div>
           <p className="llm-disclosure">
-            Tiling estimates reuse opportunity, not runtime. Coalescing is a
-            simplified 32-lane, 128-byte transaction model.
+            Tiling estimates reuse opportunity, not runtime. Coalescing is a simplified
+            32-lane, 128-byte transaction model.
           </p>
         </div>
         <div className="architecture-panel">
@@ -281,8 +279,8 @@ export default function GpuArchitecturePage() {
               <div>
                 <h2>{m.name}</h2>
                 <p>
-                  {m.role}. Capacity: {m.relativeCapacity}. Latency: {m.latency}
-                  . Scope: {m.scope}.
+                  {m.role}. Capacity: {m.relativeCapacity}. Latency: {m.latency}. Scope:{" "}
+                  {m.scope}.
                 </p>
               </div>
             </div>
