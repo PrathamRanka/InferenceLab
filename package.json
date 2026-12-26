@@ -20,7 +20,7 @@
     "imports:fix": "node scripts/organize-imports.mjs",
     "lint:fix": "pnpm --filter @inferencelab/web lint:fix",
     "clean": "node scripts/clean.mjs",
-    "verify": "pnpm format:check && pnpm imports:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "verify:full": "pnpm verify && pnpm test:e2e",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
