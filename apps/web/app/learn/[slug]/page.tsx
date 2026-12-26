@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { LlmLabClient } from "@/components/llm-lab-client";
+import { LessonProgress } from "@/components/lesson-progress";
 import { llmLabs } from "@/lib/llm-labs";
 
 export function generateStaticParams() {
@@ -67,10 +68,12 @@ export default async function LlmLabPage({
             </div>
           </aside>
         </div>
-        <div className="lab-challenge">
-          <span>TRY THIS</span>
-          <p>{lab.challenge}</p>
-        </div>
+        <LessonProgress
+          slug={lab.slug}
+          challenge={lab.challenge}
+          hint={lab.challengeHint}
+          expectedObservation={lab.expectedObservation}
+        />
         {next ? (
           <Link className="next-lesson" href={`/learn/${next.slug}`}>
             <span>
