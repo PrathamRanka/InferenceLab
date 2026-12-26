@@ -36,6 +36,7 @@ test("remaining Phase 4 experiments expose analytical results", async ({ page })
   const cases = [
     ["activation-quantization", "Uniform quantizer relative RMS error proxy"],
     ["parallelism", "Collective communication estimate"],
+    ["pipeline-parallelism", "Pipeline fill/drain compute"],
     ["batching-comparison", "Static average batch-fill wait"],
     ["cost-tradeoff", "Cost per million output tokens"],
   ] as const;
@@ -56,11 +57,11 @@ test("challenge progress persists locally and exposes guided hints", async ({
   page,
 }) => {
   await page.goto("/playground");
-  await expect(page.getByText("0 of 13 challenges completed")).toBeVisible();
+  await expect(page.getByText("0 of 14 challenges completed")).toBeVisible();
   await page.getByText("Reveal a hint").click();
   await expect(page.getByText(/Change only the precision selector/)).toBeVisible();
   await page.getByRole("button", { name: "Mark challenge complete" }).click();
-  await expect(page.getByText("1 of 13 challenges completed")).toBeVisible();
+  await expect(page.getByText("1 of 14 challenges completed")).toBeVisible();
   await page.reload();
   await expect(page.getByText("1 of 13 challenges completed")).toBeVisible();
 });
