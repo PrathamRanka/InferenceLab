@@ -38,3 +38,11 @@ test("learning catalogue has no automated WCAG 2.1 A/AA violations", async ({ pa
     .analyze();
   expect(accessibility.violations).toEqual([]);
 });
+
+
+test("community lab metadata can be validated without executing code", async ({ page }) => {
+  await page.goto("/community-labs");
+  await page.getByRole("button", { name: /Validate definition/ }).click();
+  await expect(page.getByText("Definition is valid against Lab SDK schema v1.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My first lab" })).toBeVisible();
+});
