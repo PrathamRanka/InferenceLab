@@ -58,8 +58,9 @@ test("kernel explorer responds to thread and stride controls", async ({ page }) 
   await expect(page.getByRole("heading", { name: "Map work onto a GPU" })).toBeVisible();
   await page.getByRole("combobox").first().selectOption("256");
   await expect(page.getByText("256 threads each")).toBeVisible();
-  await page.getByRole("slider").nth(1).fill("8");
-  await expect(page.getByText(/8×/)).toBeVisible();
+  await page.getByRole("slider").nth(1).focus();
+  await page.keyboard.press("End");
+  await expect(page.getByText(/16×/)).toBeVisible();
   await expect(page.getByText(/TRANSACTIONS \/ WARP/)).toBeVisible();
 });
 
