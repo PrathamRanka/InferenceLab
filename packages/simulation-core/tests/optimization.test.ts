@@ -170,6 +170,7 @@ describe("inference optimization teaching models", () => {
     const result = calculateOptimizationExperiment("cost-tradeoff", {
       gpuCount: 4,
       gpuHourlyCost: 2.5,
+      prefillTokensPerSecond: 5000,
       outputTokensPerSecond: 1200,
       requestsPerHour: 12000,
       promptTokens: 512,
