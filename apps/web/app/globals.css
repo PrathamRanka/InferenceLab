@@ -348,3 +348,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 @media (max-width: 760px) { .llm-lab-layout { grid-template-columns: 1fr; }.llm-experiment, .llm-explanation { padding: 14px; }.attention-matrix { gap: 3px; }.attention-cell { min-height: 34px; }.stage-estimates { grid-template-columns: 1fr; }.learn-page, .llm-lab-page { width: calc(100% - 36px); } }
 @media (max-width: 600px) { .learning-path-grid { grid-template-columns: 1fr; }.learn-filters { grid-template-columns: 1fr; }.learn-list-heading { align-items: start; flex-direction: column; }.learn-card { grid-template-columns: 25px minmax(0,1fr) 16px; gap: 8px; }.probability-row { grid-template-columns: 58px minmax(0,1fr) 42px; }.probability-row > small { display: none; }.vector-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }.lab-objective, .lab-challenge { flex-direction: column; gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .learning-path-card, .learn-card { transition: none; } }
+
+@media (min-width: 901px) { .module-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .module-grid { grid-template-columns: 1fr; } }
