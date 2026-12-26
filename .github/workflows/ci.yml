@@ -7,7 +7,6 @@ concurrency:
 on:
   pull_request:
   push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -29,19 +28,6 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-      - name: Automatically format the full repository on pull requests
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        run: pnpm format
-      - name: Commit formatting fixes
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        run: |
-          if ! git diff --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "style: apply repository Prettier formatting"
-            git push origin HEAD:${{ github.event.pull_request.head.ref }}
-          fi
       - name: Verify formatting
         run: pnpm format:check
 
@@ -61,6 +47,8 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
+      - name: Check import hygiene
+        run: pnpm imports:check
       - name: Lint
         run: pnpm lint
       - name: Typecheck
