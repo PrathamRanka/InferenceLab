@@ -59,21 +59,13 @@ export default function GpuArchitecturePage() {
   const coal = useMemo(() => estimateCoalescing(32, 4, stride), [stride]);
   return (
     <main className="module-layout">
-      <header className="module-header">
-        <Link className="brand" href="/">
-          <span className="brand-mark">
-            <Cpu size={16} />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <Link className="back-link" href="/">
-          <ArrowLeft size={14} /> Overview
-        </Link>
-      </header>
       <section className="module-content memory-page">
-        <div className="eyebrow">PHASE 2 / GPU, MEMORY AND CUDA</div>
+        <nav className="page-breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/gpu"><ArrowLeft size={13} /> GPU systems</Link>
+          <span aria-hidden="true">/</span>
+          <span>Architecture explorer</span>
+        </nav>
+        <div className="eyebrow"><span className="eyebrow-line" /> PHASE 2 / GPU, MEMORY AND CUDA</div>
         <div className="module-title-row">
           <span>GPU-01 → 11</span>
           <h1>Understand the hardware bottleneck.</h1>
