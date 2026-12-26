@@ -3,21 +3,34 @@
 Thanks for helping build InferenceLab.
 
 ## Start here
-Read docs/README.md first. It links the product vision, PRD, scope, roadmap, lab catalogue, lab contract, UI/UX and engineering rules. Treat those files as the source of truth.
+
+Read [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md) first. The docs define product direction, scope, requirements, feature status, roadmap, lab contracts and engineering rules. Treat them as the source of truth.
+
+## Before implementation
+
+- Identify the relevant requirement ID, priority and roadmap phase.
+- Read the existing implementation and tests before changing code.
+- State the user problem and acceptance criteria.
+- Keep the task focused. Do not add unrelated features or speculative infrastructure.
+- If the task changes product scope or direction, get explicit product-owner approval and update the docs.
 
 ## Principles
+
 - Keep changes focused and explain the engineering reason.
-- Keep formulas and simulation logic inside packages/simulation-core.
+- Keep formulas and simulation logic inside domain packages such as `packages/simulation-core`.
 - Reuse established libraries for UI primitives, graphs, charts and validation.
 - Do not present analytical estimates as measured benchmarks.
 - Document assumptions, limitations, units and provenance.
-- Update product/lab docs in the same PR as material behavior changes.
+- Update the feature inventory, roadmap, lab catalogue and relevant specs with material behavior changes.
 - Do not mark planned labs as implemented based on static UI.
+- Every visible control must perform its advertised action.
 
 ## Pull requests
-Include summary, rationale, validation commands and actual results, known limitations, and screenshots for material UI changes. Never state checks passed unless they were run.
+
+Include summary, requirement/phase, rationale, validation commands and actual results, known limitations, and screenshots for material UI changes. Never state checks passed unless they were run. Keep the agreed base branch unchanged; PRs target `main`.
 
 ## Local development
+
 Requirements: Node.js 24 and pnpm.
 
 ```bash
