@@ -64,6 +64,7 @@ export default function PlaygroundPage() {
   const [result, setResult] = useState<OptimizationResult | null>(null);
   const [resultValues, setResultValues] = useState<ExperimentValues | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [preset, setPreset] = useState("");
   const [saveName, setSaveName] = useState("");
   const [saved, setSaved] = useState<SavedConfiguration[]>([]);
@@ -218,11 +219,13 @@ export default function PlaygroundPage() {
     setResult(null);
     setResultValues(null);
     setError("");
+    setNotice("");
   }
 
   function updateValue(key: string, value: number) {
     setValues((current) => ({ ...current, [key]: value }));
     setError("");
+    setNotice("");
   }
 
   function runExperiment() {
@@ -231,6 +234,7 @@ export default function PlaygroundPage() {
       setResult(nextResult);
       setResultValues({ ...values });
       setError("");
+      setNotice("");
       const record: RunRecord = {
         id: `run-${Date.now()}-${history.length}`,
         experimentId,
@@ -257,6 +261,7 @@ export default function PlaygroundPage() {
     setResult(null);
     setResultValues(null);
     setError("");
+    setNotice("");
   }
 
   function applyPreset(name: string) {
@@ -267,6 +272,7 @@ export default function PlaygroundPage() {
     setResult(null);
     setResultValues(null);
     setError("");
+    setNotice("");
   }
 
   function exportConfiguration() {
@@ -276,6 +282,8 @@ export default function PlaygroundPage() {
       JSON.stringify(config, null, 2),
       "application/json",
     );
+    setError("");
+    setNotice("Configuration exported.");
   }
 
   function importConfiguration(file?: File) {
@@ -291,7 +299,8 @@ export default function PlaygroundPage() {
         setPreset("");
         setResult(null);
         setResultValues(null);
-        setError(
+        setError("");
+        setNotice(
           normalized.migrated
             ? "Imported a legacy configuration and upgraded it to schema v1."
             : "Configuration imported and validated.",
@@ -316,8 +325,10 @@ export default function PlaygroundPage() {
     url.searchParams.set("config", JSON.stringify(values));
     try {
       await navigator.clipboard.writeText(url.toString());
-      setError("Shareable configuration link copied.");
+      setError("");
+      setNotice("Shareable configuration link copied.");
     } catch {
+      setNotice("");
       setError("Clipboard access was blocked. Export the JSON configuration instead.");
     }
   }
@@ -325,6 +336,7 @@ export default function PlaygroundPage() {
   function saveConfiguration() {
     const name = saveName.trim();
     if (!name) {
+      setNotice("");
       setError("Give this configuration a name before saving.");
       return;
     }
@@ -336,6 +348,7 @@ export default function PlaygroundPage() {
     );
     setSaveName("");
     setError("");
+    setNotice("Configuration saved on this device.");
   }
 
   function exportRun(record: RunRecord, format: "json" | "csv") {
@@ -579,8 +592,13 @@ export default function PlaygroundPage() {
               <p>{experiment.objective}</p>
             </div>
             {error && (
-              <p className="experiment-message" role="status">
+              <p className="experiment-message" role="alert">
                 {error}
+              </p>
+            )}
+            {notice && (
+              <p className="experiment-success" role="status">
+                {notice}
               </p>
             )}
             {!result && (
