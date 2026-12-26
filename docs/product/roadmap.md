@@ -64,27 +64,27 @@ A new contributor can clone the repo, follow the docs, install from lockfile, ru
 **Goal:** deliver the complete beginner-to-intermediate learning path and a reusable lab experience.
 
 ### Learning platform
-- [ ] Learning home and topic catalogue with search, filters, difficulty and prerequisites.
-- [ ] Clear learning paths and prerequisite navigation.
-- [ ] Consistent lab workspace: objective, primer, interactive controls, result, explanation, formula, assumptions and challenge.
-- [ ] Reusable lab definition schema and registry.
+- [x] Learning home and topic catalogue with search, filters, difficulty and prerequisites.
+- [x] Clear learning paths and prerequisite navigation.
+- [x] Consistent lab workspace: objective, primer, interactive controls, result, explanation, formula, assumptions and challenge.
+- [x] Typed curriculum registry implemented; per-lab control schemas remain explicit and are not yet dynamically generated.
 - [ ] Playground selector dynamically loads available labs and their parameter schemas.
 - [ ] Presets, reset, validation and meaningful empty/loading/error states.
 - [ ] Responsive and accessible controls, charts and diagrams.
 - [ ] All links, buttons and controls perform their advertised actions.
 
 ### LLM fundamentals labs
-- [ ] Tokenization and token IDs.
-- [ ] Embeddings and vector dimensions.
-- [ ] Transformer block walkthrough.
-- [ ] Self-attention with Q, K and V.
-- [ ] Causal masking.
-- [ ] Positional encoding / RoPE concepts.
-- [ ] Logits and next-token probability distribution.
-- [ ] Sampling: greedy, temperature, top-k and top-p.
-- [ ] Prefill versus decode.
-- [ ] KV cache fundamentals and lifecycle.
-- [ ] Context length and memory implications.
+- [x] Tokenization and token IDs.
+- [x] Embeddings and vector dimensions.
+- [x] Transformer block walkthrough.
+- [x] Self-attention with Q, K and V.
+- [x] Causal masking.
+- [x] Positional encoding / RoPE concepts.
+- [x] Logits and next-token probability distribution.
+- [x] Sampling: greedy, temperature, top-k and top-p.
+- [x] Prefill versus decode.
+- [x] KV cache fundamentals and dense memory implications; lifecycle allocation/release remains in Phase 3.
+- [x] Context length and memory implications.
 - [ ] Precision formats and quantization basics.
 
 ### Phase exit criteria
