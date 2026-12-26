@@ -138,7 +138,11 @@ test("serving simulator starts idle and plays an interactive event trace", async
   await page.getByLabel("Playback speed").selectOption("4");
   await expect(page.getByText("SIMULATION PLAYING")).toBeVisible();
   await expect(page.getByText("NOW HAPPENING")).toBeVisible();
-  await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
+  // exact: the metrics placeholder says "when the trace completes", which a
+  // substring match accepts long before playback has finished.
+  await expect(page.getByText("TRACE COMPLETE", { exact: true })).toBeVisible({
+    timeout: 25000,
+  });
   await expect(page.locator(".serving-final-metrics")).toBeVisible();
   await expect(page.getByText("FINAL RESULT", { exact: true })).toBeVisible();
   await expect(
