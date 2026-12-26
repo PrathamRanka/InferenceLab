@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
-  Clock3,
   LockKeyhole,
 } from "lucide-react";
 

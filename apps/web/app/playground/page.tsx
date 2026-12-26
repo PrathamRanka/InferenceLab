@@ -363,6 +363,23 @@ export default function PlaygroundPage() {
 
   const comparedRuns = history.filter((record) => compareIds.includes(record.id));
 
+  if (!ready) {
+    return (
+      <main className="module-layout">
+        <section className="module-content playground-loading" aria-busy="true" aria-live="polite">
+          <span className="eyebrow">OPEN PLAYGROUND / WORKSPACE</span>
+          <div className="loading-title-line" />
+          <div className="loading-copy-line" />
+          <div className="loading-grid">
+            <div className="loading-card"><i /><i /><i /></div>
+            <div className="loading-card"><i /><i /><i /></div>
+          </div>
+          <span className="sr-only">Restoring saved experiments</span>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="module-layout">
       <header className="module-header">

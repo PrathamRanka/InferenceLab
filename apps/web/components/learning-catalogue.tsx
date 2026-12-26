@@ -73,7 +73,7 @@ export function LearningCatalogue() {
           {visibleLabs.length === 0 && (
             <div className="learn-empty" role="status">
               <Search size={20} />
-              <strong>No lessons found</strong>
+              <h3>No lessons found</h3>
               <p>Try another keyword or clear the learning-path filter.</p>
               <button type="button" className="reset-button" onClick={() => { setQuery(""); setPathFilter("all"); }}>Clear filters</button>
             </div>
