@@ -71,7 +71,7 @@ export function KernelExplorer() {
       </div>
       <div className="kernel-coalescing">
         <div className="kernel-coalescing-copy"><MemoryStick size={17}/><div><strong>Memory access pattern</strong><p>With a stride of {stride}, adjacent lanes access addresses {stride===1?"next to each other":`${stride} elements apart`}. The simplified transaction estimate below illustrates why contiguous access is usually more efficient.</p></div></div>
-        <div className="kernel-efficiency"><strong>{efficiency}%</strong><span>ESTIMATED TRANSACTION EFFICIENCY</span><div><i style={{width:`${efficiency}%`}}/></div></div>
+        <div className="kernel-efficiency"><strong>{efficiency}%</strong><span>ESTIMATED TRANSACTION EFFICIENCY · {transactions} TRANSACTIONS / WARP</span><div><i style={{width:`${efficiency}%`}}/></div></div>
       </div>
       <p className="kernel-footnote"><Info size={14}/> Simplified 32-lane warp model with 128-byte transaction assumptions. Real transaction behavior depends on architecture, cache lines, alignment and compiler-generated instructions.</p>
     </section>
