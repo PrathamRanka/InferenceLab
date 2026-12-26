@@ -134,23 +134,24 @@ test("serving simulator starts idle and plays an interactive event trace", async
   ).toBeVisible();
   await expect(page.getByText("0 / 0 EVENTS")).toBeVisible();
 
+  await page.getByLabel("Playback speed").selectOption("4");
   await page.getByRole("button", { name: "Run simulation" }).click();
   await expect(page.getByText("SIMULATION PLAYING")).toBeVisible();
-  await expect(page.getByText(/EVENT \d+ \/ \d+/)).toBeVisible();
   await expect(page.getByText("NOW HAPPENING")).toBeVisible();
-
-  await page.getByRole("button", { name: "Pause" }).click();
-  await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
-  await page.getByRole("button", { name: "Step one event" }).click();
-  await expect(page.getByText(/EVENT 2 \/ \d+/)).toBeVisible();
-
-  await page.getByLabel("Playback speed").selectOption("4");
-  await page.getByRole("button", { name: "Resume" }).click();
   await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
   await expect(page.locator(".serving-final-metrics")).toBeVisible();
   await expect(
     page.locator(".serving-final-metrics").getByText("THROUGHPUT", { exact: true }),
   ).toBeVisible();
+});
+
+test("serving simulator can pause and step through a single event", async ({ page }) => {
+  await page.goto("/serving/lab");
+  await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
+  await page.getByRole("button", { name: "Step one event" }).click();
+  await expect(page.getByText(/EVENT 2 \/ \d+/)).toBeVisible();
 });
 
 test("serving graph editor supports drag, connect and remove interactions", async ({
