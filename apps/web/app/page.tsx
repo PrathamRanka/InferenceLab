@@ -19,14 +19,14 @@ export default function HomePage() {
     <header className="site-header">
       <Link href="/" className="brand" aria-label="InferenceLab home"><span className="brand-mark"><span /></span><span>inference<span className="brand-light">lab</span></span></Link>
       <nav className="main-nav" aria-label="Main navigation"><Link href="/playground">Playground</Link><Link href="/simulator">Simulator</Link><Link href="#modules">Explore</Link><Link href="#method">How it works</Link></nav>
-      <div className="header-actions"><span className="availability"><span /> Free, in your browser</span><Link href="/simulator" className="button button-small button-light">Open playground <ArrowUpRight size={14} /></Link></div>
+      <div className="header-actions"><span className="availability"><span /> Free, in your browser</span><Link href="/playground" className="button button-small button-light">Open playground <ArrowUpRight size={14} /></Link></div>
     </header>
     <section className="hero page-wrap">
       <div className="hero-copy">
         <div className="eyebrow"><span className="eyebrow-line" /> AN INTERACTIVE INFERENCE PLAYGROUND</div>
         <h1>Understand what<br />happens <em>inside</em> an LLM.</h1>
         <p className="hero-description">Build inference systems. Experiment with GPUs. Find the bottleneck. Learn how modern AI actually runs, one experiment at a time.</p>
-        <div className="hero-actions"><Link href="/simulator" className="button button-primary">Start experimenting <ArrowRight size={16} /></Link><Link href="#modules" className="text-link">Explore the labs <ArrowDownRight size={16} /></Link></div>
+        <div className="hero-actions"><Link href="/playground" className="button button-primary">Start experimenting <ArrowRight size={16} /></Link><Link href="#modules" className="text-link">Explore the labs <ArrowDownRight size={16} /></Link></div>
         <div className="hero-footnote"><span className="tiny-check">✓</span> No account. No API key. No GPU required.</div>
       </div>
       <div className="hero-visual" aria-label="Preview of an inference request lifecycle">
