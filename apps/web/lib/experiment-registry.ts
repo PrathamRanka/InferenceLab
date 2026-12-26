@@ -1152,6 +1152,7 @@ export const experimentRegistry: ExperimentDefinition[] = [
           tokenThroughput: 20000,
           schedulerOverheadMs: 1,
           continuousEfficiency: 1.1,
+          continuousJoinIntervalMs: 5,
         },
       },
     ],
