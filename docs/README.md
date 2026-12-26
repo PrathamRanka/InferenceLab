@@ -1,6 +1,6 @@
 # InferenceLab documentation
 
-Read this first when resuming work. This directory is the durable product and engineering source of truth. The repository-wide rules for AI coding agents live in [../AGENTS.md](../AGENTS.md).
+Read this first when resuming work. This directory is the durable product and engineering source of truth. Repository-wide AI coding agent rules live in ../AGENTS.md.
 
 ## Product direction and scope
 
@@ -15,17 +15,20 @@ Read this first when resuming work. This directory is the durable product and en
 
 7. Full learning map: labs/catalog.md
 8. Standard lab contract: labs/lab-spec.md
-9. UI/UX rules: design/ui-ux.md
+9. Complete lab settings and open playground canvas: labs/lab-settings-and-playground.md
+10. UI/UX rules: design/ui-ux.md
 
-## Engineering
+## Engineering and delivery
 
-10. Architecture: engineering/architecture.md
-11. Numerical and simulation policy: engineering/simulation-fidelity.md
-12. Settings and configuration: engineering/configuration.md
-13. Quality and release gates: engineering/quality.md
-14. AI agent and contributor workflow: engineering/agent-workflow.md
-15. Architecture decision records: engineering/decisions.md
-16. Contribution workflow: ../CONTRIBUTING.md
+11. Architecture: engineering/architecture.md
+12. Numerical and simulation policy: engineering/simulation-fidelity.md
+13. Settings and configuration: engineering/configuration.md
+14. Quality and release gates: engineering/quality.md
+15. Readable code and frontend standards: engineering/code-and-frontend-standards.md
+16. AI agent and contributor workflow: engineering/agent-workflow.md
+17. Pull request playbook and suggested PR sequence: engineering/pull-request-playbook.md
+18. Architecture decision records: engineering/decisions.md
+19. Contribution workflow: ../CONTRIBUTING.md
 
 ## Status vocabulary
 
