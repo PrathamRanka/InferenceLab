@@ -5,7 +5,7 @@ test("learner can search the curriculum and open a tokenization lesson", async (
   await page.goto("/learn");
   await expect(page.getByRole("heading", { name: /Understand the model before the serving stack/ })).toBeVisible();
   await page.getByLabel("Search lessons").fill("tokenization");
-  await expect(page.getByRole("link", { name: /Tokens and tokenization/ })).toBeVisible();
+  await expect(page.locator('a[href="/learn/tokenization"]')).toBeVisible();
   await page.getByRole("link", { name: /Tokens and tokenization/ }).click();
   await expect(page.getByRole("heading", { name: "Tokens and tokenization" })).toBeVisible();
   await page.getByLabel("Prompt").fill("A new prompt, 42!");
