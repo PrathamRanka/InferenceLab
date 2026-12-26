@@ -894,7 +894,6 @@ Canvas:
 
 - Benchmark protocol, run metadata and result distribution. A benchmark is measured only if actually run on hardware.
 
-
 ### KRN-09 — Activation quantization
 
 Core:

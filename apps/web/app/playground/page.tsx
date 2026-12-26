@@ -98,7 +98,9 @@ export default function PlaygroundPage() {
     try {
       const storedSaved = localStorage.getItem("inferencelab:saved-experiments:v1");
       const storedHistory = localStorage.getItem("inferencelab:run-history:v1");
-      const storedCompleted = localStorage.getItem("inferencelab:completed-experiments:v1");
+      const storedCompleted = localStorage.getItem(
+        "inferencelab:completed-experiments:v1",
+      );
 
       if (storedSaved) {
         const parsedSaved = JSON.parse(storedSaved) as unknown;
@@ -112,11 +114,13 @@ export default function PlaygroundPage() {
                 experimentId: candidate.experimentId,
                 values: candidate.values,
               });
-              return [{
-                name: candidate.name,
-                experimentId: normalized.experimentId,
-                values: normalized.values,
-              }];
+              return [
+                {
+                  name: candidate.name,
+                  experimentId: normalized.experimentId,
+                  values: normalized.values,
+                },
+              ];
             } catch {
               return [];
             }
@@ -128,23 +132,33 @@ export default function PlaygroundPage() {
       if (storedHistory) {
         const parsedHistory = JSON.parse(storedHistory) as unknown;
         if (Array.isArray(parsedHistory)) {
-          setHistory(parsedHistory.filter((item): item is RunRecord =>
-            Boolean(item && typeof item === "object" &&
-              typeof (item as RunRecord).id === "string" &&
-              typeof (item as RunRecord).experimentId === "string" &&
-              experimentRegistry.some((definition) => definition.id === (item as RunRecord).experimentId) &&
-              Array.isArray((item as RunRecord).result?.metrics))
-          ));
+          setHistory(
+            parsedHistory.filter((item): item is RunRecord =>
+              Boolean(
+                item &&
+                typeof item === "object" &&
+                typeof (item as RunRecord).id === "string" &&
+                typeof (item as RunRecord).experimentId === "string" &&
+                experimentRegistry.some(
+                  (definition) => definition.id === (item as RunRecord).experimentId,
+                ) &&
+                Array.isArray((item as RunRecord).result?.metrics),
+              ),
+            ),
+          );
         }
       }
 
       if (storedCompleted) {
         const parsedCompleted = JSON.parse(storedCompleted) as unknown;
         if (Array.isArray(parsedCompleted)) {
-          setCompletedIds(parsedCompleted.filter((id): id is string =>
-            typeof id === "string" &&
-            experimentRegistry.some((definition) => definition.id === id)
-          ));
+          setCompletedIds(
+            parsedCompleted.filter(
+              (id): id is string =>
+                typeof id === "string" &&
+                experimentRegistry.some((definition) => definition.id === id),
+            ),
+          );
         }
       }
 
@@ -160,7 +174,9 @@ export default function PlaygroundPage() {
         setExperimentId(normalized.experimentId);
         setValues(normalized.values);
         if (normalized.migrated) {
-          setError("Loaded a legacy share link and upgraded its settings to the current schema.");
+          setError(
+            "Loaded a legacy share link and upgraded its settings to the current schema.",
+          );
         }
       }
     } catch (caught) {
@@ -374,7 +390,10 @@ export default function PlaygroundPage() {
           runs locally in your browser.
         </p>
 
-        <section className="learning-progress" aria-labelledby="learning-progress-title">
+        <section
+          className="learning-progress"
+          aria-labelledby="learning-progress-title"
+        >
           <div>
             <span className="section-kicker">YOUR BROWSER-LOCAL PROGRESS</span>
             <h2 id="learning-progress-title">Experiment challenges</h2>

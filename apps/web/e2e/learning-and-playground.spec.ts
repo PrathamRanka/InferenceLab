@@ -31,7 +31,6 @@ test("learner can run a schema-driven quantization experiment", async ({ page })
   await expect(page.getByText("Estimated storage reduction")).toBeVisible();
 });
 
-
 test("remaining Phase 4 experiments expose analytical results", async ({ page }) => {
   await page.goto("/playground");
   const selector = page.getByLabel("Choose experiment");
@@ -46,11 +45,15 @@ test("remaining Phase 4 experiments expose analytical results", async ({ page })
     await selector.selectOption(experimentId);
     await page.getByRole("button", { name: /Run experiment/ }).click();
     await expect(page.getByText(expectedMetric)).toBeVisible();
-    await expect(page.getByRole("img", { name: new RegExp(expectedMetric) })).toBeVisible();
+    await expect(
+      page.getByRole("img", { name: new RegExp(expectedMetric) }),
+    ).toBeVisible();
   }
 });
 
-test("challenge progress persists locally and exposes guided hints", async ({ page }) => {
+test("challenge progress persists locally and exposes guided hints", async ({
+  page,
+}) => {
   await page.goto("/playground");
   await expect(page.getByText("0 of 13 challenges completed")).toBeVisible();
   await page.getByText("Reveal a hint").click();
@@ -91,9 +94,7 @@ test("legacy configs migrate and future config versions are rejected clearly", a
       }),
     ),
   });
-  await expect(
-    page.getByText(/created by a newer InferenceLab version/),
-  ).toBeVisible();
+  await expect(page.getByText(/created by a newer InferenceLab version/)).toBeVisible();
 });
 
 test("learning catalogue fits a narrow mobile viewport", async ({ page }) => {

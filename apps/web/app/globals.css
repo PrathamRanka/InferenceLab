@@ -2897,7 +2897,6 @@ a:focus-visible {
   color: #939a9d;
 }
 
-
 .learning-progress {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(140px, 220px);
