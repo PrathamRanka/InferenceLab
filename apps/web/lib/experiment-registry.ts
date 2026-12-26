@@ -226,7 +226,17 @@ export function getExperiment(id: string): ExperimentDefinition {
 }
 
 export function calculateExperiment(id: string, values: ExperimentValues): OptimizationResult {
-  getExperiment(id);
+  const definition = getExperiment(id);
+  for (const control of definition.controls) {
+    const value = values[control.key];
+    if (!Number.isFinite(value)) throw new RangeError(`${control.label} must be a finite number.`);
+    if (control.type === "range" && (value < (control.min ?? Number.NEGATIVE_INFINITY) || value > (control.max ?? Number.POSITIVE_INFINITY))) {
+      throw new RangeError(`${control.label} is outside the supported range.`);
+    }
+    if (control.type === "select" && !control.options?.some((option) => option.value === value)) {
+      throw new RangeError(`${control.label} is not a supported option.`);
+    }
+  }
   if (id === "weights") {
     const bytes = estimateModelMemory(positive(values, "parametersB") * 1e9, positive(values, "weightBits"));
     return {
