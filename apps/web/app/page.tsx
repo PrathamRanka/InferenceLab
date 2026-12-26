@@ -72,34 +72,7 @@ const stages = [
 export default function HomePage() {
   return (
     <main>
-      <header className="site-header">
-        <Link href="/" className="brand" aria-label="InferenceLab home">
-          <span className="brand-mark">
-            <span />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          <Link href="/learn">Learn</Link>
-          <Link href="/gpu/architecture">GPU</Link>
-          <Link href="/serving/lab">Serving lab</Link>
-          <Link href="/community-labs">Community labs</Link>
-          <Link href="/playground">Playground</Link>
-          <Link href="/simulator">Simulator</Link>
-          <Link href="#modules">Explore</Link>
-          <Link href="#method">How it works</Link>
-        </nav>
-        <div className="header-actions">
-          <span className="availability">
-            <span /> Free, in your browser
-          </span>
-          <Link href="/playground" className="button button-small button-light">
-            Open playground <ArrowUpRight size={14} />
-          </Link>
-        </div>
-      </header>
+
       <section className="hero page-wrap">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -139,7 +112,7 @@ export default function HomePage() {
             </div>
             <span>REQUEST TRACE / 0001</span>
             <span className="trace-live">
-              <i /> SIMULATED
+              <i /> ILLUSTRATIVE MODEL
             </span>
           </div>
           <div className="trace-heading">
@@ -360,28 +333,7 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-      <footer className="site-footer page-wrap">
-        <Link href="/" className="brand">
-          <span className="brand-mark">
-            <span />
-          </span>
-          <span>
-            inference<span className="brand-light">lab</span>
-          </span>
-        </Link>
-        <span>Built for people who want to understand the machine.</span>
-        <div>
-          <Link href="/simulator">Simulator</Link>
-          <Link href="#modules">Explore</Link>
-          <a
-            href="https://github.com/PrathamRanka/InferenceLab"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <ArrowUpRight size={12} />
-          </a>
-        </div>
-      </footer>
+
     </main>
   );
 }
