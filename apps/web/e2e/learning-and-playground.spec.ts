@@ -134,8 +134,8 @@ test("serving simulator starts idle and plays an interactive event trace", async
   ).toBeVisible();
   await expect(page.getByText("0 / 0 EVENTS")).toBeVisible();
 
-  await page.getByLabel("Playback speed").selectOption("4");
   await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.getByLabel("Playback speed").selectOption("4");
   await expect(page.getByText("SIMULATION PLAYING")).toBeVisible();
   await expect(page.getByText("NOW HAPPENING")).toBeVisible();
   await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
@@ -150,10 +150,15 @@ test("serving simulator can pause and step through a single event", async ({
 }) => {
   await page.goto("/serving/lab");
   await page.getByRole("button", { name: "Run simulation" }).click();
+  await page.getByLabel("Playback speed").selectOption("0.5");
   await page.getByRole("button", { name: "Pause" }).click();
   await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
+  const before = await page.locator(".serving-clock-row").innerText();
+  const beforeIndex = Number(before.match(/EVENT (\d+) \/ /)?.[1] ?? 0);
   await page.getByRole("button", { name: "Step one event" }).click();
-  await expect(page.getByText(/EVENT 2 \/ \d+/)).toBeVisible();
+  await expect(page.locator(".serving-clock-row")).toContainText(
+    `EVENT ${beforeIndex + 1} /`,
+  );
 });
 
 test("serving graph editor supports drag, connect and remove interactions", async ({
