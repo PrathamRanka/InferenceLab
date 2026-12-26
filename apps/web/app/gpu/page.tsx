@@ -25,18 +25,21 @@ export default function GpuPage() {
           title: "Precision formats",
           description:
             "Compare storage requirements across FP32, FP16, BF16, INT8 and INT4.",
-          status: "planned",
+          status: "available",
+          href: "/gpu/memory",
         },
         {
           title: "Memory bandwidth",
-          description: "Understand how data movement limits decode throughput.",
-          status: "planned",
+          description: "Explore coalescing and understand how data movement limits decode throughput.",
+          status: "available",
+          href: "/gpu/architecture",
         },
         {
           title: "Roofline model",
           description:
-            "Explore arithmetic intensity and theoretical hardware ceilings.",
-          status: "planned",
+            "Explore arithmetic intensity and theoretical hardware ceilings in the architecture lab.",
+          status: "available",
+          href: "/gpu/architecture",
         },
       ]}
     />
