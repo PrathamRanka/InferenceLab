@@ -22,28 +22,83 @@ export default async function LlmLabPage({
     <main className="module-layout lesson-page">
       <section className="module-content">
         <nav className="page-breadcrumbs" aria-label="Breadcrumb">
-          <Link href="/learn"><ArrowLeft size={13} /> Learning path</Link><span aria-hidden="true">/</span><span>{lab.id}</span>
+          <Link href="/learn">
+            <ArrowLeft size={13} /> Learning path
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span>{lab.id}</span>
         </nav>
         <header className="lesson-hero">
-          <div className="eyebrow"><span className="eyebrow-line" />{lab.id} / LLM FUNDAMENTALS / {lab.fidelity.toUpperCase()}</div>
-          <div className="lesson-title-row"><span className="lesson-number">{String(currentIndex + 1).padStart(2, "0")}</span><h1>{lab.title}</h1></div>
+          <div className="eyebrow">
+            <span className="eyebrow-line" />
+            {lab.id} / LLM FUNDAMENTALS / {lab.fidelity.toUpperCase()}
+          </div>
+          <div className="lesson-title-row">
+            <span className="lesson-number">
+              {String(currentIndex + 1).padStart(2, "0")}
+            </span>
+            <h1>{lab.title}</h1>
+          </div>
           <p className="module-lead">{lab.summary}</p>
-          <div className="lesson-meta"><span><Clock3 size={14} /> {lab.duration}</span><span><BookOpen size={14} /> {lab.concepts.length} key concepts</span><span>{lab.fidelity} model</span></div>
+          <div className="lesson-meta">
+            <span>
+              <Clock3 size={14} /> {lab.duration}
+            </span>
+            <span>
+              <BookOpen size={14} /> {lab.concepts.length} key concepts
+            </span>
+            <span>{lab.fidelity} model</span>
+          </div>
         </header>
-        <section className="lab-objective" aria-labelledby="lesson-objective-title"><span>LEARNING OBJECTIVE</span><p id="lesson-objective-title">{lab.objective}</p></section>
+        <section className="lab-objective" aria-labelledby="lesson-objective-title">
+          <span>LEARNING OBJECTIVE</span>
+          <p id="lesson-objective-title">{lab.objective}</p>
+        </section>
         <div className="llm-lab-layout">
-          <section className="llm-experiment" aria-label="Interactive lesson experiment"><LlmLabClient slug={lab.slug} /></section>
+          <section
+            className="llm-experiment"
+            aria-label="Interactive lesson experiment"
+          >
+            <LlmLabClient slug={lab.slug} />
+          </section>
           <aside className="llm-explanation">
-            <div className="control-heading"><span>THE IDEA</span><span>{lab.duration}</span></div>
-            {lab.explanation.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            <div className="llm-concepts"><span>KEY CONCEPTS</span><div>{lab.concepts.map((concept) => <span key={concept}>{concept}</span>)}</div></div>
+            <div className="control-heading">
+              <span>THE IDEA</span>
+              <span>{lab.duration}</span>
+            </div>
+            {lab.explanation.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+            <div className="llm-concepts">
+              <span>KEY CONCEPTS</span>
+              <div>
+                {lab.concepts.map((concept) => (
+                  <span key={concept}>{concept}</span>
+                ))}
+              </div>
+            </div>
           </aside>
         </div>
-        <div className="lab-challenge"><span>TRY THIS</span><p>{lab.challenge}</p></div>
+        <div className="lab-challenge">
+          <span>TRY THIS</span>
+          <p>{lab.challenge}</p>
+        </div>
         {next ? (
-          <Link className="next-lesson" href={`/learn/${next.slug}`}><span><small>NEXT LESSON · {next.id}</small><strong>{next.title}</strong></span><ArrowRight size={18} /></Link>
+          <Link className="next-lesson" href={`/learn/${next.slug}`}>
+            <span>
+              <small>NEXT LESSON · {next.id}</small>
+              <strong>{next.title}</strong>
+            </span>
+            <ArrowRight size={18} />
+          </Link>
         ) : (
-          <Link className="next-lesson" href="/learn"><span><small>PATH COMPLETE</small><strong>Back to the learning path</strong></span><ArrowRight size={18} /></Link>
+          <Link className="next-lesson" href="/learn">
+            <span>
+              <small>PATH COMPLETE</small>
+              <strong>Back to the learning path</strong>
+            </span>
+            <ArrowRight size={18} />
+          </Link>
         )}
       </section>
     </main>

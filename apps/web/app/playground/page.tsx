@@ -366,13 +366,25 @@ export default function PlaygroundPage() {
   if (!ready) {
     return (
       <main className="module-layout">
-        <section className="module-content playground-loading" aria-busy="true" aria-live="polite">
+        <section
+          className="module-content playground-loading"
+          aria-busy="true"
+          aria-live="polite"
+        >
           <span className="eyebrow">OPEN PLAYGROUND / WORKSPACE</span>
           <div className="loading-title-line" />
           <div className="loading-copy-line" />
           <div className="loading-grid">
-            <div className="loading-card"><i /><i /><i /></div>
-            <div className="loading-card"><i /><i /><i /></div>
+            <div className="loading-card">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="loading-card">
+              <i />
+              <i />
+              <i />
+            </div>
           </div>
           <span className="sr-only">Restoring saved experiments</span>
         </section>
@@ -696,7 +708,10 @@ export default function PlaygroundPage() {
             <div className="saved-empty-state">
               <Save size={18} />
               <strong>No saved configurations yet</strong>
-              <p>Name your current inputs and save them here to reuse later on this device.</p>
+              <p>
+                Name your current inputs and save them here to reuse later on this
+                device.
+              </p>
             </div>
           )}
           {saved.length > 0 && (
