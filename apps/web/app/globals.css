@@ -231,3 +231,29 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Open experiment playground */
+.playground-toolbar { display: grid; grid-template-columns: 1fr minmax(220px, 320px) auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 7px; background: #101315; }
+.playground-toolbar > label { color: #a7b2aa; font-family: var(--font-mono); font-size: 9px; letter-spacing: .07em; }
+.reset-button { min-height: 33px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 5px; color: #b9c4bb; background: #15191c; font-size: 10px; cursor: pointer; }
+.reset-button:hover { background: var(--surface-hover); }
+.playground-workspace { display: grid; grid-template-columns: .9fr 1.1fr; gap: 14px; margin-top: 14px; }
+.playground-panel { min-width: 0; padding: 18px; border: 1px solid var(--border); border-radius: 7px; background: #0e1012; }
+.playground-panel .control-heading { margin-bottom: 20px; }
+.playground-output { display: flex; flex-direction: column; }
+.playground-result { display: flex; flex-direction: column; gap: 9px; padding: 21px 0; border-bottom: 1px solid var(--border); }
+.playground-result > span, .playground-formula > span { color: #8c9990; font-family: var(--font-mono); font-size: 8px; letter-spacing: .08em; }
+.playground-result strong { font-size: clamp(28px, 4vw, 40px); font-weight: 500; letter-spacing: -.06em; }
+.playground-result small { color: var(--muted); font-size: 10px; }
+.playground-explain { padding: 18px 0; border-bottom: 1px solid var(--border); }
+.playground-explain h2 { margin: 0 0 8px; font-size: 12px; font-weight: 560; }
+.playground-explain p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
+.playground-formula { padding-top: 17px; }
+.playground-formula code { display: block; margin-top: 9px; color: #bdc9bf; font-family: var(--font-mono); font-size: 9px; line-height: 1.8; overflow-wrap: anywhere; }
+.playground-footnote { display: flex; align-items: center; gap: 8px; margin-top: 17px; color: #8d9a90; font-size: 9px; line-height: 1.7; }
+@media (max-width: 700px) {
+  .playground-toolbar { grid-template-columns: 1fr; gap: 10px; }
+  .playground-workspace { grid-template-columns: 1fr; }
+  .playground-panel { padding: 15px; }
+}
