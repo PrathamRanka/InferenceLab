@@ -39,7 +39,7 @@ describe("inference optimization teaching models", () => {
 
   it("includes KV transfer cost in disaggregated serving estimate", () => {
     const result = calculateOptimizationExperiment("disaggregation", { promptTokens: 4096, outputTokens: 256, prefillWorkers: 2, decodeWorkers: 4, prefillRate: 32, decodeRate: 2, kvTransferMb: 2048, bandwidthGbps: 16, transferLatencyMs: 2 });
-    expect(result.metrics[2].value).toBeCloseTo(3.024);
+    expect(result.metrics[2].value).toBeCloseTo(1026);
     expect(result.metrics[3].value).toBeGreaterThan(result.metrics[0].value + result.metrics[1].value);
   });
 
