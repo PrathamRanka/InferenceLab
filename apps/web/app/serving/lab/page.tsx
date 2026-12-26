@@ -89,16 +89,22 @@ export default function ServingLabPage() {
 
   useEffect(() => {
     if (runState !== "running" || !result) return;
-    const timer = window.setTimeout(
-      () => {
-        if (cursor + 1 >= result.events.length) {
-          setRunState("complete");
-        } else {
-          setCursor(cursor + 1);
-        }
-      },
-      Math.max(18, 105 / speed),
-    );
+
+    // Complete on the same transition that reveals the final trace event.
+    // A separate timer tick left the UI in a completed-but-not-finalized state.
+    if (cursor >= result.events.length - 1) {
+      setRunState("complete");
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      const nextCursor = cursor + 1;
+      setCursor(nextCursor);
+      if (nextCursor >= result.events.length - 1) {
+        setRunState("complete");
+      }
+    }, Math.max(18, 105 / speed));
+
     return () => window.clearTimeout(timer);
   }, [runState, result, speed, cursor]);
 
