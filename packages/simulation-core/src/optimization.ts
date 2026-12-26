@@ -8,6 +8,7 @@ export type OptimizationLabId =
   | "moe-routing"
   | "activation-quantization"
   | "parallelism"
+  | "pipeline-parallelism"
   | "batching-comparison"
   | "cost-tradeoff";
 
@@ -311,6 +312,43 @@ export function calculateOptimizationExperiment(
         "This idealized tensor-parallel model divides compute evenly across the selected degree and adds one collective per layer. It excludes imbalance, overlap, topology, contention, memory capacity, kernel efficiency and pipeline parallelism. More GPUs can be slower when communication dominates.",
       formula:
         "parallel time = compute work ÷ (per-GPU throughput × TP degree) + layers × (collective latency + communication bytes ÷ link bandwidth)",
+      fidelity: "Analytical estimate",
+    };
+  }
+
+
+  if (lab === "pipeline-parallelism") {
+    const workTflops = positive(values, "workTflops");
+    const microbatches = positive(values, "microbatches");
+    const pipelineStages = positive(values, "pipelineStages");
+    const gpuCount = positive(values, "gpuCount");
+    const computeTflopsPerGpu = positive(values, "computeTflopsPerGpu");
+    const communicationMbPerBoundary = positive(values, "communicationMbPerBoundary");
+    const interconnectGbps = positive(values, "interconnectGbps");
+    const linkLatencyMs = positive(values, "linkLatencyMs");
+    if (pipelineStages > gpuCount) {
+      throw new RangeError("Pipeline stages cannot exceed available GPUs.");
+    }
+    const baselineMs = (workTflops * microbatches / computeTflopsPerGpu) * 1000;
+    const stageComputeMs = (workTflops / pipelineStages / computeTflopsPerGpu) * 1000;
+    const pipelineComputeMs = stageComputeMs * (microbatches + pipelineStages - 1);
+    const transferMs = (communicationMbPerBoundary / (interconnectGbps * 125)) * 1000;
+    const communicationMs =
+      (pipelineStages - 1) * microbatches * (linkLatencyMs + transferMs);
+    const totalMs = pipelineComputeMs + communicationMs;
+    return {
+      metrics: [
+        { label: "Single-GPU batch baseline", value: baselineMs, unit: "ms" },
+        { label: "Pipeline stage compute", value: stageComputeMs, unit: "ms" },
+        { label: "Pipeline fill/drain compute", value: pipelineComputeMs, unit: "ms" },
+        { label: "Inter-stage communication", value: communicationMs, unit: "ms" },
+        { label: "Pipeline batch estimate", value: totalMs, unit: "ms" },
+        { label: "Estimated pipeline speedup", value: baselineMs / totalMs, unit: "×" },
+      ],
+      explanation:
+        "This simplified GPipe-style estimate assumes equal stage work, one microbatch at a time per stage and no communication/computation overlap. It exposes fill/drain bubbles and inter-stage transfer cost. It excludes activation memory, 1F1B scheduling, stage imbalance, recomputation, topology and real pipeline runtimes.",
+      formula:
+        "pipeline compute time = stage time × (microbatches + stages − 1); total time = pipeline compute + (stages − 1) × microbatches × link transfer time",
       fidelity: "Analytical estimate",
     };
   }
