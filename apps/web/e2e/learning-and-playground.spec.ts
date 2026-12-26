@@ -44,7 +44,7 @@ test("remaining Phase 4 experiments expose analytical results", async ({ page })
   for (const [experimentId, expectedMetric] of cases) {
     await selector.selectOption(experimentId);
     await page.getByRole("button", { name: /Run experiment/ }).click();
-    await expect(page.getByText(expectedMetric)).toBeVisible();
+    await expect(page.locator(".experiment-metrics").getByText(expectedMetric)).toBeVisible();
     await expect(
       page.getByRole("img", { name: new RegExp(expectedMetric) }),
     ).toBeVisible();
