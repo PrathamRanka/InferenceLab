@@ -11,6 +11,8 @@ export interface LlmLab {
   concepts: string[];
   explanation: string[];
   challenge: string;
+  challengeHint: string;
+  expectedObservation: string;
   next: string;
 }
 
@@ -34,6 +36,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Try a compound word, punctuation and a number. Compare the token count with the number of words.",
+    challengeHint: "Try the same word with and without punctuation or a leading space.",
+    expectedObservation: "The illustrative splitter can create extra pieces for punctuation and whitespace, so piece count does not equal word count.",
     next: "embeddings",
   },
   {
@@ -56,6 +60,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Change the token and vector dimension. Notice that the representation length changes, not the token's text.",
+    challengeHint: "Keep the token fixed and change the vector dimension first.",
+    expectedObservation: "Changing dimension changes vector length; changing token changes the generated toy values.",
     next: "transformer",
   },
   {
@@ -77,6 +83,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Follow the residual paths. Ask what information can flow around each sub-layer.",
+    challengeHint: "Trace the skip path around attention and then around the MLP.",
+    expectedObservation: "Each residual addition gives information a path around its sub-layer instead of forcing all information through it.",
     next: "self-attention",
   },
   {
@@ -98,6 +106,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Change the number of token positions and compare how each query distributes its attention across keys.",
+    challengeHint: "Select one query row and compare its weights before and after increasing sequence length.",
+    expectedObservation: "Each query distributes its probability across the visible keys, and the row sums to one.",
     next: "causal-masking",
   },
   {
@@ -119,6 +129,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Turn the mask off and inspect the first query row. It can now attend to every position in this toy example.",
+    challengeHint: "Compare the first query row with causal masking enabled and disabled.",
+    expectedObservation: "With the causal mask enabled, future positions receive zero probability; disabling it makes those positions visible.",
     next: "positional-encoding",
   },
   {
@@ -141,6 +153,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Keep the vector fixed and change the position. Each pair rotates by a frequency determined by its pair index.",
+    challengeHint: "Move the token position while leaving the vector values unchanged.",
+    expectedObservation: "The vector pair values rotate with position, and different pairs use different frequencies.",
     next: "logits",
   },
   {
@@ -162,6 +176,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Compare the largest logit with its probability. Then continue to sampling to see how decoding changes the candidate set.",
+    challengeHint: "Compare the raw logit with the normalized probability for the same candidate.",
+    expectedObservation: "The highest logit has the highest probability, but probability is normalized across all vocabulary candidates.",
     next: "sampling",
   },
   {
@@ -184,6 +200,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Compare a low and high temperature, then reduce top-k and top-p. Observe how many candidates remain.",
+    challengeHint: "Change one decoding setting at a time so you can attribute the candidate changes.",
+    expectedObservation: "Temperature changes distribution sharpness; top-k and top-p filter which candidates remain eligible.",
     next: "prefill-decode",
   },
   {
@@ -205,6 +223,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Increase prompt length while keeping output length fixed, then reverse the experiment. Compare which stage dominates.",
+    challengeHint: "Double prompt tokens, then restore them and double output tokens.",
+    expectedObservation: "Prefill latency follows prompt length and prefill rate; decode latency follows output length and decode rate.",
     next: "kv-cache",
   },
   {
@@ -226,6 +246,8 @@ export const llmLabs: LlmLab[] = [
     ],
     challenge:
       "Double active sequences, then double context length. Each change doubles the dense cache estimate.",
+    challengeHint: "Change only active sequences first, then reset and change only context length.",
+    expectedObservation: "Dense KV memory scales linearly with both active sequence count and context length.",
     next: "",
   },
 ];
