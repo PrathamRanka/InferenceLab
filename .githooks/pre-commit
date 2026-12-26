@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
 
+# Format staged files, then reject commits with unused or disorganized imports.
 node scripts/format-staged.mjs
-pnpm format:check
+pnpm imports:check
