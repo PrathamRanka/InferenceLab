@@ -1,13 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Clock3, Search } from "lucide-react";
 import { learningPaths, llmLabs } from "@/lib/llm-labs";
 
 export function LearningCatalogue() {
   const [query, setQuery] = useState("");
   const [pathFilter, setPathFilter] = useState("all");
+  const [completedSlugs, setCompletedSlugs] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("inferencelab:completed-lessons:v1");
+      const parsed: unknown = stored ? JSON.parse(stored) : [];
+      if (Array.isArray(parsed)) {
+        setCompletedSlugs(
+          parsed.filter(
+            (slug): slug is string =>
+              typeof slug === "string" && llmLabs.some((lab) => lab.slug === slug),
+          ),
+        );
+      }
+    } catch {
+      setCompletedSlugs([]);
+    }
+  }, []);
   const visibleLabs = useMemo(
     () =>
       llmLabs.filter((lab) => {
@@ -22,6 +40,20 @@ export function LearningCatalogue() {
 
   return (
     <>
+      <section className="learning-progress" aria-labelledby="lesson-progress-title">
+        <div>
+          <span className="section-kicker">YOUR LEARNING PROGRESS</span>
+          <h2 id="lesson-progress-title">LLM foundations</h2>
+          <p>
+            {completedSlugs.length} of {llmLabs.length} lessons completed on this device.
+          </p>
+        </div>
+        <progress
+          aria-label="LLM lesson completion"
+          value={completedSlugs.length}
+          max={llmLabs.length}
+        />
+      </section>
       <div className="learning-path-grid">
         {learningPaths.map((path, index) => (
           <Link
@@ -80,6 +112,7 @@ export function LearningCatalogue() {
             <div className="learn-card-copy">
               <span>
                 {lab.id} · {lab.fidelity.toUpperCase()}
+                {completedSlugs.includes(lab.slug) ? " · COMPLETED" : ""}
               </span>
               <h3>{lab.title}</h3>
               <p>{lab.summary}</p>
