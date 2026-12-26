@@ -19,3 +19,6 @@ export {
   tokenizeIllustratively,
 } from "./llm-fundamentals";
 export type { AttentionResult, PrefillDecodeEstimate, SamplingInput, TokenPiece, TokenProbability } from "./llm-fundamentals";
+
+export { calculateOptimizationExperiment } from "./optimization";
+export type { ExperimentMetric, ExperimentValues, OptimizationLabId, OptimizationResult } from "./optimization";
