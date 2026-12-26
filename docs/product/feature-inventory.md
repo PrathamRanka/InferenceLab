@@ -74,40 +74,40 @@ Fidelity labels:
 |---|---|---:|---:|---|
 | Model weight memory estimator | Partial | P0 | 0/2 | Analytical |
 | KV cache memory estimator | Partial | P0 | 0/2 | Analytical |
-| GPU architecture explorer | Planned | P1 | 2 | Conceptual |
-| GPU memory hierarchy | Planned | P1 | 2 | Conceptual |
-| Memory capacity budgeting | Planned | P1 | 2 | Analytical |
-| Bandwidth and arithmetic intensity | Planned | P1 | 2 | Analytical |
-| FLOPs and compute throughput | Planned | P1 | 2 | Analytical |
-| Roofline model | Planned | P1 | 2 | Analytical |
-| Occupancy and resource constraints | Planned | P2 | 2 | Conceptual/analytical |
-| Tensor layouts and coalescing | Planned | P2 | 2 | Conceptual |
-| Matrix multiplication and tiled GEMM | Planned | P1 | 2 | Conceptual |
-| Attention memory traffic | Planned | P1 | 2 | Analytical |
-| FlashAttention IO-aware tiling | Planned | P2 | 2/4 | Conceptual |
+| GPU architecture explorer | Implemented | P1 | 2 | Conceptual |
+| GPU memory hierarchy | Implemented | P1 | 2 | Conceptual |
+| Memory capacity budgeting | Partial | P1 | 2 | Analytical |
+| Bandwidth and arithmetic intensity | Implemented | P1 | 2 | Analytical |
+| FLOPs and compute throughput | Implemented | P1 | 2 | Analytical |
+| Roofline model | Implemented | P1 | 2 | Analytical |
+| Occupancy and resource constraints | Implemented | P2 | 2 | Conceptual/analytical |
+| Tensor layouts and coalescing | Partial | P2 | 2 | Conceptual |
+| Matrix multiplication and tiled GEMM | Implemented | P1 | 2 | Conceptual |
+| Attention memory traffic | Partial | P1 | 2 | Analytical |
+| FlashAttention IO-aware tiling | Partial | P2 | 2/4 | Conceptual |
 | Kernel launch overhead | Planned | P2 | 2 | Analytical |
-| Kernel fusion | Planned | P2 | 2/4 | Analytical |
-| Shared-memory tiling | Planned | P2 | 2 | Conceptual |
-| Quantization formats and error | Planned | P1 | 2/4 | Analytical |
+| Kernel fusion | Partial | P2 | 2/4 | Analytical |
+| Shared-memory tiling | Partial | P2 | 2 | Conceptual |
+| Quantization formats and error | Partial | P1 | 2/4 | Analytical |
 
 ## Inference serving and runtime
 
 | Feature / lab | Status | Priority | Phase | Fidelity target |
 |---|---|---:|---:|---|
-| Request lifecycle | Partial | P1 | 3 | Simulated |
+| Request lifecycle | Implemented | P1 | 3 | Simulated |
 | Static batching | Partial | P1 | 3 | Simulated |
 | Continuous batching | Partial | P1 | 3 | Simulated |
-| Queueing and service rates | Partial | P1 | 3 | Simulated |
+| Queueing and service rates | Implemented | P1 | 3 | Simulated |
 | TTFT, TPOT, ITL and E2E latency | Partial | P1 | 3 | Simulated |
-| Throughput and tail latency | Partial | P1 | 3 | Simulated |
-| KV allocation and fragmentation | Planned | P1 | 3 | Simulated |
-| Paged KV cache | Planned | P1 | 3 | Conceptual/simulated |
-| Admission control and overload | Planned | P1 | 3 | Simulated |
+| Throughput and tail latency | Implemented | P1 | 3 | Simulated |
+| KV allocation and fragmentation | Partial | P1 | 3 | Simulated |
+| Paged KV cache | Partial | P1 | 3 | Conceptual/simulated |
+| Admission control and overload | Implemented | P1 | 3 | Simulated |
 | Preemption and resumption | Planned | P2 | 3 | Simulated |
 | Fair scheduling and tenant isolation | Planned | P2 | 3 | Simulated |
-| Tensor and pipeline parallelism | Planned | P2 | 3 | Conceptual |
+| Tensor and pipeline parallelism | Partial | P2 | 3 | Conceptual |
 | Multi-GPU communication | Planned | P2 | 3/4 | Analytical |
-| Request traces and event timeline | Planned | P1 | 3 | Simulated |
+| Request traces and event timeline | Implemented | P1 | 3 | Simulated |
 | Deterministic scenarios and seeds | Planned | P0 | 0/3 | Simulated |
 | Real cancellation and progress | Planned | P0 | 0/3 | Simulated |
 
@@ -166,7 +166,7 @@ Fidelity labels:
 
 ## Current release interpretation
 
-The project is early development. The only currently exposed playground experiments are weight-memory and KV-cache estimates, and those remain partial until their complete lab experiences, tests and explanations meet the lab contract. Serving simulation foundations exist but must not be treated as production-accurate or fully verified.
+The project is early development. The open playground currently includes weight/KV memory and advanced analytical optimization experiments. Separate GPU architecture and serving labs are also exposed. GPU models are analytical/conceptual; the serving workload is simplified and does not yet model production-faithful continuous batching, true PagedAttention or multi-GPU communication.
 
 A feature can move to **Implemented** only when:
 1. It exists in the codebase on the branch being assessed.
