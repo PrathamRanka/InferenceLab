@@ -97,6 +97,16 @@ export default function SimulatorPage() {
             <span>NO SIMULATION RUNNING</span>
           </div>
         </div>
+        <div className="simulator-action-panel">
+          <div>
+            <span className="section-kicker">INTERACTIVE NOW</span>
+            <strong>Try the topology editor</strong>
+            <p>Add nodes, connect components and arrange a serving path. The graph is currently an editable visual model, not an execution graph.</p>
+          </div>
+          <Link className="button button-primary" href="/serving/lab">
+            Open Serving Lab <ArrowRight size={15} />
+          </Link>
+        </div>
         <Link className="text-link" href="/playground">
           <FlaskConical size={15} /> Open the experiment playground{" "}
           <ArrowRight size={14} />

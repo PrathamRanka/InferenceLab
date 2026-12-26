@@ -2971,3 +2971,12 @@ textarea:focus {
     min-height: 350px;
   }
 }
+
+.simulator-action-panel { display:flex; align-items:center; justify-content:space-between; gap:22px; margin:16px 0 23px; padding:19px; border:1px solid #d9e4d8; border-radius:10px; background:#edf4ed; }
+.simulator-action-panel > div { display:grid; gap:4px; }
+.simulator-action-panel strong { color:#243c2a; font-size:15px; letter-spacing:-.03em; }
+.simulator-action-panel p { max-width:570px; margin:0; color:#4f6753; font-size:10px; line-height:1.7; }
+.simulator-action-panel .button { flex:0 0 auto; }
+.serving-milestone-grid article small { display:inline-flex; width:max-content; margin-top:8px; padding:4px 7px; border:1px solid var(--line); border-radius:4px; color:var(--muted); font:8px var(--font-geist-mono),monospace; }
+.serving-milestone-grid article:first-child small { border-color:#cbdccf; color:var(--green); background:#edf4ed; }
+@media (max-width:650px) { .simulator-action-panel { align-items:stretch; flex-direction:column; } .simulator-action-panel .button { width:100%; } }

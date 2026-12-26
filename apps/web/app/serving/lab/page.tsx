@@ -629,7 +629,7 @@ export default function ServingLabPage() {
                 Build and edit a serving topology by connecting queues, schedulers,
                 workers, KV pools and network links.
               </p>
-              <small>PLANNED</small>
+              <small>AVAILABLE</small>
             </article>
             <article>
               <div>
