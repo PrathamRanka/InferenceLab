@@ -113,17 +113,17 @@ test("serving topology nodes can be selected with the keyboard", async ({ page }
   await expect(page.getByText(/7 LINKS/)).toBeVisible();
 });
 
-
-test("dark homepage presents the inference workbench and all five lab entry points", async ({ page }) => {
+test("dark homepage presents the inference workbench and all five lab entry points", async ({
+  page,
+}) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: /Get under the hood of every token/i }),
   ).toBeVisible();
   await expect(page.getByLabel("Illustrative inference request trace")).toBeVisible();
-  await expect(page.getByRole("link", { name: /Open the playground/i })).toHaveAttribute(
-    "href",
-    "/playground",
-  );
+  await expect(
+    page.getByRole("link", { name: /Open the playground/i }),
+  ).toHaveAttribute("href", "/playground");
   for (const title of [
     "LLM foundations",
     "GPU architecture",
@@ -138,7 +138,9 @@ test("dark homepage presents the inference workbench and all five lab entry poin
 test("dark homepage lab cards remain usable on narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Get under the hood/i })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Get under the hood/i }),
+  ).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     document: document.documentElement.scrollWidth,

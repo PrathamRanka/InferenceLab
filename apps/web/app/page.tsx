@@ -71,10 +71,34 @@ const labs = [
 ];
 
 const stages = [
-  { name: "REQUEST", detail: "1,024 input tokens", time: "0.0 ms", state: "done", width: "18%" },
-  { name: "PREFILL", detail: "Parallel prompt processing", time: "42.8 ms", state: "active", width: "49%" },
-  { name: "KV CACHE", detail: "Attention state stored", time: "12.4 GB", state: "queued", width: "32%" },
-  { name: "DECODE", detail: "Token-by-token generation", time: "—", state: "queued", width: "23%" },
+  {
+    name: "REQUEST",
+    detail: "1,024 input tokens",
+    time: "0.0 ms",
+    state: "done",
+    width: "18%",
+  },
+  {
+    name: "PREFILL",
+    detail: "Parallel prompt processing",
+    time: "42.8 ms",
+    state: "active",
+    width: "49%",
+  },
+  {
+    name: "KV CACHE",
+    detail: "Attention state stored",
+    time: "12.4 GB",
+    state: "queued",
+    width: "32%",
+  },
+  {
+    name: "DECODE",
+    detail: "Token-by-token generation",
+    time: "—",
+    state: "queued",
+    width: "23%",
+  },
 ];
 
 const signals = [
@@ -113,7 +137,9 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="home-proofline">
-            <span><CircleDot size={13} /> Browser-first</span>
+            <span>
+              <CircleDot size={13} /> Browser-first
+            </span>
             <i />
             <span>No API key needed</span>
             <i />
@@ -121,32 +147,64 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="home-console-wrap" aria-label="Illustrative inference request trace">
+        <div
+          className="home-console-wrap"
+          aria-label="Illustrative inference request trace"
+        >
           <div className="home-console-glow" />
           <div className="home-console">
             <div className="home-console-top">
-              <div className="home-console-brand"><span className="home-console-mark"><Activity size={13} /></span> INFERENCELAB <span className="home-console-slash">/</span> TRACE VIEWER</div>
-              <div className="home-console-live"><span /> LIVE PREVIEW</div>
+              <div className="home-console-brand">
+                <span className="home-console-mark">
+                  <Activity size={13} />
+                </span>{" "}
+                INFERENCELAB <span className="home-console-slash">/</span> TRACE VIEWER
+              </div>
+              <div className="home-console-live">
+                <span /> LIVE PREVIEW
+              </div>
             </div>
             <div className="home-console-model">
-              <div><span>MODEL</span><strong>Llama 3.1 <b>·</b> 8B</strong></div>
-              <div><span>ACCELERATOR</span><strong>NVIDIA A100</strong></div>
-              <div><span>INPUT</span><strong>1,024 tokens</strong></div>
+              <div>
+                <span>MODEL</span>
+                <strong>
+                  Llama 3.1 <b>·</b> 8B
+                </strong>
+              </div>
+              <div>
+                <span>ACCELERATOR</span>
+                <strong>NVIDIA A100</strong>
+              </div>
+              <div>
+                <span>INPUT</span>
+                <strong>1,024 tokens</strong>
+              </div>
             </div>
             <div className="home-pipeline-heading">
               <span>REQUEST LIFECYCLE</span>
-              <span>TRACE_7F2A <GitBranch size={11} /></span>
+              <span>
+                TRACE_7F2A <GitBranch size={11} />
+              </span>
             </div>
             <div className="home-pipeline">
               {stages.map((stage, index) => (
                 <div className={`home-stage is-${stage.state}`} key={stage.name}>
-                  <div className="home-stage-marker">{stage.state === "done" ? <span>✓</span> : <i />}</div>
-                  <div className="home-stage-content">
-                    <div className="home-stage-label"><strong>{stage.name}</strong><span>{stage.time}</span></div>
-                    <p>{stage.detail}</p>
-                    <div className="home-stage-track"><i style={{ width: stage.width }} /></div>
+                  <div className="home-stage-marker">
+                    {stage.state === "done" ? <span>✓</span> : <i />}
                   </div>
-                  {index < stages.length - 1 && <div className="home-stage-connector" />}
+                  <div className="home-stage-content">
+                    <div className="home-stage-label">
+                      <strong>{stage.name}</strong>
+                      <span>{stage.time}</span>
+                    </div>
+                    <p>{stage.detail}</p>
+                    <div className="home-stage-track">
+                      <i style={{ width: stage.width }} />
+                    </div>
+                  </div>
+                  {index < stages.length - 1 && (
+                    <div className="home-stage-connector" />
+                  )}
                 </div>
               ))}
             </div>
@@ -154,28 +212,47 @@ export default function HomePage() {
               {signals.map((signal) => (
                 <div className={`home-signal signal-${signal.tone}`} key={signal.label}>
                   <span>{signal.label}</span>
-                  <strong>{signal.value}<small>{signal.unit}</small></strong>
+                  <strong>
+                    {signal.value}
+                    <small>{signal.unit}</small>
+                  </strong>
                 </div>
               ))}
             </div>
             <div className="home-console-bottom">
-              <span><span className="home-mini-pulse" /> SIMULATION ENVIRONMENT</span>
+              <span>
+                <span className="home-mini-pulse" /> SIMULATION ENVIRONMENT
+              </span>
               <span>NOT A HARDWARE BENCHMARK</span>
             </div>
           </div>
-          <div className="home-float-chip chip-top"><Zap size={13} /> PREFILL → DECODE</div>
-          <div className="home-float-chip chip-bottom"><MemoryStick size={13} /> MEMORY IS THE BOTTLENECK</div>
+          <div className="home-float-chip chip-top">
+            <Zap size={13} /> PREFILL → DECODE
+          </div>
+          <div className="home-float-chip chip-bottom">
+            <MemoryStick size={13} /> MEMORY IS THE BOTTLENECK
+          </div>
         </div>
       </section>
 
       <section className="home-signal-rail" aria-label="Inference topics">
         <div className="page-wrap home-signal-rail-inner">
           <span>EXPLORE THE STACK</span>
-          <div><Cpu size={14} /> GPU SYSTEMS</div>
-          <div><MemoryStick size={14} /> MEMORY</div>
-          <div><AudioWaveform size={14} /> KERNELS</div>
-          <div><RadioTower size={14} /> SERVING</div>
-          <div><Gauge size={14} /> OPTIMIZATION</div>
+          <div>
+            <Cpu size={14} /> GPU SYSTEMS
+          </div>
+          <div>
+            <MemoryStick size={14} /> MEMORY
+          </div>
+          <div>
+            <AudioWaveform size={14} /> KERNELS
+          </div>
+          <div>
+            <RadioTower size={14} /> SERVING
+          </div>
+          <div>
+            <Gauge size={14} /> OPTIMIZATION
+          </div>
         </div>
       </section>
 
@@ -183,18 +260,33 @@ export default function HomePage() {
         <div className="home-section-heading">
           <div>
             <span className="home-section-kicker">01 / THE WORKBENCH</span>
-            <h2>Pick a layer.<br /><span>Pull it apart.</span></h2>
+            <h2>
+              Pick a layer.
+              <br />
+              <span>Pull it apart.</span>
+            </h2>
           </div>
-          <p>Five connected areas. Start with the fundamentals, jump into a simulator, or follow a bottleneck all the way down to the hardware.</p>
+          <p>
+            Five connected areas. Start with the fundamentals, jump into a simulator, or
+            follow a bottleneck all the way down to the hardware.
+          </p>
         </div>
         <div className="home-lab-grid">
           {labs.map((lab) => {
             const Icon = lab.icon;
             return (
-              <Link href={lab.href} className={`home-lab-card tone-${lab.tone} card-${lab.size}`} key={lab.number}>
+              <Link
+                href={lab.href}
+                className={`home-lab-card tone-${lab.tone} card-${lab.size}`}
+                key={lab.number}
+              >
                 <div className="home-lab-card-top">
-                  <span>{lab.number} <i /> MODULE</span>
-                  <span className="home-lab-icon"><Icon size={19} strokeWidth={1.7} /></span>
+                  <span>
+                    {lab.number} <i /> MODULE
+                  </span>
+                  <span className="home-lab-icon">
+                    <Icon size={19} strokeWidth={1.7} />
+                  </span>
                 </div>
                 <div className="home-lab-card-copy">
                   <h3>{lab.title}</h3>
@@ -202,7 +294,9 @@ export default function HomePage() {
                 </div>
                 <div className="home-lab-card-bottom">
                   <span>{lab.meta}</span>
-                  <span className="home-lab-arrow"><ArrowUpRight size={16} /></span>
+                  <span className="home-lab-arrow">
+                    <ArrowUpRight size={16} />
+                  </span>
                 </div>
                 <div className="home-lab-card-orb" aria-hidden="true" />
               </Link>
@@ -214,14 +308,48 @@ export default function HomePage() {
       <section className="home-method page-wrap">
         <div className="home-method-copy">
           <span className="home-section-kicker">02 / THE METHOD</span>
-          <h2>Don&apos;t just read<br />about inference.<br /><span>Run the system.</span></h2>
-          <p>Change the workload. Watch the resources move. Inspect the result. Every experiment is built to explain the why behind the number.</p>
-          <Link href="/simulator" className="home-inline-link">Build your first system <ChevronRight size={16} /></Link>
+          <h2>
+            Don&apos;t just read
+            <br />
+            about inference.
+            <br />
+            <span>Run the system.</span>
+          </h2>
+          <p>
+            Change the workload. Watch the resources move. Inspect the result. Every
+            experiment is built to explain the why behind the number.
+          </p>
+          <Link href="/simulator" className="home-inline-link">
+            Build your first system <ChevronRight size={16} />
+          </Link>
         </div>
         <div className="home-method-steps">
-          <article><span>01</span><div><strong>Build</strong><p>Connect the pieces of an inference stack and see how requests flow.</p></div><Workflow size={19} /></article>
-          <article><span>02</span><div><strong>Stress</strong><p>Change traffic, context length and hardware. Find what gets saturated.</p></div><Activity size={19} /></article>
-          <article><span>03</span><div><strong>Understand</strong><p>Inspect latency, memory and throughput. Learn the trade-offs.</p></div><Zap size={19} /></article>
+          <article>
+            <span>01</span>
+            <div>
+              <strong>Build</strong>
+              <p>Connect the pieces of an inference stack and see how requests flow.</p>
+            </div>
+            <Workflow size={19} />
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <strong>Stress</strong>
+              <p>
+                Change traffic, context length and hardware. Find what gets saturated.
+              </p>
+            </div>
+            <Activity size={19} />
+          </article>
+          <article>
+            <span>03</span>
+            <div>
+              <strong>Understand</strong>
+              <p>Inspect latency, memory and throughput. Learn the trade-offs.</p>
+            </div>
+            <Zap size={19} />
+          </article>
         </div>
       </section>
 
@@ -229,10 +357,19 @@ export default function HomePage() {
         <div className="home-final-grid" aria-hidden="true" />
         <div className="home-final-copy">
           <span className="home-section-kicker">03 / START EXPERIMENTING</span>
-          <h2>The fastest way to learn<br />is to <span>make it run.</span></h2>
-          <p>No account. No API key. Just systems, experiments and better engineering intuition.</p>
+          <h2>
+            The fastest way to learn
+            <br />
+            is to <span>make it run.</span>
+          </h2>
+          <p>
+            No account. No API key. Just systems, experiments and better engineering
+            intuition.
+          </p>
         </div>
-        <Link href="/playground" className="home-button home-button-primary">Launch playground <ArrowUpRight size={16} /></Link>
+        <Link href="/playground" className="home-button home-button-primary">
+          Launch playground <ArrowUpRight size={16} />
+        </Link>
       </section>
     </main>
   );
