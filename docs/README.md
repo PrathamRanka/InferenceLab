@@ -14,21 +14,22 @@ Read this first when resuming work. This directory is the durable product and en
 ## Learning experience
 
 7. Full learning map: labs/catalog.md
-8. Standard lab contract: labs/lab-spec.md
-9. Complete lab settings and open playground canvas: labs/lab-settings-and-playground.md
-10. UI/UX rules: design/ui-ux.md
+8. Implemented LLM fundamentals lessons and fidelity: labs/llm-fundamentals.md
+9. Standard lab contract: labs/lab-spec.md
+10. Complete lab settings and open playground canvas: labs/lab-settings-and-playground.md
+11. UI/UX rules: design/ui-ux.md
 
 ## Engineering and delivery
 
-11. Architecture: engineering/architecture.md
-12. Numerical and simulation policy: engineering/simulation-fidelity.md
-13. Settings and configuration: engineering/configuration.md
-14. Quality and release gates: engineering/quality.md
-15. Readable code and frontend standards: engineering/code-and-frontend-standards.md
-16. AI agent and contributor workflow: engineering/agent-workflow.md
-17. Pull request playbook and suggested PR sequence: engineering/pull-request-playbook.md
-18. Architecture decision records: engineering/decisions.md
-19. Contribution workflow: ../CONTRIBUTING.md
+12. Architecture: engineering/architecture.md
+13. Numerical and simulation policy: engineering/simulation-fidelity.md
+14. Settings and configuration: engineering/configuration.md
+15. Quality and release gates: engineering/quality.md
+16. Readable code and frontend standards: engineering/code-and-frontend-standards.md
+17. AI agent and contributor workflow: engineering/agent-workflow.md
+18. Pull request playbook and suggested PR sequence: engineering/pull-request-playbook.md
+19. Architecture decision records: engineering/decisions.md
+20. Contribution workflow: ../CONTRIBUTING.md
 
 ## Status vocabulary
 
