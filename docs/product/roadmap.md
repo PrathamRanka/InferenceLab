@@ -1,32 +1,270 @@
-# Product roadmap
+# Product roadmap and completion plan
 
-This is capability-based, not a promise of dates. Move an item only after acceptance criteria are met.
+This roadmap defines the work required to take InferenceLab from its current early-development state to a complete, dependable v1 product. It is capability-based, not a calendar promise. A phase is complete only when its exit criteria are met, the relevant tests pass and the documentation reflects the shipped behavior.
 
-## Phase 0 — Foundation (partial / in progress)
-- [x] Next.js application shell and visual foundation.
-- [x] Initial GPU memory estimator.
-- [x] Initial deterministic serving simulation package.
-- [ ] Complete product and lab documentation.
-- [ ] CI for lint, typecheck, tests and production build.
-- [ ] Resolve simulation correctness and cancellation semantics.
+## How to read priorities
 
-## Phase 1 — LLM and inference fundamentals
-Tokenization; embeddings; transformer block; attention and causal mask; positional information; sampling; prefill vs decode; KV cache; precision; memory capacity and bandwidth; arithmetic intensity.
-Exit: each topic has a working lab, explanation and tests.
+Priorities apply across phases and help sequence individual requirements:
 
-## Phase 2 — GPU and kernels
-GPU architecture, SMs, warps, occupancy, memory hierarchy, GEMM, tiled matrix multiplication, attention, FlashAttention, fusion, tensor layouts, coalescing and shared memory.
-Exit: visualizations explain mechanics; performance numbers remain theoretical unless measured.
+- **P0 — Critical foundation:** without this, the product is unsafe, misleading, unusable or impossible to maintain. Must ship for v1.
+- **P1 — Core product:** required for the product's primary learning and experimentation promise. Must ship for complete v1 unless explicitly descoped with a documented decision.
+- **P2 — Important enhancement:** materially improves depth, usability, learning quality or operational confidence. Target after the core path is stable.
+- **P3 — Advanced / ecosystem:** advanced capabilities, integrations and community features. Not required to call the first complete v1, but part of the longer-term product roadmap.
 
-## Phase 3 — Serving and runtime
-Request lifecycle, scheduler, static and continuous batching, queueing, TTFT, TPOT, ITL, paged KV cache, admission, preemption, fairness and multi-GPU communication.
-Exit: simulation assumptions and metrics are tested and compared with reference traces where possible.
+Priority is not a delivery date. Phase dependencies take precedence. A P0 item in a later phase still blocks that phase's release.
 
-## Phase 4 — Optimization and operations
-Quantization, speculative decoding, prefix caching, LoRA-aware routing, disaggregated prefill/decode, throughput/latency/cost trade-offs and benchmark methodology.
+## Current baseline
 
-## Phase 5 — Advanced playground
-Composable experiments, comparison, versioned shareable configs, measured benchmark import, learning progress and reviewed community labs.
+**Overall status: early development. Not a complete product.**
 
-## Dependencies and gates
-Do not build advanced serving labs on an untested engine. Do not publish hardware presets without authoritative specs and source metadata. A lab is not complete until its specification and tests pass.
+Existing foundation:
+- [x] Next.js application shell and initial visual foundation.
+- [x] Initial weight and KV-cache memory estimator.
+- [x] Initial framework-independent simulation-core package.
+- [x] Product documentation and lab catalogue started.
+- [x] First open playground route for the two existing memory calculations.
+- [ ] CI verified green on the current PR.
+- [ ] Serving simulation correctness, metric definitions and cancellation behavior verified.
+- [ ] Full learning path, catalogue experience and complete lab runtime implemented.
+
+---
+
+## Phase 0 — Product foundation and engineering reliability
+
+**Priority:** P0  
+**Goal:** establish a reliable foundation that contributors can understand, test and extend.
+
+### Product and documentation
+- [ ] Product vision, PRD, scope, requirements and roadmap reviewed and internally consistent.
+- [ ] All lab IDs, statuses, prerequisites, fidelity levels and acceptance criteria documented.
+- [ ] UI/UX system, navigation map, user journeys and interaction states documented.
+- [ ] Architecture, data flow, domain boundaries and ADR process documented.
+- [ ] Configuration, environment variables, defaults and settings documented.
+- [ ] Contribution guide explains setup, scripts, testing, branching and PR expectations.
+- [ ] Docs explain how an AI coding agent or new engineer should resume work without chat history.
+
+### Engineering foundation
+- [ ] Clean install works from the committed lockfile.
+- [ ] CI runs lint, typecheck, unit tests and production build on PRs.
+- [ ] Fix all known simulation-core correctness issues, including request identity uniqueness, event ordering, queue invariants, drain behavior and metric accounting.
+- [ ] Define worker cancellation semantics correctly and test them.
+- [ ] Add structured errors and validation at domain boundaries.
+- [ ] Establish supported Node/pnpm versions and reproducible scripts.
+- [ ] Add baseline unit and integration test coverage.
+- [ ] Add accessible app shell, route not-found and error states.
+
+### Phase exit criteria
+A new contributor can clone the repo, follow the docs, install from lockfile, run the app and pass CI. Core calculations and simulation behavior have documented contracts and tests. No critical known correctness issue remains.
+
+---
+
+## Phase 1 — Complete learning experience and LLM fundamentals
+
+**Priority:** P0 / P1  
+**Goal:** deliver the complete beginner-to-intermediate learning path and a reusable lab experience.
+
+### Learning platform
+- [ ] Learning home and topic catalogue with search, filters, difficulty and prerequisites.
+- [ ] Clear learning paths and prerequisite navigation.
+- [ ] Consistent lab workspace: objective, primer, interactive controls, result, explanation, formula, assumptions and challenge.
+- [ ] Reusable lab definition schema and registry.
+- [ ] Playground selector dynamically loads available labs and their parameter schemas.
+- [ ] Presets, reset, validation and meaningful empty/loading/error states.
+- [ ] Responsive and accessible controls, charts and diagrams.
+- [ ] All links, buttons and controls perform their advertised actions.
+
+### LLM fundamentals labs
+- [ ] Tokenization and token IDs.
+- [ ] Embeddings and vector dimensions.
+- [ ] Transformer block walkthrough.
+- [ ] Self-attention with Q, K and V.
+- [ ] Causal masking.
+- [ ] Positional encoding / RoPE concepts.
+- [ ] Logits and next-token probability distribution.
+- [ ] Sampling: greedy, temperature, top-k and top-p.
+- [ ] Prefill versus decode.
+- [ ] KV cache fundamentals and lifecycle.
+- [ ] Context length and memory implications.
+- [ ] Precision formats and quantization basics.
+
+### Phase exit criteria
+A learner can follow a coherent foundations path, run every Phase 1 lab, change inputs, understand the outputs and complete guided challenges. All labs meet the standard lab specification and pass unit, UI and accessibility checks.
+
+---
+
+## Phase 2 — GPU architecture, memory and kernel fundamentals
+
+**Priority:** P1  
+**Goal:** teach the hardware and numerical mechanics that shape inference performance.
+
+### GPU and memory labs
+- [ ] GPU architecture: SMs, CUDA cores, Tensor Cores, warps and thread blocks.
+- [ ] GPU memory hierarchy: registers, shared memory, L1/L2 and HBM.
+- [ ] Weight memory calculator across supported precisions.
+- [ ] KV cache calculator with GQA/MQA and configurable KV precision.
+- [ ] Memory overhead and capacity budgeting, with explicit exclusions.
+- [ ] Memory bandwidth and arithmetic intensity.
+- [ ] Compute throughput, FLOPs and utilization.
+- [ ] Roofline model explorer.
+- [ ] Occupancy and resource constraints.
+- [ ] Tensor layouts, strides and memory coalescing.
+
+### Kernel labs
+- [ ] Matrix multiplication and tiled GEMM.
+- [ ] Attention operation and memory traffic.
+- [ ] FlashAttention IO-aware tiling explanation.
+- [ ] Kernel launch overhead.
+- [ ] Kernel fusion and intermediate tensor traffic.
+- [ ] Shared-memory tiling and data reuse.
+- [ ] Quantization formats, scales, zero points and error trade-offs.
+
+### Phase exit criteria
+Each lab explains the hardware mechanism, exposes meaningful inputs, provides tested analytical or conceptual outputs and clearly labels anything that is not measured. Any hardware preset has sourced specifications and provenance.
+
+---
+
+## Phase 3 — Inference serving, scheduling and runtime systems
+
+**Priority:** P1  
+**Goal:** make request serving and runtime trade-offs explorable with a validated educational simulator.
+
+### Serving and runtime labs
+- [ ] Request lifecycle from arrival through completion.
+- [ ] Static batching versus continuous batching.
+- [ ] Request queueing, service rate and arrival rate.
+- [ ] Prefill and decode scheduling.
+- [ ] Time to first token (TTFT), time per output token (TPOT), inter-token latency (ITL) and end-to-end latency.
+- [ ] Throughput, concurrency and tail latency.
+- [ ] KV cache allocation, fragmentation and paging.
+- [ ] Admission control, queue limits and overload behavior.
+- [ ] Preemption and request resumption.
+- [ ] Fair scheduling and tenant isolation.
+- [ ] Tensor and pipeline parallelism concepts.
+- [ ] Multi-GPU communication overhead.
+
+### Simulator product requirements
+- [ ] Typed workload and model configuration.
+- [ ] Deterministic seed and reproducible scenarios.
+- [ ] Progress and cancellation that actually work.
+- [ ] Event timeline and request-level trace.
+- [ ] Queue, batch and KV cache visualizations.
+- [ ] Metric definitions and aggregation rules visible in the UI.
+- [ ] Compare scenarios and explain trade-offs.
+- [ ] Model limitations and simplifications documented.
+- [ ] Reference scenarios and invariants tested.
+
+### Phase exit criteria
+A learner can configure a workload, run a deterministic simulation, inspect request traces and understand how scheduling and resource constraints affect metrics. Results are clearly labelled as simulated, not hardware benchmark measurements.
+
+---
+
+## Phase 4 — Advanced inference optimization
+
+**Priority:** P2  
+**Goal:** cover the optimization techniques used in modern inference stacks.
+
+### Labs
+- [ ] Weight-only and activation quantization trade-offs.
+- [ ] Quantization-aware memory and throughput models.
+- [ ] Speculative decoding and acceptance rate.
+- [ ] Prefix caching and prompt caching.
+- [ ] Chunked prefill.
+- [ ] LoRA adapter loading and adapter-aware routing.
+- [ ] Disaggregated prefill and decode.
+- [ ] Expert routing and MoE serving concepts.
+- [ ] Parallelism strategies and communication trade-offs.
+- [ ] Batching and scheduler policy comparisons.
+- [ ] Cost, throughput and latency trade-off explorer.
+
+### Phase exit criteria
+Each optimization has a clear baseline, adjustable variables, explanation of trade-offs and a fidelity label. No performance claim is made without a documented measurement or explicitly identified analytical model.
+
+---
+
+## Phase 5 — Complete open playground and learning tools
+
+**Priority:** P1 / P2  
+**Goal:** turn the catalogue into a cohesive experimentation environment rather than disconnected demos.
+
+- [ ] Searchable experiment registry with tags and categories.
+- [ ] Dynamic controls generated from typed experiment schemas.
+- [ ] Experiment presets and reset.
+- [ ] Compare two or more runs.
+- [ ] Shareable, versioned experiment configurations.
+- [ ] Export/import experiment JSON with validation.
+- [ ] Download results as CSV or JSON where appropriate.
+- [ ] Charts and traces with accessible textual alternatives.
+- [ ] Learning progress and completed lab state.
+- [ ] Guided challenges and expected-observation hints.
+- [ ] Saved local experiments with clear browser-local persistence disclosure.
+- [ ] Deep links to a lab and optional encoded configuration.
+- [ ] Clear handling of old or incompatible config versions.
+
+### Phase exit criteria
+A learner can discover, launch, customize, compare, reset, save locally and share supported experiments without needing to understand internal routes or code.
+
+---
+
+## Phase 6 — Validation, real-world evidence and release readiness
+
+**Priority:** P0 / P1  
+**Goal:** ensure the complete product is trustworthy, accessible and maintainable.
+
+- [ ] Cross-browser and responsive validation.
+- [ ] Keyboard-only and screen-reader checks for key flows.
+- [ ] Reduced-motion and color-contrast checks.
+- [ ] End-to-end tests for catalogue-to-lab and playground flows.
+- [ ] Performance budget and bundle review.
+- [ ] Error monitoring and privacy-conscious analytics decision.
+- [ ] Security review of inputs, URL configs and any future import/export.
+- [ ] Verify all documentation links and catalogue statuses.
+- [ ] Validate numerical examples independently.
+- [ ] Optional measured benchmark ingestion with environment metadata.
+- [ ] Deployment, rollback and release checklist.
+- [ ] Public product documentation and getting-started guide.
+- [ ] Final v1 acceptance review against the PRD.
+
+### Complete v1 definition
+
+InferenceLab may be considered a **complete v1 product** only when:
+
+1. Phases 0, 1, 2, 3 and 6 have met their exit criteria.
+2. The core LLM fundamentals, GPU/memory and serving labs promised for v1 are implemented, not merely listed.
+3. The open playground can discover and run all v1 experiments with working controls.
+4. Every v1 lab has a complete specification, tested domain logic, explanation and fidelity label.
+5. Main user journeys work on mobile and desktop and meet accessibility requirements.
+6. CI is green, production build succeeds and there are no known P0 defects.
+7. Documentation matches the actual product and a new contributor can onboard without private chat context.
+
+Phase 4 and Phase 5 advanced capabilities may continue after v1 unless the product owner promotes selected items to P1 release scope.
+
+---
+
+## Phase 7 — Ecosystem and advanced platform capabilities
+
+**Priority:** P3  
+**Goal:** grow beyond a single-user browser learning tool.
+
+- [ ] Optional accounts and cross-device progress sync.
+- [ ] Community-contributed labs with review and versioning.
+- [ ] Instructor/course paths and cohort progress.
+- [ ] Real hardware benchmark dataset and reproducible run uploads.
+- [ ] Integrations with selected inference engines and profiling tools.
+- [ ] Advanced multi-GPU and distributed serving labs.
+- [ ] Collaboration and shared experiment sessions.
+- [ ] Public API or SDK for third-party lab definitions.
+- [ ] Localization and additional learning formats.
+
+### Phase exit criteria
+Community and integration features have security, privacy, moderation, compatibility and maintenance plans. These capabilities are additive and must not compromise the core browser-first learning experience.
+
+---
+
+## Release gates and change control
+
+- A checkbox is marked complete only after implementation, tests and documentation are verified.
+- Keep a feature's status synchronized across the roadmap, catalogue and UI.
+- New work must state its phase, priority, dependencies and acceptance criteria.
+- If scope is moved out of v1, record the reason and update the PRD.
+- Hardware and benchmark claims require provenance and reproducible methodology.
+- Do not use a visually complete mock as evidence that a lab is implemented.
