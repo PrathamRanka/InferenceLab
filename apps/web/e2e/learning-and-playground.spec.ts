@@ -11,9 +11,7 @@ test("learner can search the curriculum and open a tokenization lesson", async (
     }),
   ).toBeVisible();
   await page.getByLabel("Search lessons").fill("tokenization");
-  const tokenizationLesson = page.locator(
-    'a.learn-card[href="/learn/tokenization"]',
-  );
+  const tokenizationLesson = page.locator('a.learn-card[href="/learn/tokenization"]');
   await expect(tokenizationLesson).toBeVisible();
   await tokenizationLesson.click();
   await expect(
