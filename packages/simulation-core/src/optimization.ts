@@ -337,6 +337,7 @@ export function calculateOptimizationExperiment(
   if (lab === "cost-tradeoff") {
     const gpuCount = positive(values, "gpuCount");
     const gpuHourlyCost = positive(values, "gpuHourlyCost");
+    const prefillTokensPerSecond = positive(values, "prefillTokensPerSecond");
     const outputTokensPerSecond = positive(values, "outputTokensPerSecond");
     const requestsPerHour = positive(values, "requestsPerHour");
     const promptTokens = positive(values, "promptTokens");
@@ -349,7 +350,7 @@ export function calculateOptimizationExperiment(
     const costPerMillionOutputTokens = hourlyCost / (outputTokensPerHour / 1e6);
     const costPerRequest = hourlyCost / requestsPerHour;
     const serviceEstimateMs =
-      ((promptTokens + outputTokens) / outputTokensPerSecond) * 1000;
+      (promptTokens / prefillTokensPerSecond + outputTokens / outputTokensPerSecond) * 1000;
     return {
       metrics: [
         { label: "Total GPU cost per hour", value: hourlyCost, unit: "USD/h" },
@@ -357,7 +358,7 @@ export function calculateOptimizationExperiment(
         { label: "Configured capacity utilization", value: utilizationPercent, unit: "%" },
         { label: "Cost per million output tokens", value: costPerMillionOutputTokens, unit: "USD" },
         { label: "Cost per request", value: costPerRequest, unit: "USD" },
-        { label: "Prompt + output service estimate", value: serviceEstimateMs, unit: "ms" },
+        { label: "Prefill + decode service estimate", value: serviceEstimateMs, unit: "ms" },
         { label: "Latency target", value: targetLatencyMs, unit: "ms" },
       ],
       explanation:
