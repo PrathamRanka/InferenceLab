@@ -42,6 +42,8 @@ export interface ExperimentDefinition {
   formula: string;
   explanation: string;
   challenge: string;
+  challengeHint?: string;
+  expectedObservation?: string;
 }
 
 const precisionOptions = [
@@ -808,7 +810,139 @@ export const experimentRegistry: ExperimentDefinition[] = [
     challenge:
       "Increase the skew factor and capacity factor separately. Which one reduces estimated overflow?",
   },
+
+  {
+    id: "activation-quantization",
+    title: "Activation quantization",
+    category: "Optimization",
+    description: "Estimate activation storage, scale overhead and bandwidth trade-offs.",
+    objective: "Explore how lower activation precision changes memory traffic and numerical error.",
+    fidelity: "Analytical estimate",
+    tags: ["activation quantization", "INT8", "INT4", "bandwidth"],
+    prerequisites: ["Weight quantization", "GPU memory"],
+    controls: [
+      { key: "elementsM", label: "Activation elements", type: "range", min: 1, max: 256, step: 1, unit: "M" },
+      { key: "sourceBits", label: "Source precision", type: "select", options: [{ label: "FP16 / BF16 · 16 bit", value: 16 }, { label: "FP32 · 32 bit", value: 32 }] },
+      { key: "targetBits", label: "Target precision", type: "select", options: [{ label: "INT8 · 8 bit", value: 8 }, { label: "INT4 · 4 bit", value: 4 }] },
+      { key: "groupSize", label: "Scale group size", type: "select", options: [32, 64, 128, 256].map((value) => ({ label: String(value), value })) },
+      { key: "scaleBits", label: "Scale precision", type: "select", options: [{ label: "FP16", value: 16 }, { label: "FP32", value: 32 }] },
+      { key: "bandwidthGbps", label: "Assumed memory bandwidth", type: "range", min: 10, max: 2000, step: 10, unit: "Gbps" },
+      { key: "quantizationOverheadMs", label: "Quantization overhead", type: "range", min: 0.1, max: 20, step: 0.1, unit: "ms" },
+    ],
+    defaults: { elementsM: 64, sourceBits: 16, targetBits: 8, groupSize: 128, scaleBits: 16, bandwidthGbps: 800, quantizationOverheadMs: 1 },
+    presets: [
+      { name: "INT8 activations", values: { elementsM: 64, sourceBits: 16, targetBits: 8, groupSize: 128, scaleBits: 16, bandwidthGbps: 800, quantizationOverheadMs: 1 } },
+      { name: "Aggressive INT4", values: { elementsM: 64, sourceBits: 16, targetBits: 4, groupSize: 64, scaleBits: 16, bandwidthGbps: 800, quantizationOverheadMs: 2 } },
+    ],
+    formula: "quantized bytes = elements × target bits ÷ 8 + scale metadata; transfer time = bytes ÷ bandwidth + quantization overhead",
+    explanation: "The error metric is a normalized uniform-quantizer RMS proxy, not measured model-quality loss. Calibration, clipping, outliers and hardware-specific kernel throughput are excluded.",
+    challenge: "Compare INT8 and INT4 while keeping the activation count and bandwidth fixed.",
+  },
+  {
+    id: "parallelism",
+    title: "Tensor parallelism trade-offs",
+    category: "Serving",
+    description: "Compare ideal compute sharding with collective communication overhead.",
+    objective: "See when adding GPUs helps and when communication erases the compute benefit.",
+    fidelity: "Analytical estimate",
+    tags: ["tensor parallelism", "multi-GPU", "collectives", "communication"],
+    prerequisites: ["GPU throughput", "Serving fundamentals"],
+    controls: [
+      { key: "workTflops", label: "Compute work", type: "range", min: 1, max: 1000, step: 1, unit: "TFLOP" },
+      { key: "gpuCount", label: "Available GPUs", type: "range", min: 1, max: 16 },
+      { key: "tpDegree", label: "Tensor-parallel degree", type: "range", min: 1, max: 16 },
+      { key: "computeTflopsPerGpu", label: "Assumed compute per GPU", type: "range", min: 10, max: 2000, step: 10, unit: "TFLOP/s" },
+      { key: "layers", label: "Collective operations", type: "range", min: 1, max: 120 },
+      { key: "communicationMbPerLayer", label: "Communication per collective", type: "range", min: 1, max: 4096, step: 1, unit: "MB" },
+      { key: "interconnectGbps", label: "Interconnect bandwidth", type: "range", min: 10, max: 1600, step: 10, unit: "Gbps" },
+      { key: "collectiveLatencyMs", label: "Collective latency", type: "range", min: 0.01, max: 5, step: 0.01, unit: "ms" },
+    ],
+    defaults: { workTflops: 100, gpuCount: 8, tpDegree: 4, computeTflopsPerGpu: 500, layers: 32, communicationMbPerLayer: 64, interconnectGbps: 400, collectiveLatencyMs: 0.05 },
+    presets: [
+      { name: "Single GPU baseline", values: { workTflops: 100, gpuCount: 1, tpDegree: 1, computeTflopsPerGpu: 500, layers: 32, communicationMbPerLayer: 64, interconnectGbps: 400, collectiveLatencyMs: 0.05 } },
+      { name: "Fast interconnect", values: { workTflops: 100, gpuCount: 8, tpDegree: 8, computeTflopsPerGpu: 500, layers: 32, communicationMbPerLayer: 64, interconnectGbps: 1600, collectiveLatencyMs: 0.02 } },
+    ],
+    formula: "parallel time = sharded compute time + layers × (collective latency + transfer time)",
+    explanation: "This is an idealized tensor-parallel estimate. It excludes topology, contention, compute imbalance, overlap, memory capacity and pipeline parallelism.",
+    challenge: "Increase tensor-parallel degree, then reduce interconnect bandwidth. Find when communication dominates.",
+  },
+  {
+    id: "batching-comparison",
+    title: "Batching policy comparison",
+    category: "Serving",
+    description: "Compare simplified static and continuous batching assumptions under the same workload.",
+    objective: "Understand the trade-off between batch-fill waiting and scheduling efficiency.",
+    fidelity: "Analytical estimate",
+    tags: ["batching", "continuous batching", "scheduler", "latency"],
+    prerequisites: ["Prefill vs decode", "Serving workload"],
+    controls: [
+      { key: "arrivalRate", label: "Request arrival rate", type: "range", min: 1, max: 500, step: 1, unit: "requests/s" },
+      { key: "batchSize", label: "Target batch size", type: "range", min: 1, max: 128 },
+      { key: "promptTokens", label: "Prompt tokens per request", type: "range", min: 16, max: 8192, step: 16 },
+      { key: "outputTokens", label: "Output tokens per request", type: "range", min: 16, max: 2048, step: 16 },
+      { key: "tokenThroughput", label: "Assumed aggregate throughput", type: "range", min: 100, max: 100000, step: 100, unit: "tokens/s" },
+      { key: "schedulerOverheadMs", label: "Scheduler overhead per batch", type: "range", min: 0.1, max: 20, step: 0.1, unit: "ms" },
+      { key: "continuousEfficiency", label: "Continuous throughput multiplier", type: "range", min: 0.5, max: 1.5, step: 0.05 },
+    ],
+    defaults: { arrivalRate: 40, batchSize: 16, promptTokens: 512, outputTokens: 128, tokenThroughput: 20000, schedulerOverheadMs: 1, continuousEfficiency: 1.1 },
+    presets: [
+      { name: "Low arrival rate", values: { arrivalRate: 5, batchSize: 16, promptTokens: 512, outputTokens: 128, tokenThroughput: 20000, schedulerOverheadMs: 1, continuousEfficiency: 1.1 } },
+      { name: "High arrival rate", values: { arrivalRate: 200, batchSize: 16, promptTokens: 512, outputTokens: 128, tokenThroughput: 20000, schedulerOverheadMs: 1, continuousEfficiency: 1.1 } },
+    ],
+    formula: "batch-fill wait + batch token work ÷ assumed throughput + scheduler overhead",
+    explanation: "The continuous case uses an explicit user-supplied efficiency multiplier and a simplified join-wait assumption. It is not token-level continuous batching or a production scheduler implementation.",
+    challenge: "Raise arrival rate and compare the estimated waiting time under the two simplified policies.",
+  },
+  {
+    id: "cost-tradeoff",
+    title: "Inference cost and throughput",
+    category: "Serving",
+    description: "Estimate unit economics and capacity from GPU price and sustained output throughput.",
+    objective: "Connect GPU count, hourly price, token throughput and workload demand to unit cost.",
+    fidelity: "Analytical estimate",
+    tags: ["cost", "throughput", "latency", "capacity"],
+    prerequisites: ["Throughput vs latency", "GPU memory"],
+    controls: [
+      { key: "gpuCount", label: "GPU count", type: "range", min: 1, max: 64 },
+      { key: "gpuHourlyCost", label: "Cost per GPU-hour", type: "range", min: 0.1, max: 20, step: 0.1, unit: "USD/h" },
+      { key: "outputTokensPerSecond", label: "Aggregate output throughput", type: "range", min: 10, max: 100000, step: 10, unit: "tokens/s" },
+      { key: "requestsPerHour", label: "Demand", type: "range", min: 100, max: 1000000, step: 100, unit: "requests/h" },
+      { key: "promptTokens", label: "Prompt tokens per request", type: "range", min: 16, max: 8192, step: 16 },
+      { key: "outputTokens", label: "Output tokens per request", type: "range", min: 16, max: 4096, step: 16 },
+      { key: "targetLatencyMs", label: "Target service latency", type: "range", min: 100, max: 60000, step: 100, unit: "ms" },
+    ],
+    defaults: { gpuCount: 4, gpuHourlyCost: 2.5, outputTokensPerSecond: 1200, requestsPerHour: 12000, promptTokens: 512, outputTokens: 128, targetLatencyMs: 2000 },
+    presets: [
+      { name: "Lower cost capacity", values: { gpuCount: 2, gpuHourlyCost: 2.5, outputTokensPerSecond: 500, requestsPerHour: 6000, promptTokens: 512, outputTokens: 128, targetLatencyMs: 2000 } },
+      { name: "Higher throughput capacity", values: { gpuCount: 8, gpuHourlyCost: 2.5, outputTokensPerSecond: 3200, requestsPerHour: 30000, promptTokens: 512, outputTokens: 128, targetLatencyMs: 2000 } },
+    ],
+    formula: "cost per million output tokens = hourly GPU cost ÷ hourly output-token capacity × 1,000,000",
+    explanation: "Throughput and price are user-supplied assumptions, not provider quotes or measured serving results. The service-time estimate is a lower-bound arithmetic estimate and excludes queueing and idle capacity.",
+    challenge: "Compare the lower-cost and higher-throughput presets. Check how unit cost changes with capacity.",
+  },
 ];
+
+const challengeGuidance: Record<string, { hint: string; expectedObservation: string }> = {
+  weights: { hint: "Change only the precision selector and keep parameter count fixed.", expectedObservation: "Raw storage changes in direct proportion to bits per parameter." },
+  "kv-cache": { hint: "Double context length while leaving layers, heads and concurrency unchanged.", expectedObservation: "Dense KV storage doubles because context length is a linear factor." },
+  quantization: { hint: "Keep the source precision fixed and compare group sizes at the same target bit width.", expectedObservation: "Smaller groups add more scale metadata, slightly increasing packed storage." },
+  "speculative-decoding": { hint: "Keep draft and verification costs fixed, then reduce acceptance rate.", expectedObservation: "Expected accepted tokens fall and the estimated speedup can disappear." },
+  "prefix-caching": { hint: "Set cache capacity below the shared prefix length.", expectedObservation: "Only the prefix portion that fits contributes to avoided prefill work." },
+  "chunked-prefill": { hint: "Reduce chunk size without changing prompt length or prefill rate.", expectedObservation: "The number of chunks rises while total prompt work stays constant." },
+  "lora-routing": { hint: "Increase adapter count without changing worker memory budgets.", expectedObservation: "The idealized residency hit rate falls and expected adapter loads rise." },
+  disaggregation: { hint: "Increase transfer bandwidth while holding the KV transfer size fixed.", expectedObservation: "The transfer component shrinks, but prefill and decode estimates do not change." },
+  "moe-routing": { hint: "Raise skew while keeping expert count and capacity factor fixed.", expectedObservation: "Estimated peak overflow increases as load concentrates on fewer experts." },
+  "activation-quantization": { hint: "Compare INT8 and INT4 with the same element count and group size.", expectedObservation: "INT4 reduces storage further but increases the uniform quantizer error proxy." },
+  parallelism: { hint: "Increase tensor-parallel degree, then lower interconnect bandwidth.", expectedObservation: "Compute time falls with sharding, but communication can dominate and reduce speedup." },
+  "batching-comparison": { hint: "Increase request arrival rate while keeping batch size fixed.", expectedObservation: "The static batch-fill wait falls as requests arrive more frequently." },
+  "cost-tradeoff": { hint: "Compare the lower-cost and higher-throughput presets.", expectedObservation: "More GPU capacity increases hourly spend; unit cost depends on throughput scaling relative to GPU count." },
+};
+
+export function getChallengeGuidance(id: string) {
+  const guidance = challengeGuidance[id];
+  if (!guidance) throw new RangeError("Challenge guidance is unavailable for this experiment.");
+  return guidance;
+}
 
 function positive(values: ExperimentValues, key: string): number {
   const value = values[key];
