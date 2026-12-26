@@ -144,7 +144,7 @@ Fidelity labels:
 | Shareable configurations       | Implemented |       P2 |     5 | Share link encodes experiment ID and configuration values in the URL.                                                            |
 | Import/export JSON             | Implemented |       P2 |     5 | Versioned JSON config import validates schema and control bounds.                                                                |
 | CSV/JSON result export         | Implemented |       P2 |     5 | Export run metrics as JSON or CSV.                                                                                               |
-| Accessible charts and traces   | Implemented |       P1 |     5 | Relative metric bars expose an accessible name and equivalent textual metric values; unlike units are explicitly not comparable. |
+| Accessible charts and traces   | Implemented |       P1 |     5 | Relative metric bars expose an accessible name and equivalent textual metric values; serving event trace is a labelled semantic list; unlike units are not directly comparable. |
 | Local saved experiments        | Implemented |       P2 |     5 | Named configurations and run history stored in browser local storage only.                                                       |
 | Guided experiment challenges   | Implemented |       P2 |     5 | Every playground experiment has a prompt, revealable hint and expected observation.                                              |
 | Experiment completion progress | Implemented |       P2 |     5 | Learner-marked challenge completion persists locally; it is not graded or synced.                                                |
