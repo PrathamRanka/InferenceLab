@@ -74,11 +74,10 @@ for (const configPath of configFiles) {
     if (processed.has(absolutePath)) continue;
     processed.add(absolutePath);
 
-    const changes = ts.organizeImports(
-      { type: "file", fileName: absolutePath },
+    const changes = service.organizeImports(
+      absolutePath,
       { convertTabsToSpaces: true, tabSize: 2, indentSize: 2, newLineCharacter: "\n" },
       {},
-      service,
     );
 
     for (const change of changes) {
@@ -101,6 +100,10 @@ for (const configPath of configFiles) {
 }
 
 console.log(
-  `Import cleanup complete: updated ${changedFiles} files across ${configFiles.length} TypeScript projects (${editsApplied} edits).\n` +
-    "Uses the TypeScript language service to remove unused imports and organize import declarations.",
+  `Import cleanup complete: ${checkOnly ? "would update" : "updated"} ${changedFiles} files across ${configFiles.length} TypeScript projects (${editsApplied} edits).`,
 );
+
+if (checkOnly && changedFiles > 0) {
+  console.error("Run `pnpm imports:fix` to organize imports and remove unused imports.");
+  process.exitCode = 1;
+}
