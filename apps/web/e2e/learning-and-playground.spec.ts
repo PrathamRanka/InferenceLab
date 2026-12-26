@@ -123,6 +123,15 @@ test("learning catalogue has no automated WCAG 2.1 A/AA violations", async ({
   expect(accessibility.violations).toEqual([]);
 });
 
+test("serving event trace has a semantic textual timeline", async ({ page }) => {
+  await page.goto("/serving/lab");
+  const timeline = page.getByRole("list", {
+    name: /Request event timeline, showing first/,
+  });
+  await expect(timeline).toBeVisible();
+  await expect(timeline.getByRole("listitem").first()).toContainText("req-01");
+});
+
 test("community lab metadata can be validated without executing code", async ({
   page,
 }) => {
