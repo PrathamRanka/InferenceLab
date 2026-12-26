@@ -71,7 +71,7 @@ export function LlmLabClient({ slug }: { slug: string }) {
     <div className="transformer-flow">
       {["Input hidden states", "RMSNorm / LayerNorm", "Masked self-attention", "Residual addition", "RMSNorm / LayerNorm", "Feed-forward network (MLP)", "Residual addition", "Output hidden states"].map((step, index) => <div className="transformer-step" key={step}><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong>{index < 7 && <i aria-hidden="true">↓</i>}</div>)}
     </div>
-    <div className="transformer-branches"><div><strong>Attention sub-layer</strong><p>Mixes information across visible token positions.</p></div><div><strong>MLP sub-layer</strong><p>Transforms each position's features independently.</p></div></div>
+    <div className="transformer-branches"><div><strong>Attention sub-layer</strong><p>Mixes information across visible token positions.</p></div><div><strong>MLP sub-layer</strong><p>Transforms features independently at each position.</p></div></div>
     <p className="llm-disclosure">A common pre-norm decoder block is shown. Specific models may use different normalization, activation, bias and residual layouts.</p>
   </div>;
 
