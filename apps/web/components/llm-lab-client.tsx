@@ -63,7 +63,7 @@ export function LlmLabClient({ slug }: { slug: string }) {
     <label className="llm-control llm-text-control">Token text<input value={token} maxLength={24} onChange={(event) => setToken(event.target.value)} /></label>
     <NumberControl label="Vector dimensions" value={dimensions} min={2} max={16} step={2} onChange={setDimensions} />
     <div className="vector-grid" aria-label="Toy embedding vector">{embedding.map((value, index) => <div className="vector-cell" key={index}><span>d{index}</span><strong>{value.toFixed(3)}</strong><i style={{ height: `${Math.max(5, Math.abs(value) * 100)}%` }} /></div>)}</div>
-    <p className="llm-disclosure">Illustrative deterministic values only. Real embeddings are learned parameters and are not generated from spelling.</p>
+    <p className="llm-disclosure">Illustrative deterministic values only. Real embeddings are learned parameters; these toy values are generated from characters only to make vector shape visible.</p>
   </div>;
 
   if (slug === "transformer") return <div className="llm-lab-interactive">
@@ -103,7 +103,7 @@ export function LlmLabClient({ slug }: { slug: string }) {
       <NumberControl label="Top-k" value={topK} min={1} max={5} onChange={setTopK} />
       <NumberControl label="Top-p" value={topP} min={0.1} max={1} step={0.05} onChange={setTopP} />
     </>}
-    <div className="probability-list">{sampling.map((item) => <div className={`probability-row ${item.kept ? "" : "probability-filtered"}`} key={item.index}><span className="probability-token">{sampleTokens[item.index]}</span><div className="probability-track"><i style={{ width: `${item.probability * 100}%` }} /></div><strong>{(item.probability * 100).toFixed(1)}%</strong><small>{item.kept ? "kept" : "filtered"}</small></div>)}</div>
+    <div className="probability-list">{sampling.map((item) => <div className={`probability-row ${item.kept ? "" : "probability-filtered"}`} key={item.index}><span className="probability-token">{sampleTokens[item.index]}</span><small className="probability-logit">logit {item.logit.toFixed(1)}</small><div className="probability-track"><i style={{ width: `${item.probability * 100}%` }} /></div><strong>{(item.probability * 100).toFixed(1)}%</strong><small>{item.kept ? "kept" : "filtered"}</small></div>)}</div>
     <div className="llm-stat-row"><strong>{sampling.filter((item) => item.kept).length}</strong><span>eligible candidates after filtering</span></div>
     <p className="llm-disclosure">Fixed illustrative logits are used here. The browser is not running a language model, and sampling does not randomly choose a token in this visualizer.</p>
   </div>;
