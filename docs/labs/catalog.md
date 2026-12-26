@@ -67,17 +67,18 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 
 ## E. Production inference optimization
 
-| ID     | Lab                           | Core question                                                | Fidelity    | Status      |
-| ------ | ----------------------------- | ------------------------------------------------------------ | ----------- | ----------- |
-| OPS-01 | Throughput vs latency         | What trade-offs appear under load?                           | Simulated   | Partial     |
-| OPS-02 | Load balancing                | How do routing policies affect tail latency?                 | Simulated   | Planned     |
-| OPS-03 | LoRA-aware routing            | What changes when adapters are loaded on workers?            | Analytical  | Implemented |
-| OPS-04 | Tensor parallelism            | When does sharding help or lose to communication?            | Analytical  | Implemented |
-| OPS-05 | Prefill/decode disaggregation | Why split prompt processing from generation?                 | Analytical  | Implemented |
-| OPS-06 | Benchmark design              | How do warmup, concurrency and workload affect results?      | Methodology | Planned     |
-| OPS-07 | Mixture-of-Experts routing    | How does expert load skew affect capacity?                   | Analytical  | Implemented |
-| OPS-08 | Batching policy comparison    | How do simplified static and continuous assumptions compare? | Analytical  | Implemented |
-| OPS-09 | Inference cost and throughput | How do GPU price and sustained throughput affect unit cost?  | Analytical  | Implemented |
+| ID     | Lab                           | Core question                                                                         | Fidelity    | Status      |
+| ------ | ----------------------------- | ------------------------------------------------------------------------------------- | ----------- | ----------- |
+| OPS-01 | Throughput vs latency         | What trade-offs appear under load?                                                    | Simulated   | Partial     |
+| OPS-02 | Load balancing                | How do routing policies affect tail latency?                                          | Simulated   | Planned     |
+| OPS-03 | LoRA-aware routing            | What changes when adapters are loaded on workers?                                     | Analytical  | Implemented |
+| OPS-04 | Tensor parallelism            | When does sharding help or lose to communication?                                     | Analytical  | Implemented |
+| OPS-05 | Prefill/decode disaggregation | Why split prompt processing from generation?                                          | Analytical  | Implemented |
+| OPS-06 | Benchmark design              | How do warmup, concurrency and workload affect results?                               | Methodology | Planned     |
+| OPS-07 | Mixture-of-Experts routing    | How does expert load skew affect capacity?                                            | Analytical  | Implemented |
+| OPS-08 | Batching policy comparison    | How do simplified static and continuous assumptions compare?                          | Analytical  | Implemented |
+| OPS-09 | Inference cost and throughput | How do GPU price and sustained throughput affect unit cost?                           | Analytical  | Implemented |
+| OPS-10 | Pipeline parallelism          | How do microbatches, fill/drain bubbles and inter-stage communication affect scaling? | Analytical  | Implemented |
 
 ## F. Shared playground learning tools
 
