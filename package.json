@@ -9,8 +9,8 @@
     "dev": "pnpm --filter @inferencelab/web dev",
     "build": "pnpm --filter @inferencelab/web build",
     "lint": "pnpm --filter @inferencelab/web lint",
-    "typecheck": "pnpm --filter @inferencelab/web typecheck && pnpm --filter @inferencelab/simulation-core typecheck",
-    "test": "pnpm --filter @inferencelab/simulation-core test",
+    "typecheck": "pnpm --filter @inferencelab/web typecheck && pnpm --filter @inferencelab/simulation-core typecheck && pnpm --filter @inferencelab/lab-sdk typecheck",
+    "test": "pnpm --filter @inferencelab/simulation-core test && pnpm --filter @inferencelab/lab-sdk test",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
