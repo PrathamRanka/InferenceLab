@@ -1,336 +1,239 @@
 import {
-  ArrowDownRight,
+  Activity,
   ArrowRight,
   ArrowUpRight,
+  AudioWaveform,
+  Blocks,
   BookOpen,
-  ChartNoAxesCombined,
+  BrainCircuit,
   ChevronRight,
+  CircleDot,
   Cpu,
   Gauge,
+  GitBranch,
   MemoryStick,
-  Radio,
+  RadioTower,
   Workflow,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 
-const modules = [
+const labs = [
   {
     number: "01",
     title: "LLM foundations",
-    description:
-      "Follow text through tokenization, embeddings, attention and next-token sampling.",
-    icon: BookOpen,
+    description: "Tokens, embeddings, attention and the path to the next token.",
+    meta: "10 interactive lessons",
     href: "/learn",
-    meta: "10 lessons",
+    icon: BrainCircuit,
+    tone: "violet",
+    size: "wide",
   },
   {
     number: "02",
-    title: "GPU fundamentals",
-    description:
-      "Memory, bandwidth, compute and the hardware limits behind every token.",
-    icon: Cpu,
+    title: "GPU architecture",
+    description: "Understand compute, memory hierarchy and bandwidth.",
+    meta: "Hardware explorer",
     href: "/gpu/architecture",
-    meta: "Interactive explorer",
+    icon: Cpu,
+    tone: "cyan",
+    size: "normal",
   },
   {
     number: "03",
-    title: "Inference systems",
-    description: "Follow a request through scheduling, prefill, KV cache and decode.",
-    icon: Workflow,
-    href: "/serving/lab",
+    title: "Inference serving",
+    description: "Trace scheduling, prefill, KV cache and decode.",
     meta: "Serving simulator",
+    href: "/serving/lab",
+    icon: Workflow,
+    tone: "orange",
+    size: "normal",
   },
   {
     number: "04",
-    title: "Optimization lab",
-    description: "Explore batching, quantization, caching and serving trade-offs.",
-    icon: Gauge,
-    href: "/optimization",
-    meta: "Interactive models",
+    title: "Kernel playground",
+    description: "Map threads, inspect memory access and reason about GPU work.",
+    meta: "Kernel explorer",
+    href: "/kernels",
+    icon: Blocks,
+    tone: "green",
+    size: "normal",
   },
   {
     number: "05",
-    title: "Kernel playground",
-    description: "See how threads move data and execute the work underneath inference.",
-    icon: Cpu,
-    href: "/kernels",
-    meta: "Interactive explorer",
+    title: "Optimization lab",
+    description: "Experiment with batching, quantization and cache trade-offs.",
+    meta: "Interactive experiments",
+    href: "/optimization",
+    icon: Gauge,
+    tone: "blue",
+    size: "normal",
   },
 ];
+
 const stages = [
-  {
-    name: "Request",
-    detail: "Prompt · 1,024 tokens",
-    state: "complete",
-    time: "0.0 ms",
-  },
-  { name: "Prefill", detail: "Process input tokens", state: "active", time: "42.8 ms" },
-  { name: "KV cache", detail: "Store attention states", state: "waiting", time: "—" },
-  { name: "Decode", detail: "Generate output tokens", state: "waiting", time: "—" },
+  { name: "REQUEST", detail: "1,024 input tokens", time: "0.0 ms", state: "done", width: "18%" },
+  { name: "PREFILL", detail: "Parallel prompt processing", time: "42.8 ms", state: "active", width: "49%" },
+  { name: "KV CACHE", detail: "Attention state stored", time: "12.4 GB", state: "queued", width: "32%" },
+  { name: "DECODE", detail: "Token-by-token generation", time: "—", state: "queued", width: "23%" },
+];
+
+const signals = [
+  { label: "TIME TO FIRST TOKEN", value: "42.8", unit: "ms", tone: "cyan" },
+  { label: "KV CACHE", value: "12.4", unit: "GB", tone: "violet" },
+  { label: "THROUGHPUT", value: "—", unit: "tok/s", tone: "muted" },
 ];
 
 export default function HomePage() {
   return (
-    <main>
-      <section className="hero page-wrap">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-line" /> AN INTERACTIVE INFERENCE PLAYGROUND
+    <main className="home-dark">
+      <section className="home-hero page-wrap">
+        <div className="home-hero-copy">
+          <div className="home-eyebrow">
+            <span className="home-live-dot" />
+            THE OPEN INFERENCE WORKBENCH
+            <span className="home-eyebrow-divider">/</span>
+            BUILT FOR BUILDERS
           </div>
           <h1>
-            Understand what
+            Get under the hood
             <br />
-            happens <em>inside</em> an LLM.
+            of <span>every token.</span>
           </h1>
-          <p className="hero-description">
-            Build inference systems. Experiment with GPUs. Find the bottleneck. Learn
-            how modern AI actually runs, one experiment at a time.
+          <p className="home-lede">
+            Learn how modern AI systems actually run. Pull apart the GPU, trace a
+            request, tune the bottlenecks and build the intuition to ship faster
+            inference.
           </p>
-          <div className="hero-actions">
-            <Link href="/playground" className="button button-primary">
-              Start experimenting <ArrowRight size={16} />
+          <div className="home-actions">
+            <Link href="/playground" className="home-button home-button-primary">
+              Open the playground <ArrowUpRight size={16} />
             </Link>
-            <Link href="#modules" className="text-link">
-              Explore the labs <ArrowDownRight size={16} />
+            <Link href="#labs" className="home-button home-button-quiet">
+              Explore the labs <ArrowRight size={15} />
             </Link>
           </div>
-          <div className="hero-footnote">
-            <span className="tiny-check">✓</span> No account. No API key. No GPU
-            required.
+          <div className="home-proofline">
+            <span><CircleDot size={13} /> Browser-first</span>
+            <i />
+            <span>No API key needed</span>
+            <i />
+            <span>Learn by experimenting</span>
           </div>
         </div>
-        <div
-          className="hero-visual"
-          aria-label="Preview of an inference request lifecycle"
-        >
-          <div className="visual-topline">
-            <div className="window-dots">
-              <i />
-              <i />
-              <i />
+
+        <div className="home-console-wrap" aria-label="Illustrative inference request trace">
+          <div className="home-console-glow" />
+          <div className="home-console">
+            <div className="home-console-top">
+              <div className="home-console-brand"><span className="home-console-mark"><Activity size={13} /></span> INFERENCELAB <span className="home-console-slash">/</span> TRACE VIEWER</div>
+              <div className="home-console-live"><span /> LIVE PREVIEW</div>
             </div>
-            <span>REQUEST TRACE / 0001</span>
-            <span className="trace-live">
-              <i /> ILLUSTRATIVE MODEL
-            </span>
-          </div>
-          <div className="trace-heading">
-            <div>
-              <span className="micro-label">MODEL</span>
-              <strong>Llama 3 · 8B</strong>
+            <div className="home-console-model">
+              <div><span>MODEL</span><strong>Llama 3.1 <b>·</b> 8B</strong></div>
+              <div><span>ACCELERATOR</span><strong>NVIDIA A100</strong></div>
+              <div><span>INPUT</span><strong>1,024 tokens</strong></div>
             </div>
-            <div>
-              <span className="micro-label">DEVICE</span>
-              <strong>A100 · 80 GB</strong>
+            <div className="home-pipeline-heading">
+              <span>REQUEST LIFECYCLE</span>
+              <span>TRACE_7F2A <GitBranch size={11} /></span>
             </div>
-            <div>
-              <span className="micro-label">PROMPT</span>
-              <strong>1,024 tokens</strong>
-            </div>
-          </div>
-          <div className="trace-body">
-            <div className="trace-axis">
-              <span>0 ms</span>
-              <span>50 ms</span>
-              <span>100 ms</span>
-              <span>150 ms</span>
-            </div>
-            {stages.map((stage, index) => (
-              <div className={`trace-row trace-${stage.state}`} key={stage.name}>
-                <div className="trace-stage">
-                  <span className="trace-index">0{index + 1}</span>
-                  <div>
-                    <strong>{stage.name}</strong>
-                    <small>{stage.detail}</small>
+            <div className="home-pipeline">
+              {stages.map((stage, index) => (
+                <div className={`home-stage is-${stage.state}`} key={stage.name}>
+                  <div className="home-stage-marker">{stage.state === "done" ? <span>✓</span> : <i />}</div>
+                  <div className="home-stage-content">
+                    <div className="home-stage-label"><strong>{stage.name}</strong><span>{stage.time}</span></div>
+                    <p>{stage.detail}</p>
+                    <div className="home-stage-track"><i style={{ width: stage.width }} /></div>
                   </div>
+                  {index < stages.length - 1 && <div className="home-stage-connector" />}
                 </div>
-                <div className="trace-track">
-                  <span
-                    className="trace-bar"
-                    style={{ width: `${[13, 31, 18, 25][index]}%` }}
-                  />
+              ))}
+            </div>
+            <div className="home-console-metrics">
+              {signals.map((signal) => (
+                <div className={`home-signal signal-${signal.tone}`} key={signal.label}>
+                  <span>{signal.label}</span>
+                  <strong>{signal.value}<small>{signal.unit}</small></strong>
                 </div>
-                <span className="trace-time">{stage.time}</span>
-              </div>
-            ))}
+              ))}
+            </div>
+            <div className="home-console-bottom">
+              <span><span className="home-mini-pulse" /> SIMULATION ENVIRONMENT</span>
+              <span>NOT A HARDWARE BENCHMARK</span>
+            </div>
           </div>
-          <div className="trace-footer">
-            <span>
-              <span className="legend-dot legend-green" /> Complete
-            </span>
-            <span>
-              <span className="legend-dot legend-blue" /> Running
-            </span>
-            <span>
-              <span className="legend-dot legend-muted" /> Waiting
-            </span>
-            <span className="trace-id">TRACE_7F2A</span>
-          </div>
-          <div className="visual-caption">
-            <span>FIG. 01</span> A request, from prompt to generated token.
-          </div>
+          <div className="home-float-chip chip-top"><Zap size={13} /> PREFILL → DECODE</div>
+          <div className="home-float-chip chip-bottom"><MemoryStick size={13} /> MEMORY IS THE BOTTLENECK</div>
         </div>
       </section>
-      <section className="principles page-wrap" id="method">
-        <div className="principle-intro">
-          <span className="section-kicker">THE IDEA</span>
-          <h2>
-            Less watching.
-            <br />
-            <span>More understanding.</span>
-          </h2>
-        </div>
-        <div className="principle-grid">
-          <article>
-            <span className="principle-number">01 / BUILD</span>
-            <Workflow size={19} strokeWidth={1.6} />
-            <h3>Make the system</h3>
-            <p>
-              Connect the pieces of an inference stack and see how a request moves
-              through it.
-            </p>
-          </article>
-          <article>
-            <span className="principle-number">02 / RUN</span>
-            <Radio size={19} strokeWidth={1.6} />
-            <h3>Put it under load</h3>
-            <p>Change traffic, context length and hardware. Watch resources compete.</p>
-          </article>
-          <article>
-            <span className="principle-number">03 / LEARN</span>
-            <ChartNoAxesCombined size={19} strokeWidth={1.6} />
-            <h3>Find the why</h3>
-            <p>
-              Inspect latency, memory and throughput. Understand the trade-off, not just
-              the number.
-            </p>
-          </article>
+
+      <section className="home-signal-rail" aria-label="Inference topics">
+        <div className="page-wrap home-signal-rail-inner">
+          <span>EXPLORE THE STACK</span>
+          <div><Cpu size={14} /> GPU SYSTEMS</div>
+          <div><MemoryStick size={14} /> MEMORY</div>
+          <div><AudioWaveform size={14} /> KERNELS</div>
+          <div><RadioTower size={14} /> SERVING</div>
+          <div><Gauge size={14} /> OPTIMIZATION</div>
         </div>
       </section>
-      <section className="modules-section" id="modules">
-        <div className="page-wrap">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">THE PLAYGROUND</span>
-              <h2>
-                Explore the systems
-                <br />
-                behind the tokens.
-              </h2>
-            </div>
-            <p>
-              Start with the fundamentals or jump straight into a system. Every lab is
-              designed to be explored, changed and run again.
-            </p>
-          </div>
-          <div className="module-grid">
-            {modules.map((module) => {
-              const Icon = module.icon;
-              return (
-                <Link href={module.href} className="module-card" key={module.number}>
-                  <div className="module-card-top">
-                    <span>{module.number}</span>
-                    <Icon size={19} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <h3>{module.title}</h3>
-                    <p>{module.description}</p>
-                  </div>
-                  <div className="module-card-bottom">
-                    <span>{module.meta}</span>
-                    <span className="module-arrow">
-                      <ArrowUpRight size={16} />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      <section className="featured-section page-wrap">
-        <div className="featured-copy">
-          <span className="section-kicker">START HERE / EXPERIMENT 001</span>
-          <h2>
-            Will your model
-            <br />
-            fit on this GPU?
-          </h2>
-          <p>
-            Choose a model size, precision and device. See where the memory goes before
-            you ever load a weight.
-          </p>
-          <Link href="/gpu/memory" className="button button-primary">
-            Try the memory lab <ArrowRight size={16} />
-          </Link>
-          <div className="featured-note">
-            <MemoryStick size={15} /> Weight memory · KV cache · Runtime headroom
-          </div>
-        </div>
-        <div className="memory-preview">
-          <div className="memory-preview-header">
-            <span>MEMORY ALLOCATION</span>
-            <span>ILLUSTRATIVE CONFIG</span>
-          </div>
-          <div className="memory-total">
-            <strong>
-              16.0 <small>GB</small>
-            </strong>
-            <span>Model weights · FP16</span>
-          </div>
-          <div className="memory-bar">
-            <span className="memory-weight" />
-            <span className="memory-cache" />
-            <span className="memory-runtime" />
-          </div>
-          <div className="memory-legend">
-            <div>
-              <i className="memory-weight-dot" />
-              <span>Weights</span>
-              <strong>16.0 GB</strong>
-            </div>
-            <div>
-              <i className="memory-cache-dot" />
-              <span>KV cache</span>
-              <strong>—</strong>
-            </div>
-            <div>
-              <i className="memory-runtime-dot" />
-              <span>Runtime</span>
-              <strong>—</strong>
-            </div>
-          </div>
-          <div className="memory-device">
-            <div>
-              <span className="micro-label">SELECTED DEVICE</span>
-              <strong>NVIDIA A100</strong>
-            </div>
-            <div>
-              <span className="micro-label">TOTAL MEMORY</span>
-              <strong>80 GB</strong>
-            </div>
-            <ChevronRight size={16} />
-          </div>
-          <p className="preview-disclaimer">
-            A preview of the calculator. Actual estimates depend on model architecture
-            and runtime configuration.
-          </p>
-        </div>
-      </section>
-      <section className="closing-band">
-        <div className="page-wrap closing-inner">
+
+      <section className="home-labs page-wrap" id="labs">
+        <div className="home-section-heading">
           <div>
-            <span className="section-kicker">OPEN THE PLAYGROUND</span>
-            <h2>
-              Good systems intuition
-              <br />
-              comes from <em>experiments.</em>
-            </h2>
+            <span className="home-section-kicker">01 / THE WORKBENCH</span>
+            <h2>Pick a layer.<br /><span>Pull it apart.</span></h2>
           </div>
-          <Link href="/simulator" className="button button-light">
-            Build your first system <ArrowUpRight size={16} />
-          </Link>
+          <p>Five connected areas. Start with the fundamentals, jump into a simulator, or follow a bottleneck all the way down to the hardware.</p>
         </div>
+        <div className="home-lab-grid">
+          {labs.map((lab) => {
+            const Icon = lab.icon;
+            return (
+              <Link href={lab.href} className={`home-lab-card tone-${lab.tone} card-${lab.size}`} key={lab.number}>
+                <div className="home-lab-card-top">
+                  <span>{lab.number} <i /> MODULE</span>
+                  <span className="home-lab-icon"><Icon size={19} strokeWidth={1.7} /></span>
+                </div>
+                <div className="home-lab-card-copy">
+                  <h3>{lab.title}</h3>
+                  <p>{lab.description}</p>
+                </div>
+                <div className="home-lab-card-bottom">
+                  <span>{lab.meta}</span>
+                  <span className="home-lab-arrow"><ArrowUpRight size={16} /></span>
+                </div>
+                <div className="home-lab-card-orb" aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="home-method page-wrap">
+        <div className="home-method-copy">
+          <span className="home-section-kicker">02 / THE METHOD</span>
+          <h2>Don't just read<br />about inference.<br /><span>Run the system.</span></h2>
+          <p>Change the workload. Watch the resources move. Inspect the result. Every experiment is built to explain the why behind the number.</p>
+          <Link href="/simulator" className="home-inline-link">Build your first system <ChevronRight size={16} /></Link>
+        </div>
+        <div className="home-method-steps">
+          <article><span>01</span><div><strong>Build</strong><p>Connect the pieces of an inference stack and see how requests flow.</p></div><Workflow size={19} /></article>
+          <article><span>02</span><div><strong>Stress</strong><p>Change traffic, context length and hardware. Find what gets saturated.</p></div><Activity size={19} /></article>
+          <article><span>03</span><div><strong>Understand</strong><p>Inspect latency, memory and throughput. Learn the trade-offs.</p></div><Zap size={19} /></article>
+        </div>
+      </section>
+
+      <section className="home-final-cta page-wrap">
+        <div className="home-final-grid" aria-hidden="true" />
+        <div className="home-final-copy">
+          <span className="home-section-kicker">03 / START EXPERIMENTING</span>
+          <h2>The fastest way to learn<br />is to <span>make it run.</span></h2>
+          <p>No account. No API key. Just systems, experiments and better engineering intuition.</p>
+        </div>
+        <Link href="/playground" className="home-button home-button-primary">Launch playground <ArrowUpRight size={16} /></Link>
       </section>
     </main>
   );
