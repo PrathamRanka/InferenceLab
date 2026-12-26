@@ -18,4 +18,17 @@ describe("EventQueue", () => {
     expect(queue.pop()?.requestId).toBe("earlier");
     expect(queue.pop()?.requestId).toBe("later");
   });
+
+  it("preserves stable event order across mixed timestamps and insertion order", () => {
+    const queue = new EventQueue();
+    const events = [
+      { id: 7, atMs: 4, type: "arrival" as const, requestId: "a" },
+      { id: 2, atMs: 4, type: "prefill-complete" as const, requestId: "b" },
+      { id: 9, atMs: 2, type: "decode-token" as const, requestId: "c" },
+      { id: 1, atMs: 4, type: "arrival" as const, requestId: "d" },
+    ];
+    events.forEach((event) => queue.push(event));
+    expect([queue.pop()?.requestId, queue.pop()?.requestId, queue.pop()?.requestId, queue.pop()?.requestId])
+      .toEqual(["c", "d", "b", "a"]);
+  });
 });
