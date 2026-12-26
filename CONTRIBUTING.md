@@ -25,6 +25,10 @@ Read [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md) first. The docs
 - Do not mark planned labs as implemented based on static UI.
 - Every visible control must perform its advertised action.
 
+## Community lab contributions
+
+Community lab metadata must validate against `@inferencelab/lab-sdk`. Include stable IDs, semantic version, prerequisites, control defaults, formula, assumptions, limitations, tests and fidelity. Executable runtime code must be reviewed and bundled as trusted application code. Do not submit JavaScript in JSON or ask the browser to execute remote code. Benchmark claims require measured provenance and the metadata described in [the benchmark policy](docs/ecosystem/benchmark-data.md).
+
 ## Pull requests
 
 Include summary, requirement/phase, rationale, validation commands and actual results, known limitations, and screenshots for material UI changes. Never state checks passed unless they were run. Keep the agreed base branch unchanged; PRs target `main`.
