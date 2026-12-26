@@ -158,7 +158,7 @@ Fidelity labels:
 | Error monitoring | Research | P2 | 6 | Decide whether external service is justified. |
 | Deployment and rollback guide | Partial | P1 | 6 | Vercel deployment and rollback runbook documented; production deployment and rollback drill not performed. |
 | User accounts and cloud sync | Deferred | P3 | 7 | Requires explicit identity, privacy, retention, deletion and security decisions; local-first use remains available. |
-| Community lab contributions | Partial | P3 | 7 | Versioned lab metadata schema and trusted-runtime contribution policy exist; no hosted submission/review portal. |
+| Community lab contributions | Partial | P3 | 7 | Versioned lab metadata schema, trusted-runtime policy and local JSON validator/preview exist; no hosted submission/review portal. |
 | Instructor/cohort features | Partial | P3 | 7 | Versioned course-path metadata schema exists; no instructor dashboard, cohorts or learner reporting. |
 | Real benchmark dataset | Partial | P2 | 6/7 | Measured-run dataset schema and provenance policy exist; no public measured dataset is bundled. |
 | External engine integrations | Partial | P3 | 7 | Typed adapter contract exists; no vLLM, SGLang or TensorRT-LLM adapter is implemented. |
