@@ -101,7 +101,10 @@ export default function SimulatorPage() {
           <div>
             <span className="section-kicker">INTERACTIVE NOW</span>
             <strong>Try the topology editor</strong>
-            <p>Add nodes, connect components and arrange a serving path. The graph is currently an editable visual model, not an execution graph.</p>
+            <p>
+              Add nodes, connect components and arrange a serving path. The graph is
+              currently an editable visual model, not an execution graph.
+            </p>
           </div>
           <Link className="button button-primary" href="/serving/lab">
             Open Serving Lab <ArrowRight size={15} />
