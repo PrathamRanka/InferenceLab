@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import {
   applyRope,
   calculateSampling,
@@ -79,9 +79,9 @@ export function LlmLabClient({ slug }: { slug: string }) {
     <div className="control-heading"><span>ATTENTION WEIGHTS</span><span>TOY SINGLE HEAD</span></div>
     <NumberControl label="Token positions" value={sequenceLength} min={2} max={8} onChange={setSequenceLength} />
     {slug === "causal-masking" && <label className="llm-toggle"><input type="checkbox" checked={causal} onChange={(event) => setCausal(event.target.checked)} /> Apply causal mask <span>{causal ? "Future positions blocked" : "All positions visible"}</span></label>}
-    <div className="attention-matrix" role="img" aria-label={`Attention probability matrix with ${sequenceLength} token positions. Dark cells are masked.`}>
+    <div className="attention-matrix" style={{ gridTemplateColumns: `58px repeat(${sequenceLength}, minmax(0, 1fr))` }} role="img" aria-label={`Attention probability matrix with ${sequenceLength} token positions. Dark cells are masked.`}>
       <div className="attention-corner">Q ↓ / K →</div>{Array.from({ length: sequenceLength }, (_, index) => <div className="attention-axis" key={index}>K{index}</div>)}
-      {attention.probabilities.map((row, rowIndex) => <><div className="attention-axis" key={`q${rowIndex}`}>Q{rowIndex}</div>{row.map((value, columnIndex) => <div className={`attention-cell ${attention.mask[rowIndex][columnIndex] ? "is-masked" : ""}`} key={columnIndex} title={attention.mask[rowIndex][columnIndex] ? "Masked future position" : `Probability ${value.toFixed(3)}`}><strong>{attention.mask[rowIndex][columnIndex] ? "×" : value.toFixed(2)}</strong></div>)}</>)}
+      {attention.probabilities.map((row, rowIndex) => <Fragment key={rowIndex}><div className="attention-axis">Q{rowIndex}</div>{row.map((value, columnIndex) => <div className={`attention-cell ${attention.mask[rowIndex][columnIndex] ? "is-masked" : ""}`} key={columnIndex} title={attention.mask[rowIndex][columnIndex] ? "Masked future position" : `Probability ${value.toFixed(3)}`}><strong>{attention.mask[rowIndex][columnIndex] ? "×" : value.toFixed(2)}</strong></div>)}</Fragment>)}
     </div>
     <div className="llm-legend"><span><i className="legend-visible" /> Visible probability</span><span><i className="legend-masked" /> Masked position</span></div>
     <div className="qkv-explainer"><div><strong>Q · Query</strong><p>What this position is looking for.</p></div><div><strong>K · Key</strong><p>What each position offers for matching.</p></div><div><strong>V · Value</strong><p>Information mixed using attention weights.</p></div></div>
