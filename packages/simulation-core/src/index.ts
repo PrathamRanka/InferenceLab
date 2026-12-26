@@ -22,3 +22,4 @@ export type { AttentionResult, PrefillDecodeEstimate, SamplingInput, TokenPiece,
 
 export { calculateOptimizationExperiment } from "./optimization";
 export type { ExperimentMetric, ExperimentValues, OptimizationLabId, OptimizationResult } from "./optimization";
+\nexport { PRECISIONS, MEMORY_HIERARCHY, GPU_PROFILES, comparePrecision, calculateRoofline, estimateOccupancy, estimateTiledMatmul, estimateCoalescing } from "./gpu";\nexport type { PrecisionName, PrecisionSpec, RooflineInput, OccupancyInput, TilingInput, GpuProfile } from "./gpu";\nexport { simulateServing, estimateKvBlocks } from "./serving";\nexport type { BatchingPolicy, ServingConfig, ServingRequestInput, ServingResult, ServingTraceEvent, ServingRequestMetric } from "./serving";\n
