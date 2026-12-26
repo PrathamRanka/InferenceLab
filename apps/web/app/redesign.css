@@ -9,7 +9,7 @@
   --muted-light: #62695f;
   --line: #deded4;
   --line-strong: #c9cbbf;
-  --accent: #f05a28;
+  --accent: #b83d1b;
   --accent-dark: #b83d1b;
   --accent-soft: #fff0e9;
   --green: #426b51;
@@ -270,7 +270,7 @@ a {
   grid-column: 1 / -1;
   padding-top: 15px;
   border-top: 1px solid var(--line);
-  color: #81877d;
+  color: #5f675e;
   font:
     9px var(--font-geist-mono),
     monospace;
@@ -712,7 +712,7 @@ main {
   justify-content: space-between;
 }
 .module-card-top {
-  color: #7b8379;
+  color: #5f675e;
   font:
     9px var(--font-geist-mono),
     monospace;
@@ -1110,7 +1110,7 @@ select:focus,
 input:focus,
 textarea:focus {
   border-color: var(--accent);
-  outline: 2px solid #f05a2826;
+  outline: 2px solid #b83d1b26;
   outline-offset: 1px;
 }
 .range-labels {
@@ -1461,7 +1461,7 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #7a8278;
+  color: #5f675e;
   font-size: 9px;
 }
 .learn-card > svg {
@@ -2097,7 +2097,7 @@ textarea:focus {
 }
 .serving-graph-node.selected {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px #f05a2825;
+  box-shadow: 0 0 0 2px #b83d1b25;
 }
 .serving-graph-edges path {
   stroke: #728b75;
