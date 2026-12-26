@@ -110,7 +110,7 @@ Fidelity labels:
 | Multi-GPU communication              | Planned     |       P2 |   3/4 | Analytical                                                                                   |
 | Request traces and event timeline    | Implemented |       P1 |     3 | Simulated                                                                                    |
 | Interactive serving trace playback   | Implemented |       P1 |     3 | Browser playback of precomputed deterministic events; not discrete-event execution.          |
-| Serving graph editor                 | Planned     |       P2 |     3 | Editable nodes, connections, validation and saved topology are not implemented.              |
+| Serving graph editor                 | Partial     |       P2 |     3 | Drag-and-drop palette, node repositioning, click-to-connect and node removal work locally; typed configuration, topology validation, persistence and execution remain. |
 | Discrete-event execution engine      | Planned     |       P1 |     3 | Virtual-time event queue, stepping, cancellation and event-driven state are not implemented. |
 | Deterministic scenarios and seeds    | Planned     |       P0 |   0/3 | Simulated                                                                                    |
 | Real cancellation and progress       | Planned     |       P0 |   0/3 | Simulated                                                                                    |
