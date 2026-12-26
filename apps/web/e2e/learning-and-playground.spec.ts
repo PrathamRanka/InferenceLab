@@ -129,7 +129,9 @@ test("serving simulator starts idle and plays an interactive event trace", async
 }) => {
   await page.goto("/serving/lab");
   await expect(page.getByText("NO SIMULATION RUNNING")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "No simulation running" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "No simulation running" }),
+  ).toBeVisible();
   await expect(page.getByText("0 / 0 EVENTS")).toBeVisible();
 
   await page.getByRole("button", { name: "Run simulation" }).click();
@@ -141,7 +143,9 @@ test("serving simulator starts idle and plays an interactive event trace", async
   await expect(page.getByText("SIMULATION PAUSED")).toBeVisible();
   const eventBeforeStep = await page.locator(".serving-clock-row strong").textContent();
   await page.getByRole("button", { name: "Step one event" }).click();
-  await expect(page.locator(".serving-clock-row strong")).not.toHaveText(eventBeforeStep ?? "");
+  await expect(page.locator(".serving-clock-row strong")).not.toHaveText(
+    eventBeforeStep ?? "",
+  );
 
   await page.getByLabel("Playback speed").selectOption("4");
   await page.getByRole("button", { name: "Resume" }).click();

@@ -89,13 +89,16 @@ export default function ServingLabPage() {
 
   useEffect(() => {
     if (runState !== "running" || !result) return;
-    const timer = window.setTimeout(() => {
-      if (cursor + 1 >= result.events.length) {
-        setRunState("complete");
-      } else {
-        setCursor(cursor + 1);
-      }
-    }, Math.max(18, 105 / speed));
+    const timer = window.setTimeout(
+      () => {
+        if (cursor + 1 >= result.events.length) {
+          setRunState("complete");
+        } else {
+          setCursor(cursor + 1);
+        }
+      },
+      Math.max(18, 105 / speed),
+    );
     return () => window.clearTimeout(timer);
   }, [runState, result, speed, cursor]);
 
@@ -137,23 +140,38 @@ export default function ServingLabPage() {
     <main className="serving-shell">
       <header className="serving-topbar">
         <Link className="serving-brand" href="/">
-          <span className="serving-brand-mark"><Activity size={17} /></span>
-          <span>inference<span>lab</span></span>
+          <span className="serving-brand-mark">
+            <Activity size={17} />
+          </span>
+          <span>
+            inference<span>lab</span>
+          </span>
         </Link>
         <div className="serving-topbar-meta">
           <span className="serving-build-dot" />
           EDUCATIONAL SCHEDULER
           <span className="serving-topbar-divider" />
-          <Link href="/" className="serving-back-link"><ArrowLeft size={13} /> Overview</Link>
+          <Link href="/" className="serving-back-link">
+            <ArrowLeft size={13} /> Overview
+          </Link>
         </div>
       </header>
 
       <div className="serving-workspace">
         <section className="serving-heading">
           <div>
-            <div className="serving-kicker">PHASE 03 <span>/</span> INFERENCE SERVING SYSTEMS</div>
-            <h1>Watch requests move<br />through the serving stack.</h1>
-            <p>Configure a workload, start the trace, then watch requests queue, get admitted, prefill, decode and complete.</p>
+            <div className="serving-kicker">
+              PHASE 03 <span>/</span> INFERENCE SERVING SYSTEMS
+            </div>
+            <h1>
+              Watch requests move
+              <br />
+              through the serving stack.
+            </h1>
+            <p>
+              Configure a workload, start the trace, then watch requests queue, get
+              admitted, prefill, decode and complete.
+            </p>
           </div>
           <div className={`serving-run-status ${runState}`}>
             <span />
@@ -167,114 +185,310 @@ export default function ServingLabPage() {
         <section className="serving-layout">
           <aside className="serving-controls">
             <div className="serving-panel-title">
-              <div><span className="serving-panel-index">01</span><h2>Workload config</h2></div>
-              <button type="button" className="serving-reset-link" onClick={() => {
-                setPolicy("continuous"); setBatch(4); setPrefillRate(120);
-                setDecodeRate(2); setCapacity(128); setAdmission(true); resetRun();
-              }}><RotateCcw size={12} /> Reset</button>
+              <div>
+                <span className="serving-panel-index">01</span>
+                <h2>Workload config</h2>
+              </div>
+              <button
+                type="button"
+                className="serving-reset-link"
+                onClick={() => {
+                  setPolicy("continuous");
+                  setBatch(4);
+                  setPrefillRate(120);
+                  setDecodeRate(2);
+                  setCapacity(128);
+                  setAdmission(true);
+                  resetRun();
+                }}
+              >
+                <RotateCcw size={12} /> Reset
+              </button>
             </div>
             <div className="serving-control-group">
               <label htmlFor="batch-policy">Scheduling policy</label>
-              <select id="batch-policy" value={policy} onChange={(event) => updateConfig(() => setPolicy(event.target.value as BatchingPolicy))}>
+              <select
+                id="batch-policy"
+                value={policy}
+                onChange={(event) =>
+                  updateConfig(() => setPolicy(event.target.value as BatchingPolicy))
+                }
+              >
                 <option value="static">Static batching</option>
                 <option value="continuous">Continuous · sequence admission</option>
               </select>
-              <p>Continuous mode is simplified sequence-level admission, not token-level interleaving.</p>
+              <p>
+                Continuous mode is simplified sequence-level admission, not token-level
+                interleaving.
+              </p>
             </div>
             <div className="serving-control-group">
-              <label htmlFor="batch-size"><span>Maximum batch size</span><strong>{batch}</strong></label>
-              <input id="batch-size" type="range" min="1" max="8" value={batch} onChange={(event) => updateConfig(() => setBatch(Number(event.target.value)))} />
-              <div className="serving-range-labels"><span>1 request</span><span>8 requests</span></div>
+              <label htmlFor="batch-size">
+                <span>Maximum batch size</span>
+                <strong>{batch}</strong>
+              </label>
+              <input
+                id="batch-size"
+                type="range"
+                min="1"
+                max="8"
+                value={batch}
+                onChange={(event) =>
+                  updateConfig(() => setBatch(Number(event.target.value)))
+                }
+              />
+              <div className="serving-range-labels">
+                <span>1 request</span>
+                <span>8 requests</span>
+              </div>
             </div>
             <div className="serving-control-group">
-              <label htmlFor="prefill-rate"><span>Prefill throughput</span><strong>{prefillRate} tok/ms</strong></label>
-              <input id="prefill-rate" type="range" min="20" max="500" step="10" value={prefillRate} onChange={(event) => updateConfig(() => setPrefillRate(Number(event.target.value)))} />
-              <div className="serving-range-labels"><span>20 tok/ms</span><span>500 tok/ms</span></div>
+              <label htmlFor="prefill-rate">
+                <span>Prefill throughput</span>
+                <strong>{prefillRate} tok/ms</strong>
+              </label>
+              <input
+                id="prefill-rate"
+                type="range"
+                min="20"
+                max="500"
+                step="10"
+                value={prefillRate}
+                onChange={(event) =>
+                  updateConfig(() => setPrefillRate(Number(event.target.value)))
+                }
+              />
+              <div className="serving-range-labels">
+                <span>20 tok/ms</span>
+                <span>500 tok/ms</span>
+              </div>
             </div>
             <div className="serving-control-group">
-              <label htmlFor="decode-rate"><span>Decode throughput</span><strong>{decodeRate} tok/ms</strong></label>
-              <input id="decode-rate" type="range" min="0.5" max="10" step="0.5" value={decodeRate} onChange={(event) => updateConfig(() => setDecodeRate(Number(event.target.value)))} />
-              <div className="serving-range-labels"><span>0.5 tok/ms</span><span>10 tok/ms</span></div>
+              <label htmlFor="decode-rate">
+                <span>Decode throughput</span>
+                <strong>{decodeRate} tok/ms</strong>
+              </label>
+              <input
+                id="decode-rate"
+                type="range"
+                min="0.5"
+                max="10"
+                step="0.5"
+                value={decodeRate}
+                onChange={(event) =>
+                  updateConfig(() => setDecodeRate(Number(event.target.value)))
+                }
+              />
+              <div className="serving-range-labels">
+                <span>0.5 tok/ms</span>
+                <span>10 tok/ms</span>
+              </div>
             </div>
             <div className="serving-control-group">
-              <label htmlFor="kv-capacity"><span>KV block capacity</span><strong>{capacity} blocks</strong></label>
-              <input id="kv-capacity" type="range" min="8" max="512" step="8" value={capacity} onChange={(event) => updateConfig(() => setCapacity(Number(event.target.value)))} />
-              <div className="serving-range-labels"><span>8 blocks</span><span>512 blocks</span></div>
+              <label htmlFor="kv-capacity">
+                <span>KV block capacity</span>
+                <strong>{capacity} blocks</strong>
+              </label>
+              <input
+                id="kv-capacity"
+                type="range"
+                min="8"
+                max="512"
+                step="8"
+                value={capacity}
+                onChange={(event) =>
+                  updateConfig(() => setCapacity(Number(event.target.value)))
+                }
+              />
+              <div className="serving-range-labels">
+                <span>8 blocks</span>
+                <span>512 blocks</span>
+              </div>
             </div>
             <label className="serving-checkbox">
-              <input type="checkbox" checked={admission} onChange={(event) => updateConfig(() => setAdmission(event.target.checked))} />
-              <span><strong>Admission control</strong><small>Reject requests when KV capacity is exhausted.</small></span>
+              <input
+                type="checkbox"
+                checked={admission}
+                onChange={(event) =>
+                  updateConfig(() => setAdmission(event.target.checked))
+                }
+              />
+              <span>
+                <strong>Admission control</strong>
+                <small>Reject requests when KV capacity is exhausted.</small>
+              </span>
             </label>
             <div className="serving-config-summary">
-              <span>WORKLOAD</span><strong>{REQUEST_COUNT} requests</strong>
-              <span>MODEL</span><strong>Shared prefill + decode worker</strong>
-              <span>KV BLOCK SIZE</span><strong>64 tokens</strong>
+              <span>WORKLOAD</span>
+              <strong>{REQUEST_COUNT} requests</strong>
+              <span>MODEL</span>
+              <strong>Shared prefill + decode worker</strong>
+              <span>KV BLOCK SIZE</span>
+              <strong>64 tokens</strong>
             </div>
           </aside>
 
           <div className="serving-main-column">
             <section className="serving-panel serving-console">
               <div className="serving-console-head">
-                <div><span className="serving-panel-index">02</span><h2>Live execution</h2></div>
-                <span className="serving-console-tag">DETERMINISTIC TRACE PLAYBACK</span>
+                <div>
+                  <span className="serving-panel-index">02</span>
+                  <h2>Live execution</h2>
+                </div>
+                <span className="serving-console-tag">
+                  DETERMINISTIC TRACE PLAYBACK
+                </span>
               </div>
 
               {runState === "idle" ? (
                 <div className="serving-empty-state">
-                  <div className="serving-empty-icon"><Activity size={23} /></div>
+                  <div className="serving-empty-icon">
+                    <Activity size={23} />
+                  </div>
                   <span className="serving-empty-eyebrow">READY WHEN YOU ARE</span>
                   <h3>No simulation running</h3>
-                  <p>Set the scheduler parameters on the left, then run the workload to see each request move through the system.</p>
-                  <button type="button" className="serving-primary-button" onClick={runSimulation}><Play size={14} fill="currentColor" /> Run simulation</button>
-                  <span className="serving-empty-footnote">12 synthetic requests · no GPU required</span>
+                  <p>
+                    Set the scheduler parameters on the left, then run the workload to
+                    see each request move through the system.
+                  </p>
+                  <button
+                    type="button"
+                    className="serving-primary-button"
+                    onClick={runSimulation}
+                  >
+                    <Play size={14} fill="currentColor" /> Run simulation
+                  </button>
+                  <span className="serving-empty-footnote">
+                    12 synthetic requests · no GPU required
+                  </span>
                 </div>
               ) : (
                 <>
                   <div className="serving-playback-bar">
                     <div className="serving-playback-actions">
                       {runState === "running" ? (
-                        <button type="button" className="serving-primary-button" onClick={() => setRunState("paused")}><Pause size={13} /> Pause</button>
+                        <button
+                          type="button"
+                          className="serving-primary-button"
+                          onClick={() => setRunState("paused")}
+                        >
+                          <Pause size={13} /> Pause
+                        </button>
                       ) : (
-                        <button type="button" className="serving-primary-button" onClick={() => {
-                          if (runState === "complete") setCursor(0);
-                          setRunState("running");
-                        }}><Play size={13} fill="currentColor" /> {runState === "complete" ? "Replay" : "Resume"}</button>
+                        <button
+                          type="button"
+                          className="serving-primary-button"
+                          onClick={() => {
+                            if (runState === "complete") setCursor(0);
+                            setRunState("running");
+                          }}
+                        >
+                          <Play size={13} fill="currentColor" />{" "}
+                          {runState === "complete" ? "Replay" : "Resume"}
+                        </button>
                       )}
-                      <button type="button" className="serving-icon-button" aria-label="Step one event" title="Step one event" onClick={() => {
-                        const next = Math.min(cursor + 1, (result?.events.length ?? 1) - 1);
-                        setCursor(next);
-                        setRunState(next >= (result?.events.length ?? 1) - 1 ? "complete" : "paused");
-                      }}><SkipForward size={14} /></button>
-                      <button type="button" className="serving-icon-button" aria-label="Reset playback" title="Reset playback" onClick={resetRun}><RotateCcw size={14} /></button>
+                      <button
+                        type="button"
+                        className="serving-icon-button"
+                        aria-label="Step one event"
+                        title="Step one event"
+                        onClick={() => {
+                          const next = Math.min(
+                            cursor + 1,
+                            (result?.events.length ?? 1) - 1,
+                          );
+                          setCursor(next);
+                          setRunState(
+                            next >= (result?.events.length ?? 1) - 1
+                              ? "complete"
+                              : "paused",
+                          );
+                        }}
+                      >
+                        <SkipForward size={14} />
+                      </button>
+                      <button
+                        type="button"
+                        className="serving-icon-button"
+                        aria-label="Reset playback"
+                        title="Reset playback"
+                        onClick={resetRun}
+                      >
+                        <RotateCcw size={14} />
+                      </button>
                     </div>
-                    <label className="serving-speed-control">PLAYBACK
-                      <select aria-label="Playback speed" value={speed} onChange={(event) => setSpeed(Number(event.target.value))}>
-                        <option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option>
+                    <label className="serving-speed-control">
+                      PLAYBACK
+                      <select
+                        aria-label="Playback speed"
+                        value={speed}
+                        onChange={(event) => setSpeed(Number(event.target.value))}
+                      >
+                        <option value="0.5">0.5×</option>
+                        <option value="1">1×</option>
+                        <option value="2">2×</option>
+                        <option value="4">4×</option>
                       </select>
                     </label>
                   </div>
-                  <div className="serving-progress-track"><span style={{ width: `${eventProgress}%` }} /></div>
-                  <div className="serving-clock-row"><span>EVENT {Math.min(cursor + 1, result?.events.length ?? 0)} / {result?.events.length ?? 0}</span><strong><Clock3 size={12} /> T+ {currentEvent?.atMs.toFixed(1) ?? "0.0"} ms</strong></div>
+                  <div className="serving-progress-track">
+                    <span style={{ width: `${eventProgress}%` }} />
+                  </div>
+                  <div className="serving-clock-row">
+                    <span>
+                      EVENT {Math.min(cursor + 1, result?.events.length ?? 0)} /{" "}
+                      {result?.events.length ?? 0}
+                    </span>
+                    <strong>
+                      <Clock3 size={12} /> T+ {currentEvent?.atMs.toFixed(1) ?? "0.0"}{" "}
+                      ms
+                    </strong>
+                  </div>
                   <div className="serving-live-stats">
-                    <div><span>IN FLIGHT</span><strong>{live.active.toString().padStart(2, "0")}</strong></div>
-                    <div><span>QUEUED</span><strong>{live.queued.toString().padStart(2, "0")}</strong></div>
-                    <div><span>COMPLETED</span><strong>{live.completed.toString().padStart(2, "0")}</strong></div>
-                    <div><span>REJECTED</span><strong>{live.rejected.toString().padStart(2, "0")}</strong></div>
+                    <div>
+                      <span>IN FLIGHT</span>
+                      <strong>{live.active.toString().padStart(2, "0")}</strong>
+                    </div>
+                    <div>
+                      <span>QUEUED</span>
+                      <strong>{live.queued.toString().padStart(2, "0")}</strong>
+                    </div>
+                    <div>
+                      <span>COMPLETED</span>
+                      <strong>{live.completed.toString().padStart(2, "0")}</strong>
+                    </div>
+                    <div>
+                      <span>REJECTED</span>
+                      <strong>{live.rejected.toString().padStart(2, "0")}</strong>
+                    </div>
                   </div>
                   <div className="serving-request-grid">
                     {REQUESTS.map((request) => {
                       const event = latestByRequest.get(request.id);
                       const tone = event ? stageTone(event.stage) : "waiting";
-                      return <div className={`serving-request-chip ${tone}`} key={request.id}>
-                        <span className="serving-request-led" />
-                        <strong>{request.id}</strong>
-                        <small>{event?.stage ?? "not arrived"}</small>
-                      </div>;
+                      return (
+                        <div
+                          className={`serving-request-chip ${tone}`}
+                          key={request.id}
+                        >
+                          <span className="serving-request-led" />
+                          <strong>{request.id}</strong>
+                          <small>{event?.stage ?? "not arrived"}</small>
+                        </div>
+                      );
                     })}
                   </div>
                   <div className="serving-current-event" aria-live="polite">
                     <span className="serving-current-event-dot" />
-                    <div><small>NOW HAPPENING</small><strong>{currentEvent ? `${currentEvent.requestId} · ${currentEvent.stage}` : "Waiting for first event"}</strong><p>{currentEvent?.detail ?? "The event stream is ready."}</p></div>
+                    <div>
+                      <small>NOW HAPPENING</small>
+                      <strong>
+                        {currentEvent
+                          ? `${currentEvent.requestId} · ${currentEvent.stage}`
+                          : "Waiting for first event"}
+                      </strong>
+                      <p>{currentEvent?.detail ?? "The event stream is ready."}</p>
+                    </div>
                   </div>
                 </>
               )}
@@ -282,41 +496,98 @@ export default function ServingLabPage() {
 
             <section className="serving-panel serving-event-panel">
               <div className="serving-console-head">
-                <div><span className="serving-panel-index">03</span><h2>Event stream</h2></div>
-                <span className="serving-console-tag">{visibleEvents.length} / {result?.events.length ?? 0} EVENTS</span>
+                <div>
+                  <span className="serving-panel-index">03</span>
+                  <h2>Event stream</h2>
+                </div>
+                <span className="serving-console-tag">
+                  {visibleEvents.length} / {result?.events.length ?? 0} EVENTS
+                </span>
               </div>
               {visibleEvents.length === 0 ? (
-                <div className="serving-stream-empty"><CircleDot size={15} /><span>Events will appear here when you start a simulation.</span></div>
+                <div className="serving-stream-empty">
+                  <CircleDot size={15} />
+                  <span>Events will appear here when you start a simulation.</span>
+                </div>
               ) : (
                 <div className="serving-event-stream" aria-live="off">
-                  {visibleEvents.slice(-9).reverse().map((event, index) => (
-                    <div className={`serving-event-row ${index === 0 ? "latest" : ""}`} key={`${event.requestId}-${event.stage}-${cursor - index}`}>
-                      <time>{event.atMs.toFixed(1)}<small>ms</small></time>
-                      <span className={`serving-event-mark ${stageTone(event.stage)}`} />
-                      <strong>{event.requestId}</strong>
-                      <span className="serving-event-stage">{event.stage}</span>
-                      <p>{event.detail}</p>
-                    </div>
-                  ))}
+                  {visibleEvents
+                    .slice(-9)
+                    .reverse()
+                    .map((event, index) => (
+                      <div
+                        className={`serving-event-row ${index === 0 ? "latest" : ""}`}
+                        key={`${event.requestId}-${event.stage}-${cursor - index}`}
+                      >
+                        <time>
+                          {event.atMs.toFixed(1)}
+                          <small>ms</small>
+                        </time>
+                        <span
+                          className={`serving-event-mark ${stageTone(event.stage)}`}
+                        />
+                        <strong>{event.requestId}</strong>
+                        <span className="serving-event-stage">{event.stage}</span>
+                        <p>{event.detail}</p>
+                      </div>
+                    ))}
                 </div>
               )}
             </section>
 
             <section className="serving-panel serving-metrics-panel">
               <div className="serving-console-head">
-                <div><span className="serving-panel-index">04</span><h2>Run metrics</h2></div>
-                <span className="serving-console-tag">{runState === "complete" ? "FINAL RESULT" : "AVAILABLE AFTER RUN"}</span>
+                <div>
+                  <span className="serving-panel-index">04</span>
+                  <h2>Run metrics</h2>
+                </div>
+                <span className="serving-console-tag">
+                  {runState === "complete" ? "FINAL RESULT" : "AVAILABLE AFTER RUN"}
+                </span>
               </div>
               {runState !== "complete" || !result ? (
-                <div className="serving-metrics-placeholder"><Gauge size={17} /><span>Final latency and throughput metrics appear when the trace completes.</span></div>
+                <div className="serving-metrics-placeholder">
+                  <Gauge size={17} />
+                  <span>
+                    Final latency and throughput metrics appear when the trace
+                    completes.
+                  </span>
+                </div>
               ) : (
                 <div className="serving-final-metrics">
-                  <div><span>THROUGHPUT</span><strong>{result.throughputTokensPerSecond.toFixed(1)}<small>tok/s</small></strong></div>
-                  <div><span>P50 E2E</span><strong>{formatMs(result.p50E2eMs)}</strong></div>
-                  <div><span>P95 E2E</span><strong>{formatMs(result.p95E2eMs)}</strong></div>
-                  <div><span>PEAK ACTIVE</span><strong>{result.peakActive}<small>seq</small></strong></div>
-                  <div><span>PEAK KV BLOCKS</span><strong>{result.peakKvBlocks}<small>blocks</small></strong></div>
-                  <div><span>REJECTED</span><strong>{result.rejected}</strong></div>
+                  <div>
+                    <span>THROUGHPUT</span>
+                    <strong>
+                      {result.throughputTokensPerSecond.toFixed(1)}
+                      <small>tok/s</small>
+                    </strong>
+                  </div>
+                  <div>
+                    <span>P50 E2E</span>
+                    <strong>{formatMs(result.p50E2eMs)}</strong>
+                  </div>
+                  <div>
+                    <span>P95 E2E</span>
+                    <strong>{formatMs(result.p95E2eMs)}</strong>
+                  </div>
+                  <div>
+                    <span>PEAK ACTIVE</span>
+                    <strong>
+                      {result.peakActive}
+                      <small>seq</small>
+                    </strong>
+                  </div>
+                  <div>
+                    <span>PEAK KV BLOCKS</span>
+                    <strong>
+                      {result.peakKvBlocks}
+                      <small>blocks</small>
+                    </strong>
+                  </div>
+                  <div>
+                    <span>REJECTED</span>
+                    <strong>{result.rejected}</strong>
+                  </div>
                 </div>
               )}
             </section>
@@ -324,14 +595,51 @@ export default function ServingLabPage() {
         </section>
 
         <section className="serving-fidelity-note">
-          <div><Cpu size={15} /><strong>What is actually running?</strong></div>
-          <p>This page computes a deterministic educational schedule, then plays its event trace in the browser. It is not a real-time GPU simulation, does not launch CUDA kernels, and does not reproduce production token-level continuous batching or PagedAttention. Prefill/decode rates are user-supplied assumptions.</p>
+          <div>
+            <Cpu size={15} />
+            <strong>What is actually running?</strong>
+          </div>
+          <p>
+            This page computes a deterministic educational schedule, then plays its
+            event trace in the browser. It is not a real-time GPU simulation, does not
+            launch CUDA kernels, and does not reproduce production token-level
+            continuous batching or PagedAttention. Prefill/decode rates are
+            user-supplied assumptions.
+          </p>
         </section>
         <section className="serving-next-milestones">
-          <div className="serving-panel-title"><div><span className="serving-panel-index">NEXT</span><h2>Simulator roadmap</h2></div><span>PLANNED · NOT IMPLEMENTED</span></div>
+          <div className="serving-panel-title">
+            <div>
+              <span className="serving-panel-index">NEXT</span>
+              <h2>Simulator roadmap</h2>
+            </div>
+            <span>PLANNED · NOT IMPLEMENTED</span>
+          </div>
           <div className="serving-milestone-grid">
-            <article><div><Layers3 size={16} /><span>MILESTONE 01</span></div><h3>Graph editing</h3><p>Build and edit a serving topology by connecting queues, schedulers, workers, KV pools and network links.</p><small>PLANNED</small></article>
-            <article><div><Zap size={16} /><span>MILESTONE 02</span></div><h3>Discrete-event execution</h3><p>Replace precomputed trace playback with a virtual-time event queue, event scheduling, stepping, pause/resume and cancellation.</p><small>PLANNED</small></article>
+            <article>
+              <div>
+                <Layers3 size={16} />
+                <span>MILESTONE 01</span>
+              </div>
+              <h3>Graph editing</h3>
+              <p>
+                Build and edit a serving topology by connecting queues, schedulers,
+                workers, KV pools and network links.
+              </p>
+              <small>PLANNED</small>
+            </article>
+            <article>
+              <div>
+                <Zap size={16} />
+                <span>MILESTONE 02</span>
+              </div>
+              <h3>Discrete-event execution</h3>
+              <p>
+                Replace precomputed trace playback with a virtual-time event queue,
+                event scheduling, stepping, pause/resume and cancellation.
+              </p>
+              <small>PLANNED</small>
+            </article>
           </div>
         </section>
       </div>
