@@ -1,2 +1,12 @@
 export { estimateKvCacheMemory, estimateModelMemory, formatBytes } from "./memory";
 export type { KvCacheInput } from "./memory";
+export { runServingSimulation } from "./engine";
+export type { SimulationOptions } from "./engine";
+export type {
+  RequestMetric,
+  SimulatedRequest,
+  SimulationProgress,
+  SimulationRequest,
+  SimulationResult,
+  SimulationStatus,
+} from "./types";
