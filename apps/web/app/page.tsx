@@ -214,7 +214,7 @@ export default function HomePage() {
       <section className="home-method page-wrap">
         <div className="home-method-copy">
           <span className="home-section-kicker">02 / THE METHOD</span>
-          <h2>Don't just read<br />about inference.<br /><span>Run the system.</span></h2>
+          <h2>Don&apos;t just read<br />about inference.<br /><span>Run the system.</span></h2>
           <p>Change the workload. Watch the resources move. Inspect the result. Every experiment is built to explain the why behind the number.</p>
           <Link href="/simulator" className="home-inline-link">Build your first system <ChevronRight size={16} /></Link>
         </div>
