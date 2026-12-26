@@ -152,8 +152,8 @@ export default function ServingGraphEditor() {
           <div className="serving-graph-help">
             <strong>Connect nodes</strong>
             <span>
-              Click a start node, then click its destination. Click the same pair again
-              to add a reverse link.
+              Click a start node, then its destination. Repeat in reverse to create a
+              return link. You can also focus a node and press Enter or Space.
             </span>
           </div>
         </aside>
@@ -224,6 +224,16 @@ export default function ServingGraphEditor() {
                 className={`serving-graph-node ${selected === node.id ? "selected" : ""} ${connectFrom === node.id ? "connecting" : ""}`}
                 style={{ left: node.x, top: node.y }}
                 draggable
+                role="button"
+                tabIndex={0}
+                aria-pressed={selected === node.id}
+                aria-label={`${meta.label}, ${node.id}`}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    handleNodeClick(node.id);
+                  }
+                }}
                 onDragStart={(event) => {
                   event.dataTransfer.setData("application/inferencelab-move", node.id);
                   setDragging(node.id);
@@ -276,6 +286,7 @@ export default function ServingGraphEditor() {
             setEdges(INITIAL_EDGES);
             setSelected(null);
             setConnectFrom(null);
+            setNextId(2);
           }}
         >
           <ArrowRight size={13} /> Reset topology
