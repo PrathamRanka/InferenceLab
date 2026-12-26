@@ -316,7 +316,6 @@ export function calculateOptimizationExperiment(
     };
   }
 
-
   if (lab === "pipeline-parallelism") {
     const workTflops = positive(values, "workTflops");
     const microbatches = positive(values, "microbatches");
@@ -329,7 +328,7 @@ export function calculateOptimizationExperiment(
     if (pipelineStages > gpuCount) {
       throw new RangeError("Pipeline stages cannot exceed available GPUs.");
     }
-    const baselineMs = (workTflops * microbatches / computeTflopsPerGpu) * 1000;
+    const baselineMs = ((workTflops * microbatches) / computeTflopsPerGpu) * 1000;
     const stageComputeMs = (workTflops / pipelineStages / computeTflopsPerGpu) * 1000;
     const pipelineComputeMs = stageComputeMs * (microbatches + pipelineStages - 1);
     const transferMs = (communicationMbPerBoundary / (interconnectGbps * 125)) * 1000;

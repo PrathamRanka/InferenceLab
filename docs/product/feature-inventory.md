@@ -132,24 +132,24 @@ Fidelity labels:
 
 ## Open playground and experiment workflow
 
-| Feature                        | Status      | Priority | Phase | Notes                                                                                                                            |
-| ------------------------------ | ----------- | -------: | ----: | -------------------------------------------------------------------------------------------------------------------------------- |
-| Open playground route          | Implemented |       P1 |     5 | Shared workbench discovers memory and advanced optimization experiments from a typed registry.                                   |
-| Model weight memory experiment | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                                                              |
-| KV cache memory experiment     | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                                                              |
-| Dynamic experiment dropdown    | Implemented |       P1 |     5 | Searchable category-filtered selector backed by the typed registry.                                                              |
-| Schema-driven controls         | Implemented |       P1 |     5 | Range and select controls render from typed definitions with boundary validation.                                                |
-| Presets                        | Implemented |       P2 |     5 | Named per-experiment presets restore documented input values.                                                                    |
-| Reset controls                 | Implemented |       P1 |     5 | Reset restores selected experiment defaults.                                                                                     |
-| Compare runs                   | Implemented |       P2 |     5 | Select history entries and compare output metrics side by side.                                                                  |
-| Shareable configurations       | Implemented |       P2 |     5 | Share link encodes experiment ID and configuration values in the URL.                                                            |
-| Import/export JSON             | Implemented |       P2 |     5 | Versioned JSON config import validates schema and control bounds.                                                                |
-| CSV/JSON result export         | Implemented |       P2 |     5 | Export run metrics as JSON or CSV.                                                                                               |
+| Feature                        | Status      | Priority | Phase | Notes                                                                                                                                                                           |
+| ------------------------------ | ----------- | -------: | ----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Open playground route          | Implemented |       P1 |     5 | Shared workbench discovers memory and advanced optimization experiments from a typed registry.                                                                                  |
+| Model weight memory experiment | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                                                                                                             |
+| KV cache memory experiment     | Implemented |       P0 |   0/5 | Uses tested simulation-core calculation and schema-driven controls.                                                                                                             |
+| Dynamic experiment dropdown    | Implemented |       P1 |     5 | Searchable category-filtered selector backed by the typed registry.                                                                                                             |
+| Schema-driven controls         | Implemented |       P1 |     5 | Range and select controls render from typed definitions with boundary validation.                                                                                               |
+| Presets                        | Implemented |       P2 |     5 | Named per-experiment presets restore documented input values.                                                                                                                   |
+| Reset controls                 | Implemented |       P1 |     5 | Reset restores selected experiment defaults.                                                                                                                                    |
+| Compare runs                   | Implemented |       P2 |     5 | Select history entries and compare output metrics side by side.                                                                                                                 |
+| Shareable configurations       | Implemented |       P2 |     5 | Share link encodes experiment ID and configuration values in the URL.                                                                                                           |
+| Import/export JSON             | Implemented |       P2 |     5 | Versioned JSON config import validates schema and control bounds.                                                                                                               |
+| CSV/JSON result export         | Implemented |       P2 |     5 | Export run metrics as JSON or CSV.                                                                                                                                              |
 | Accessible charts and traces   | Implemented |       P1 |     5 | Relative metric bars expose an accessible name and equivalent textual metric values; serving event trace is a labelled semantic list; unlike units are not directly comparable. |
-| Local saved experiments        | Implemented |       P2 |     5 | Named configurations and run history stored in browser local storage only.                                                       |
-| Guided experiment challenges   | Implemented |       P2 |     5 | Every playground experiment has a prompt, revealable hint and expected observation.                                              |
-| Experiment completion progress | Implemented |       P2 |     5 | Learner-marked challenge completion persists locally; it is not graded or synced.                                                |
-| Configuration compatibility    | Implemented |       P2 |     5 | Versionless legacy configs migrate to schema v1; unknown keys and unsupported future versions are rejected.                      |
+| Local saved experiments        | Implemented |       P2 |     5 | Named configurations and run history stored in browser local storage only.                                                                                                      |
+| Guided experiment challenges   | Implemented |       P2 |     5 | Every playground experiment has a prompt, revealable hint and expected observation.                                                                                             |
+| Experiment completion progress | Implemented |       P2 |     5 | Learner-marked challenge completion persists locally; it is not graded or synced.                                                                                               |
+| Configuration compatibility    | Implemented |       P2 |     5 | Versionless legacy configs migrate to schema v1; unknown keys and unsupported future versions are rejected.                                                                     |
 
 ## Quality, operations and ecosystem
 

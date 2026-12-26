@@ -226,5 +226,4 @@ describe("inference optimization teaching models", () => {
     expect(result.metrics[3].value).toBeCloseTo(33.12, 2);
     expect(result.metrics[4].value).toBeGreaterThan(result.metrics[2].value);
   });
-
 });
