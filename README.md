@@ -14,7 +14,7 @@ An interactive, browser-first learning and experimentation product for understan
 
 ## Project status
 
-Early development, not a complete product. The initial UI foundation, GPU weight/KV memory estimators and a first simplified serving simulation core exist. The open playground currently exposes the two memory experiments. Most labs in the catalogue are planned or partial. Check the feature inventory and fidelity labels before relying on any result.
+Early development, not a complete product. The initial UI foundation, GPU weight/KV memory estimators and a first simplified serving simulation core exist. The learning area contains ten LLM fundamentals lessons. The open playground includes memory and analytical optimization experiments with browser-local configuration history. GPU architecture and full serving-system labs remain in development. Check the feature inventory and fidelity labels before relying on any result.
 
 ## Development
 
@@ -38,6 +38,7 @@ pnpm build
 
 - `apps/web` — Next.js application and lab UI
 - `packages/simulation-core` — framework-independent calculations and simulation
+- `packages/lab-sdk` — versioned lab, course-path and benchmark evidence schemas
 - `docs` — product, UX, engineering and lab source of truth
 
 ## Product principles
