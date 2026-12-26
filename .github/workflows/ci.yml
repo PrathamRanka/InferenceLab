@@ -28,20 +28,22 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-      - name: Automatically fix formatting
-        run: pnpm format
-      - name: Commit formatting fixes
+      - name: Apply safe code autofixes
+        run: pnpm check:fix
+      - name: Commit autofixes
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         run: |
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -u
-            git commit -m "style: automatically apply Prettier formatting"
+            git commit -m "style: apply automated code quality fixes"
             git push origin HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}
           fi
-      - name: Verify formatting
-        run: pnpm format:check
+      - name: Verify formatting and imports
+        run: |
+          pnpm format:check
+          pnpm imports:check
 
   quality:
     needs: format
