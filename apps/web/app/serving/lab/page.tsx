@@ -89,17 +89,15 @@ export default function ServingLabPage() {
 
   useEffect(() => {
     if (runState !== "running" || !result) return;
-    const timer = window.setInterval(() => {
-      setCursor((current) => {
-        if (current >= result.events.length - 1) {
-          setRunState("complete");
-          return current;
-        }
-        return current + 1;
-      });
+    const timer = window.setTimeout(() => {
+      if (cursor + 1 >= result.events.length) {
+        setRunState("complete");
+      } else {
+        setCursor(cursor + 1);
+      }
     }, Math.max(18, 105 / speed));
-    return () => window.clearInterval(timer);
-  }, [runState, result, speed]);
+    return () => window.clearTimeout(timer);
+  }, [runState, result, speed, cursor]);
 
   function resetRun() {
     setRunState("idle");
@@ -243,8 +241,9 @@ export default function ServingLabPage() {
                         }}><Play size={13} fill="currentColor" /> {runState === "complete" ? "Replay" : "Resume"}</button>
                       )}
                       <button type="button" className="serving-icon-button" aria-label="Step one event" title="Step one event" onClick={() => {
-                        setRunState("paused");
-                        setCursor((current) => Math.min(current + 1, (result?.events.length ?? 1) - 1));
+                        const next = Math.min(cursor + 1, (result?.events.length ?? 1) - 1);
+                        setCursor(next);
+                        setRunState(next >= (result?.events.length ?? 1) - 1 ? "complete" : "paused");
                       }}><SkipForward size={14} /></button>
                       <button type="button" className="serving-icon-button" aria-label="Reset playback" title="Reset playback" onClick={resetRun}><RotateCcw size={14} /></button>
                     </div>
