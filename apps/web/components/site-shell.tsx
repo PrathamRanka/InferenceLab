@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
@@ -17,6 +17,15 @@ const links = [
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <div className="site-frame">
@@ -71,7 +80,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <span className="browser-note">
               <i /> Runs in your browser
             </span>
-            <Link href="/playground" className="app-cta">
+            <Link
+              href="/playground"
+              className="app-cta"
+              onClick={() => setMenuOpen(false)}
+            >
               Open playground <ArrowUpRight size={14} />
             </Link>
             <button
