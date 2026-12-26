@@ -209,4 +209,22 @@ describe("inference optimization teaching models", () => {
       }),
     ).toThrow(RangeError);
   });
+
+  it("estimates pipeline fill/drain and inter-stage communication costs", () => {
+    const result = calculateOptimizationExperiment("pipeline-parallelism", {
+      workTflops: 40,
+      microbatches: 16,
+      pipelineStages: 4,
+      gpuCount: 8,
+      computeTflopsPerGpu: 500,
+      communicationMbPerBoundary: 32,
+      interconnectGbps: 400,
+      linkLatencyMs: 0.05,
+    });
+    expect(result.metrics[0].value).toBe(1280);
+    expect(result.metrics[2].value).toBe(380);
+    expect(result.metrics[3].value).toBeCloseTo(33.12, 2);
+    expect(result.metrics[4].value).toBeGreaterThan(result.metrics[2].value);
+  });
+
 });
