@@ -45,11 +45,11 @@ See [roadmap.md](roadmap.md) for phase mapping, dependencies and exit criteria.
 | ------ | --------------------------------- | ------------------------------------------------------------------------ |
 | P2-001 | Scenario comparison               | Compare inputs and outputs across saved runs                             |
 | P2-002 | Versioned configurations          | Export/import validated experiment configurations                        |
-| P2-003 | Advanced optimization labs        | Speculative decoding, prefix cache, LoRA routing and disaggregation labs |
+| P2-003 | Advanced optimization labs        | Weight/activation quantization, speculative decoding, prefix cache, LoRA routing, disaggregation, tensor parallelism, batching and cost trade-offs |
 | P2-004 | Rich traces                       | Inspect request timelines, queues, batches and memory allocation         |
-| P2-005 | Learning progress                 | Track completed labs with clear persistence scope                        |
+| P2-005 | Learning progress                 | Track completed experiment challenges with explicit browser-local persistence; do not imply cross-device sync or grading |
 | P2-006 | Benchmark evidence                | Import measured results with full environment metadata                   |
-| P2-007 | Performance/accessibility budgets | Automated or repeatable checks for agreed budgets                        |
+| P2-007 | Performance/accessibility budgets | Accessible textual alternatives for charts and repeatable performance/accessibility checks |
 
 ## P3 — Ecosystem
 
