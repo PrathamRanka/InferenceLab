@@ -1371,6 +1371,11 @@ const challengeGuidance: Record<string, { hint: string; expectedObservation: str
       expectedObservation:
         "Compute time falls with sharding, but communication can dominate and reduce speedup.",
     },
+    "pipeline-parallelism": {
+      hint: "Compare a small and large microbatch count with the same number of pipeline stages.",
+      expectedObservation:
+        "More microbatches amortize pipeline fill/drain bubbles, while communication cost remains part of the total.",
+    },
     "batching-comparison": {
       hint: "Increase request arrival rate while keeping batch size fixed.",
       expectedObservation:
