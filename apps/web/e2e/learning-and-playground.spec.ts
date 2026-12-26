@@ -31,6 +31,71 @@ test("learner can run a schema-driven quantization experiment", async ({ page })
   await expect(page.getByText("Estimated storage reduction")).toBeVisible();
 });
 
+
+test("remaining Phase 4 experiments expose analytical results", async ({ page }) => {
+  await page.goto("/playground");
+  const selector = page.getByLabel("Choose experiment");
+  const cases = [
+    ["activation-quantization", "Uniform quantizer relative RMS error proxy"],
+    ["parallelism", "Collective communication estimate"],
+    ["batching-comparison", "Static average batch-fill wait"],
+    ["cost-tradeoff", "Cost per million output tokens"],
+  ] as const;
+
+  for (const [experimentId, expectedMetric] of cases) {
+    await selector.selectOption(experimentId);
+    await page.getByRole("button", { name: /Run experiment/ }).click();
+    await expect(page.getByText(expectedMetric)).toBeVisible();
+    await expect(page.getByRole("img", { name: new RegExp(expectedMetric) })).toBeVisible();
+  }
+});
+
+test("challenge progress persists locally and exposes guided hints", async ({ page }) => {
+  await page.goto("/playground");
+  await expect(page.getByText("0 of 13 challenges completed")).toBeVisible();
+  await page.getByText("Reveal a hint").click();
+  await expect(page.getByText(/Change only the precision selector/)).toBeVisible();
+  await page.getByRole("button", { name: "Mark challenge complete" }).click();
+  await expect(page.getByText("1 of 13 challenges completed")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("1 of 13 challenges completed")).toBeVisible();
+});
+
+test("legacy configs migrate and future config versions are rejected clearly", async ({
+  page,
+}) => {
+  await page.goto("/playground");
+  const upload = page.locator('input[type="file"]');
+  await upload.setInputFiles({
+    name: "legacy-config.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        experimentId: "weights",
+        values: { parametersB: 8, weightBits: 16 },
+      }),
+    ),
+  });
+  await expect(
+    page.getByText(/Imported a legacy configuration and upgraded it to schema v1/),
+  ).toBeVisible();
+
+  await upload.setInputFiles({
+    name: "future-config.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        schemaVersion: 99,
+        experimentId: "weights",
+        values: { parametersB: 8, weightBits: 16 },
+      }),
+    ),
+  });
+  await expect(
+    page.getByText(/created by a newer InferenceLab version/),
+  ).toBeVisible();
+});
+
 test("learning catalogue fits a narrow mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/learn");
