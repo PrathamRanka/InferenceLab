@@ -208,7 +208,7 @@ Each optimization has a clear baseline, adjustable variables, explanation of tra
 - [x] Shareable, versioned experiment configurations.
 - [x] Export/import experiment JSON with validation.
 - [x] Download results as CSV or JSON where appropriate.
-- [x] Relative metric chart with accessible name and equivalent textual metric list.
+- [x] Relative metric chart with accessible name and equivalent textual metric list; serving event timeline is exposed as a labelled semantic list.
 - [x] Browser-local challenge completion progress (learner-marked, not graded).
 - [x] Guided challenge, revealable hint and expected-observation guidance for every experiment.
 - [x] Saved local experiments with clear browser-local persistence disclosure.
