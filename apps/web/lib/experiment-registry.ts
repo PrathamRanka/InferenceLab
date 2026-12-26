@@ -233,6 +233,10 @@ export function calculateExperiment(id: string, values: ExperimentValues): Optim
     if (control.type === "range" && (value < (control.min ?? Number.NEGATIVE_INFINITY) || value > (control.max ?? Number.POSITIVE_INFINITY))) {
       throw new RangeError(`${control.label} is outside the supported range.`);
     }
+    if (control.type === "range" && control.step) {
+      const steps = (value - (control.min ?? 0)) / control.step;
+      if (Math.abs(steps - Math.round(steps)) > 1e-7) throw new RangeError(`${control.label} does not match the supported step size.`);
+    }
     if (control.type === "select" && !control.options?.some((option) => option.value === value)) {
       throw new RangeError(`${control.label} is not a supported option.`);
     }
