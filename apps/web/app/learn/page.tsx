@@ -43,8 +43,7 @@ export default function LearnPage() {
         </p>
         <LearningCatalogue />
         <div className="learn-footnote">
-          No account or GPU required. Learning progress is not currently stored between
-          visits.
+          No account or GPU required. Completed lessons are stored locally in this browser and do not sync across devices.
         </div>
       </section>
     </main>
