@@ -37,19 +37,20 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 
 ## C. Inference execution and serving
 
-| ID     | Lab                              | Core question                                     | Fidelity                | Status      |
-| ------ | -------------------------------- | ------------------------------------------------- | ----------------------- | ----------- |
-| INF-01 | Request lifecycle                | What happens from prompt to output?               | Simulated               | Implemented |
-| INF-02 | Prefill vs decode                | Why do phases have different bottlenecks?         | Analytical / conceptual | Implemented |
-| INF-03 | KV cache lifecycle               | When is cache allocated, read and released?       | Conceptual / simulated  | Partial     |
-| INF-04 | Batch formation                  | How does batching affect utilization and waiting? | Analytical / simulated  | Partial     |
-| INF-05 | Continuous batching              | How do requests join and leave batches?           | Analytical / simulated  | Partial     |
-| INF-06 | Queueing and latency             | How do arrival and service rates affect waiting?  | Simulated               | Implemented |
-| INF-07 | TTFT / TPOT / ITL                | What do latency metrics measure?                  | Formula / simulation    | Partial     |
-| INF-08 | Paged KV cache                   | How do blocks reduce allocation waste?            | Conceptual / simulated  | Partial     |
-| INF-09 | Admission and preemption         | How does a server react to memory pressure?       | Simulated               | Partial     |
-| INF-10 | Request traces and timeline      | What happened to each request and when?           | Simulated               | Implemented |
-| INF-11 | Tensor parallelism and multi-GPU | How do sharding and communication affect serving? | Analytical              | Implemented |
+| ID     | Lab                              | Core question                                           | Fidelity                | Status      |
+| ------ | -------------------------------- | ------------------------------------------------------- | ----------------------- | ----------- |
+| INF-01 | Request lifecycle                | What happens from prompt to output?                     | Simulated               | Implemented |
+| INF-02 | Prefill vs decode                | Why do phases have different bottlenecks?               | Analytical / conceptual | Implemented |
+| INF-03 | KV cache lifecycle               | When is cache allocated, read and released?             | Conceptual / simulated  | Partial     |
+| INF-04 | Batch formation                  | How does batching affect utilization and waiting?       | Analytical / simulated  | Partial     |
+| INF-05 | Continuous batching              | How do requests join and leave batches?                 | Analytical / simulated  | Partial     |
+| INF-06 | Queueing and latency             | How do arrival and service rates affect waiting?        | Simulated               | Implemented |
+| INF-07 | TTFT / TPOT / ITL                | What do latency metrics measure?                        | Formula / simulation    | Partial     |
+| INF-08 | Paged KV cache                   | How do blocks reduce allocation waste?                  | Conceptual / simulated  | Partial     |
+| INF-09 | Admission and preemption         | How does a server react to memory pressure?             | Simulated               | Partial     |
+| INF-10 | Request traces and timeline      | What happened to each request and when?                 | Simulated               | Implemented |
+| INF-11 | Tensor parallelism and multi-GPU | How do sharding and communication affect serving?       | Analytical              | Implemented |
+| INF-12 | Interactive trace playback       | How do request states change as scheduler events occur? | Simulated               | Implemented |
 
 ## D. Kernels and optimization
 
@@ -93,6 +94,15 @@ Status: Implemented / Partial / Planned / Research. Fidelity: Formula / Conceptu
 | Challenge hints and expected observations    | Implemented | Per experiment         | Hints are learner-revealed; completion is self-reported                                                          |
 | Challenge completion progress                | Implemented | Browser-local          | Completion state remains on the current device and is not an assessment                                          |
 | Saved experiment configurations              | Implemented | Browser-local          | No account or cross-device synchronization                                                                       |
+
+## Next simulator milestones
+
+| Milestone                | Status  | Scope                                                                                             |
+| ------------------------ | ------- | ------------------------------------------------------------------------------------------------- |
+| Graph editing            | Planned | Editable serving nodes, connections, topology validation and saved graph configurations           |
+| Discrete-event execution | Planned | Virtual-time event queue, deterministic event scheduling, stepping, pause/resume and cancellation |
+
+The serving UI currently plays back a precomputed deterministic trace. It is not an editable graph simulator or a discrete-event engine.
 
 ## Truth about current implementation
 
