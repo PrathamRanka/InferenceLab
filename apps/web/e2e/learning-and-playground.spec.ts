@@ -140,6 +140,7 @@ test("serving simulator starts idle and plays an interactive event trace", async
   await expect(page.getByText("NOW HAPPENING")).toBeVisible();
   await expect(page.getByText("TRACE COMPLETE")).toBeVisible({ timeout: 25000 });
   await expect(page.locator(".serving-final-metrics")).toBeVisible();
+  await expect(page.getByText("FINAL RESULT", { exact: true })).toBeVisible();
   await expect(
     page.locator(".serving-final-metrics").getByText("THROUGHPUT", { exact: true }),
   ).toBeVisible();
