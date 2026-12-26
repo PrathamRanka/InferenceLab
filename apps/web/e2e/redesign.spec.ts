@@ -52,10 +52,11 @@ test("lesson catalogue empty search can be reset", async ({ page }) => {
   ).toBeVisible();
 });
 
-
 test("kernel explorer responds to thread and stride controls", async ({ page }) => {
   await page.goto("/kernels");
-  await expect(page.getByRole("heading", { name: "Map work onto a GPU" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Map work onto a GPU" }),
+  ).toBeVisible();
   await page.getByRole("combobox").first().selectOption("256");
   await expect(page.getByText("256 threads each")).toBeVisible();
   await page.getByRole("slider").nth(1).focus();
@@ -64,9 +65,13 @@ test("kernel explorer responds to thread and stride controls", async ({ page }) 
   await expect(page.getByText(/TRANSACTIONS \/ WARP/)).toBeVisible();
 });
 
-test("optimization lab updates quantization and batching explanations", async ({ page }) => {
+test("optimization lab updates quantization and batching explanations", async ({
+  page,
+}) => {
   await page.goto("/optimization");
-  await expect(page.getByRole("heading", { name: "Explore the trade-offs" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Explore the trade-offs" }),
+  ).toBeVisible();
   await page.getByRole("combobox").first().selectOption("8");
   await expect(page.getByText("8.0 GB")).toBeVisible();
   await page.getByRole("button", { name: "Static" }).click();
@@ -74,20 +79,26 @@ test("optimization lab updates quantization and batching explanations", async ({
   await expect(page.getByText(/Static batching may wait/)).toBeVisible();
 });
 
-test("mobile navigation closes with Escape and after following a link", async ({ page }) => {
+test("mobile navigation closes with Escape and after following a link", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Open navigation" });
   await toggle.click();
-  await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Primary navigation" }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
   await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Learn" }).click();
+  await page
+    .getByRole("navigation", { name: "Primary navigation" })
+    .getByRole("link", { name: "Learn" })
+    .click();
   await expect(page).toHaveURL(/\/learn$/);
   await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
 });
-
 
 test("serving topology nodes can be selected with the keyboard", async ({ page }) => {
   await page.goto("/serving/lab");

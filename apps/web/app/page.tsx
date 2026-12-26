@@ -72,7 +72,6 @@ const stages = [
 export default function HomePage() {
   return (
     <main>
-
       <section className="hero page-wrap">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -333,7 +332,6 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
-
     </main>
   );
 }

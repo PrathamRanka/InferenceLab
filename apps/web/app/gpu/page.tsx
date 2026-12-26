@@ -30,7 +30,8 @@ export default function GpuPage() {
         },
         {
           title: "Memory bandwidth",
-          description: "Explore coalescing and understand how data movement limits decode throughput.",
+          description:
+            "Explore coalescing and understand how data movement limits decode throughput.",
           status: "available",
           href: "/gpu/architecture",
         },
