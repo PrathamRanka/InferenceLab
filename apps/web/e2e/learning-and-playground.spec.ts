@@ -11,8 +11,11 @@ test("learner can search the curriculum and open a tokenization lesson", async (
     }),
   ).toBeVisible();
   await page.getByLabel("Search lessons").fill("tokenization");
-  await expect(page.locator('a[href="/learn/tokenization"]')).toBeVisible();
-  await page.getByRole("link", { name: /Tokens and tokenization/ }).click();
+  const tokenizationLesson = page.getByRole("link", {
+    name: /Tokens and tokenization/,
+  });
+  await expect(tokenizationLesson).toBeVisible();
+  await tokenizationLesson.click();
   await expect(
     page.getByRole("heading", { name: "Tokens and tokenization" }),
   ).toBeVisible();
