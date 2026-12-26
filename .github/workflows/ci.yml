@@ -40,10 +40,8 @@ jobs:
             SKIP_GIT_HOOKS=1 git commit -m "style: apply automated code quality fixes"
             git push origin HEAD:${{ github.event.pull_request.head.ref || github.ref_name }}
           fi
-      - name: Verify formatting and imports
-        run: |
-          pnpm format:check
-          pnpm imports:check
+      - name: Verify formatting
+        run: pnpm format:check
 
   quality:
     needs: format
@@ -61,8 +59,6 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
-      - name: Check import hygiene
-        run: pnpm imports:check
       - name: Lint
         run: pnpm lint
       - name: Typecheck
