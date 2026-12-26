@@ -161,6 +161,7 @@ describe("inference optimization teaching models", () => {
       tokenThroughput: 20000,
       schedulerOverheadMs: 1,
       continuousEfficiency: 1.1,
+      continuousJoinIntervalMs: 5,
     });
     expect(result.metrics[0].value).toBeGreaterThan(result.metrics[1].value);
     expect(result.metrics[5].value).toBeGreaterThan(result.metrics[4].value);
