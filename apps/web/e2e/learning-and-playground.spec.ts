@@ -162,9 +162,12 @@ test("serving graph editor supports drag, connect and remove interactions", asyn
   await expect(canvas).toBeVisible();
   await expect(page.locator(".serving-graph-node")).toHaveCount(6);
 
-  await page.locator(".serving-graph-palette button").first().dragTo(canvas, {
-    targetPosition: { x: 180, y: 310 },
-  });
+  await page
+    .locator(".serving-graph-palette button")
+    .first()
+    .dragTo(canvas, {
+      targetPosition: { x: 180, y: 310 },
+    });
   await expect(page.locator(".serving-graph-node")).toHaveCount(7);
   await expect(page.getByText("7 NODES · 6 LINKS")).toBeVisible();
 
